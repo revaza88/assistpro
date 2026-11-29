@@ -105,7 +105,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           errors: error.issues
         });
       } else {
-        logger.error("Error creating contact:", error);
+        logger.error("Error creating contact", { name: error instanceof Error ? error.name : 'UnknownError' });
         res.status(500).json({ 
           success: false, 
           message: "სერვერის შეცდომა" 
@@ -137,7 +137,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           errors: error.issues
         });
       } else {
-        logger.error("Error creating job application:", error);
+        logger.error("Error creating job application", { name: error instanceof Error ? error.name : 'UnknownError' });
         res.status(500).json({ 
           success: false, 
           message: "სერვერის შეცდომა" 

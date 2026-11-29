@@ -2,19 +2,21 @@ import type { Express, Request, Response, NextFunction } from 'express';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import path from 'node:path';
 import rateLimit from 'express-rate-limit';
-import type { FileStorage } from './file-storage';
+import type { SubmissionStorage } from './submission-storage';
+import { postgresTestConfig } from './postgres-test-config';
 
 // Test recipient only. No production authentication, admin panel or transport.
 export function testStaffConfig(env = process.env) {
   if (env.TEST_STAFF_MODE !== 'local') return null;
   const root = path.resolve('.artifacts') + path.sep;
   const file = env.DATA_FILE ? path.resolve(env.DATA_FILE) : '';
-  if (env.INTAKE_MODE !== 'local' || !['127.0.0.1','::1'].includes(env.HOST ?? '') || !file.startsWith(root)) throw new Error('Test staff requires loopback, local intake and an isolated .artifacts DATA_FILE');
+  const postgres = postgresTestConfig(env);
+  if (env.INTAKE_MODE !== 'local' || !['127.0.0.1','::1'].includes(env.HOST ?? '') || (!postgres && !file.startsWith(root))) throw new Error('Test staff requires loopback, local intake and isolated storage');
   const token = env.TEST_STAFF_TOKEN ?? '', other = env.TEST_OTHER_STAFF_TOKEN ?? '';
   if (!/^[a-f0-9]{64}$/.test(token) || !/^[a-f0-9]{64}$/.test(other) || token === other) throw new Error('Distinct random test staff credentials are required');
   return { assignee:'qa-responsible', token, other };
 }
-export function registerTestStaff(app: Express, storage: FileStorage) {
+export function registerTestStaff(app: Express, storage: SubmissionStorage) {
   const settings = testStaffConfig();
   app.locals.testIntakeEnabled = !!settings;
   if (!settings) return null;
