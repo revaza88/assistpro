@@ -2,7 +2,8 @@
 
 Base: merged PR #9, `64551e2ace95e563e6a3266d422e6f22d926e5d3`.
 Branch: `codex/assist-postgres-intake-pilot`. Latest executed evidence is recorded
-separately in `POSTGRES_QA_2026_11_29.md`; this document is the design/runbook.
+separately in `POSTGRES_IMPORT_QUEUE_QA_2026_11_29.md` (latest) and
+`POSTGRES_QA_2026_11_29.md` (initial adapter); this document is the design/runbook.
 
 ## Existing infrastructure, preserved
 
