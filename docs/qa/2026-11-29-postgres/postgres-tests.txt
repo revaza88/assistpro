@@ -1,0 +1,18 @@
+✔ PostgreSQL pilot configuration never uses live/default DB or a public bind (1.5064ms)
+▶ real PostgreSQL: concurrency, replay/conflict, roles, failures and notification simulation
+  ✔ two independent pools and twelve concurrent requests commit one inquiry (80.2594ms)
+  ✔ reordered input keys replay; changed payload conflicts without overwrite; new intent is distinct (26.8177ms)
+  ✔ consent required; unrecognized transcript fields are stripped; wrong assignee sees nothing (16.3795ms)
+  ✔ runtime role cannot alter schema, erase rows, overwrite payload or bypass consent constraint (9.2933ms)
+  ✔ failed insert is rolled back and pool remains usable (15.572ms)
+  ✔ failed and retried simulation updates same row, with idempotent terminal state (11.5317ms)
+  ✔ career API storage methods preserve validated payload and dates (6.4354ms)
+✔ real PostgreSQL: concurrency, replay/conflict, roles, failures and notification simulation (171.567ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 649.2812
