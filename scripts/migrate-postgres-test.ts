@@ -1,4 +1,4 @@
-import { Pool } from 'pg';
+import { Pool, type PoolClient } from 'pg';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -12,8 +12,9 @@ export async function migratePostgresTest(connectionString: string) {
     const sql=(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8')).replaceAll('\r\n','\n');
     return {version:index+1,sql,checksum:createHash('sha256').update(sql).digest('hex')};
   }));
-  const client=await pool.connect();
+  let client:PoolClient|undefined;
   try {
+    client=await pool.connect();
     await client.query('BEGIN');
     await client.query("SELECT pg_advisory_xact_lock(71422001)");
     await client.query('CREATE SCHEMA IF NOT EXISTS assist_intake');
@@ -25,8 +26,8 @@ export async function migratePostgresTest(connectionString: string) {
       if(!prior){await client.query(sql);await client.query('INSERT INTO assist_intake.migrations VALUES($1,$2)',[version,checksum]);}
     }
     await client.query('COMMIT');
-  } catch(error){await client.query('ROLLBACK');throw error;}
-  finally{client.release();await pool.end();}
+  } catch(error){if(client)await client.query('ROLLBACK');throw error;}
+  finally{client?.release();await pool.end();}
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   await migratePostgresTest(process.env.POSTGRES_TEST_ADMIN_URL??'');console.log('Isolated test migration complete');

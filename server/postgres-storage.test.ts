@@ -93,7 +93,7 @@ test('real PostgreSQL: concurrency, replay/conflict, roles, failures and notific
    const countBeforeConflict=await count(),sequenceBefore=(await owner.query('SELECT last_value,is_called FROM assist_intake.contacts_id_seq')).rows;
    const bad=structuredClone(raw);bad.contacts=[{...bad.contacts[0],id:1500,idempotencyKey:randomUUID()}, {...bad.contacts[0],message:'შეცვლილი შინაარსი'}];const conflict=path.join(dir,'conflict.json');await writeFile(conflict,JSON.stringify(bad));
    await assert.rejects(importPostgresTest({connectionString:adminUrl,source:conflict,apply:true}),/conflict/);assert.equal(await count(),countBeforeConflict);assert.equal(await storage.getTestContact(1500,'qa-responsible'),undefined);assert.deepEqual((await owner.query('SELECT last_value,is_called FROM assist_intake.contacts_id_seq')).rows,sequenceBefore);
-   for(const change of[{privacy:false},{email:'fixture@example.com'},{transcript:'DO_NOT_IMPORT_TRANSCRIPT'}]){
+   for(const change of[{privacy:false},{email:'fixture@example.com'},{createdAt:null},{transcript:'DO_NOT_IMPORT_TRANSCRIPT'}]){
     const rejected=structuredClone(raw);Object.assign(rejected.contacts[0],change);const denied=path.join(dir,'denied.json');await writeFile(denied,JSON.stringify(rejected));await assert.rejects(importPostgresTest({connectionString:adminUrl,source:denied,apply:true}));assert.equal(await count(),countBeforeConflict);
    }
    await assert.rejects(importPostgresTest({connectionString:process.env.ASSIST_PG_TEST_URL!,source,apply:true}));

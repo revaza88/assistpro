@@ -12,6 +12,11 @@ const contactMeta=['id','createdAt','idempotencyKey','payloadFingerprint','demoE
 function keysOnly(value:unknown,allowed:Set<string>) {
   if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!allowed.has(k)))throw new Error('Source has unknown fields; review it without importing');
 }
+function storedTimestamp(value:unknown){
+  // FileStorage serializes Date.toISOString(). Never turn a missing/null date
+  // into an invented epoch through z.coerce.date().
+  if(typeof value!=='string'||!Number.isFinite(Date.parse(value))||new Date(value).toISOString()!==value)throw new Error('Historical timestamp requires review');
+}
 function payloadOnly(value:object,fields:string[]){return Object.fromEntries(Object.entries(value).filter(([key])=>fields.includes(key)));}
 function assertSynthetic(payload:{email?:string;phone?:string|null}){
   if(!payload.email?.endsWith('.invalid')||payload.phone)throw new Error('This isolated importer accepts synthetic .invalid email records without phone numbers only');
@@ -36,8 +41,8 @@ export async function importPostgresTest(options:{connectionString:string;source
     const raw=JSON.parse(bytes.toString('utf8'));
     keysOnly(raw,new Set(['version','contacts','jobApplications']));
     if(!Array.isArray(raw.contacts)||!Array.isArray(raw.jobApplications)||raw.contacts.length+raw.jobApplications.length>5000)throw Error();
-    for(const row of raw.contacts)keysOnly(row,new Set([...Object.keys(contactFieldsSchema.shape),...contactMeta]));
-    for(const row of raw.jobApplications)keysOnly(row,new Set([...Object.keys(jobApplicationFieldsSchema.shape),'id','createdAt']));
+    for(const row of raw.contacts){keysOnly(row,new Set([...Object.keys(contactFieldsSchema.shape),...contactMeta]));storedTimestamp(row.createdAt);}
+    for(const row of raw.jobApplications){keysOnly(row,new Set([...Object.keys(jobApplicationFieldsSchema.shape),'id','createdAt']));storedTimestamp(row.createdAt);}
     parsed=savedDataSchema.parse(raw);
   }catch{throw new Error('Source validation failed; no data imported');}
   const ids=new Set<number>(),jobIds=new Set<number>(),keys=new Set<string>();
@@ -56,8 +61,9 @@ export async function importPostgresTest(options:{connectionString:string;source
     assertSynthetic(payload);return {id:row.id,created_at:row.createdAt,payload:JSON.parse(JSON.stringify(payload))};
   });
   const pool=new Pool({connectionString,connectionTimeoutMillis:3000,statement_timeout:10000});
-  const client=await pool.connect();
+  let client:PoolClient|undefined;
   try{
+    client=await pool.connect();
     await client.query('BEGIN');await client.query("SET LOCAL lock_timeout='3s'");
     await client.query('SELECT pg_advisory_xact_lock(71422002)');
     await client.query('LOCK TABLE assist_intake.contacts,assist_intake.job_applications IN SHARE ROW EXCLUSIVE MODE');
@@ -85,8 +91,8 @@ export async function importPostgresTest(options:{connectionString:string;source
     }
     await client.query('COMMIT');
     return {sourceSha256:digest,applied:options.apply===true,replayed:!!prior,contactsVerified:contacts.length,jobsVerified:jobs.length,contactsInserted:options.apply?contactsInserted:0,jobsInserted:options.apply?jobsInserted:0,wouldInsertContacts:contactsInserted,wouldInsertJobs:jobsInserted};
-  }catch(error){await client.query('ROLLBACK');throw error;}
-  finally{client.release();await pool.end();}
+  }catch(error){if(client)await client.query('ROLLBACK');throw error;}
+  finally{client?.release();await pool.end();}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2);const index=args.indexOf('--source');
