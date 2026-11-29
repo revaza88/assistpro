@@ -1,3 +1,12 @@
+# Individual staff continuation — 2026-11-29
+
+The technical bearer receipt below is retained as historical evidence. A separate
+individual synthetic login/role/queue/history pilot now exists in the same Draft
+PR #10: [architecture and safe transfer plan](STAFF_WORKSPACE_PILOT.md),
+[new clean-build browser/DB results](STAFF_WORKSPACE_QA_2026_11_29.md).
+It disables the shared-bearer routes in individual mode. No real employee or
+production identity integration, live DB connection or external delivery is claimed.
+
 # PostgreSQL intake pilot — implementation and release boundaries
 
 Base: merged PR #9, `64551e2ace95e563e6a3266d422e6f22d926e5d3`.

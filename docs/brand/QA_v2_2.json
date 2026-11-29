@@ -1,4 +1,22 @@
 {
+  "staff_workspace_pilot_2026_11_29": {
+    "source_commit": "c4ea7de4775e1d95cea5d4c95c25318ffcf6cda2",
+    "report": "docs/STAFF_WORKSPACE_QA_2026_11_29.md",
+    "scope": "isolated individual staff login, roles, queue and history; public design unchanged",
+    "public_client_files_changed": false,
+    "master_logo_sha256": "449ff8c94c993a29bc58f9e0e43bb04d594088e367eeb015fd094fbd73191a5e",
+    "check": "passed",
+    "tests": { "passed": 130, "failed": 0, "skipped_real_db_group_without_url": 1 },
+    "real_postgres_tests": { "passed": 12, "failed": 0, "skipped": 0 },
+    "staff_workflow_and_populated_restore": "passed; four synthetic identities only",
+    "browser": "Chrome 158.0.8127.88, isolated clean production build, Windows Node 26.13.1",
+    "widths_css_px": [1440, 768, 390, 320],
+    "text_200_percent_at_320": "passed",
+    "real_employee_acceptance": false,
+    "real_model": false,
+    "physical_device": false,
+    "public_deployment": false
+  },
   "content_consistency_review_2026_11_21": {
     "base_commit": "b04f97aa390fa949ad5d638b6124a81e2831e627",
     "branch": "codex/assist-content-consistency-2026-11-21",

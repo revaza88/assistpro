@@ -1,3 +1,11 @@
+# Closed staff-workspace continuation — 2026-11-29
+
+See [the individual synthetic staff pilot](STAFF_WORKSPACE_PILOT.md) and
+[new QA evidence](STAFF_WORKSPACE_QA_2026_11_29.md). Existing simulation and reviewed
+short-summary/form handoff are reused. New KA20/EN8/RU8 evaluations add explicit
+source/price/guarantee/refusal coverage; no real model, provider key, production
+staff account, notification or public intake has been activated.
+
 # „ჰკითხე ასისტს“ — დახურული პილოტი
 
 29 ნოემბერი 2026: [PostgreSQL-ის იზოლირებული ახალი შემოწმება](POSTGRES_QA_2026_11_29.md) ეფუძნება PR #9-ს; არსებული სიმულაცია/ფორმა შენარჩუნებულია. მოქმედი ბაზა და საჯარო ჩატი/მიღება არ ჩართულა. FileStorage-ის 22 ნოემბრის ადამიანის დასტური ახალ PostgreSQL სამუშაო რიგში მიღებად არ ითვლება. [შემდგომი გეგმა და მიგრაციის runbook](POSTGRES_PILOT.md).
