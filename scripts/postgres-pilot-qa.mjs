@@ -54,7 +54,12 @@ try{
  const port=published.split(':')[1],adminUrl=`postgres://postgres:${adminPassword}@127.0.0.1:${port}/assist_test_pilot`,runtimeUrl=`postgres://${runtimeRole}:${runtimePassword}@127.0.0.1:${port}/assist_test_pilot`;
  admin=new Pool({connectionString:adminUrl,connectionTimeoutMillis:1000});admin.on('error',()=>{});await readyDatabase(admin);
  result.postgres=(await admin.query('SHOW server_version')).rows[0].server_version;
- await migratePostgresTest(adminUrl);await migratePostgresTest(adminUrl);result.checks.push('Versioned migration applies once; second invocation preserves schema');
+ await migratePostgresTest(adminUrl);await migratePostgresTest(adminUrl);
+ const checksum=(await admin.query('SELECT checksum FROM assist_intake.migrations WHERE version=1')).rows[0].checksum;
+ await admin.query('UPDATE assist_intake.migrations SET checksum=$1 WHERE version=1',['0'.repeat(64)]);
+ await assert.rejects(migratePostgresTest(adminUrl),/checksum differs/);
+ await admin.query('UPDATE assist_intake.migrations SET checksum=$1 WHERE version=1',[checksum]);
+ result.checks.push('Versioned migration applies once; second invocation preserves schema; mismatched checksum is rejected');
  const ddl=(await admin.query("SELECT format('CREATE ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE', $1::text,$2::text) AS ddl",[runtimeRole,runtimePassword])).rows[0].ddl;await admin.query(ddl);await grant(admin);
  runtime=new Pool({connectionString:runtimeUrl});runtime.on('error',()=>{});
  assert.deepEqual((await runtime.query('SELECT rolsuper,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user')).rows[0],{rolsuper:false,rolcreatedb:false,rolcreaterole:false});
@@ -93,6 +98,7 @@ try{
  const retryKey=randomUUID();docker(['stop','--time','2',name]);assert.equal((await post(app.origin,payload,retryKey)).status,500);docker(['start',name]);await readyDatabase(admin);
  const recovered=await post(app.origin,payload,retryKey);assert.equal(recovered.status,201);const secondId=(await recovered.json()).id;assert.notEqual(secondId,id);assert.equal((await(await post(app.origin,payload,retryKey)).json()).id,secondId);result.newIntentId=secondId;result.outageRecovered=true;
  assert.equal((await admin.query('SELECT count(*)::int AS n FROM assist_intake.contacts')).rows[0].n,2);
+ result.countBeforeBackup=2;
  const career=await fetch(app.origin+'/api/job-applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:'სატესტო',lastName:'ტესტი',email:'career-fixture@example.invalid',position:'სატესტო პოზიცია',coverLetter:'გამოგონილი ჩანაწერი',privacy:true})});assert.equal(career.status,201);result.careerId=(await career.json()).id;
  await app.stop();app=undefined;
  // Populated backup, restored into a different EMPTY database, never --clean.

@@ -6,7 +6,8 @@ import { isolatedDatabaseUrl } from '../server/postgres-test-config';
 
 export async function migratePostgresTest(connectionString: string) {
   const pool = new Pool({connectionString:isolatedDatabaseUrl(connectionString),connectionTimeoutMillis:3000});
-  const sql = await readFile(new URL('../migrations/001-intake.sql',import.meta.url),'utf8');
+  // Git checkouts may use CRLF on Windows and LF on Linux/Dokploy.
+  const sql = (await readFile(new URL('../migrations/001-intake.sql',import.meta.url),'utf8')).replaceAll('\r\n','\n');
   const checksum = createHash('sha256').update(sql).digest('hex');
   const client=await pool.connect();
   try {
