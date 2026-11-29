@@ -6,9 +6,12 @@ import { isolatedDatabaseUrl } from '../server/postgres-test-config';
 
 export async function migratePostgresTest(connectionString: string) {
   const pool = new Pool({connectionString:isolatedDatabaseUrl(connectionString),connectionTimeoutMillis:3000});
-  // Git checkouts may use CRLF on Windows and LF on Linux/Dokploy.
-  const sql = (await readFile(new URL('../migrations/001-intake.sql',import.meta.url),'utf8')).replaceAll('\r\n','\n');
-  const checksum = createHash('sha256').update(sql).digest('hex');
+  const files = ['001-intake.sql','002-file-import-journal.sql','003-test-staff-acceptance.sql'];
+  const migrations = await Promise.all(files.map(async (file,index) => {
+    // Git checkouts may use CRLF on Windows and LF on Linux/Dokploy.
+    const sql=(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8')).replaceAll('\r\n','\n');
+    return {version:index+1,sql,checksum:createHash('sha256').update(sql).digest('hex')};
+  }));
   const client=await pool.connect();
   try {
     await client.query('BEGIN');
@@ -16,9 +19,11 @@ export async function migratePostgresTest(connectionString: string) {
     await client.query('CREATE SCHEMA IF NOT EXISTS assist_intake');
     await client.query('REVOKE ALL ON SCHEMA assist_intake FROM PUBLIC');
     await client.query('CREATE TABLE IF NOT EXISTS assist_intake.migrations(version integer PRIMARY KEY, checksum text NOT NULL)');
-    const prior=(await client.query('SELECT checksum FROM assist_intake.migrations WHERE version=1')).rows[0];
-    if(prior && prior.checksum!==checksum)throw new Error('Migration checksum differs; never rewrite an applied migration');
-    if(!prior){await client.query(sql);await client.query('INSERT INTO assist_intake.migrations VALUES(1,$1)',[checksum]);}
+    for(const {version,sql,checksum} of migrations){
+      const prior=(await client.query('SELECT checksum FROM assist_intake.migrations WHERE version=$1',[version])).rows[0];
+      if(prior && prior.checksum!==checksum)throw new Error('Migration checksum differs; never rewrite an applied migration');
+      if(!prior){await client.query(sql);await client.query('INSERT INTO assist_intake.migrations VALUES($1,$2)',[version,checksum]);}
+    }
     await client.query('COMMIT');
   } catch(error){await client.query('ROLLBACK');throw error;}
   finally{client.release();await pool.end();}

@@ -4,7 +4,7 @@ import type { Contact, InsertContact, InsertJobApplication, JobApplication } fro
 import { contactFieldsSchema, insertContactSchema, insertJobApplicationSchema, jobApplicationFieldsSchema } from '../src/shared/schemas';
 import { calculateDemoEstimate, demoEstimateSchema } from '../src/shared/pricing';
 import { ContactReplayConflict } from './file-storage';
-import type { SubmissionStorage } from './submission-storage';
+import type { SubmissionStorage, TestAcceptance } from './submission-storage';
 
 function contact(row: QueryResultRow): Contact {
   const input = contactFieldsSchema.parse(row.payload);
@@ -52,6 +52,19 @@ export class PostgresStorage implements SubmissionStorage {
   async getTestContact(id: number, assignee: string) {
     const row = (await this.pool.query('SELECT * FROM assist_intake.contacts WHERE id=$1 AND assignee=$2',[id,assignee])).rows[0];
     return row ? contact(row) : undefined;
+  }
+  async listTestContacts(assignee: string, before?: number) {
+    return (await this.pool.query('SELECT * FROM assist_intake.contacts WHERE assignee=$1 AND ($2::integer IS NULL OR id<$2) ORDER BY id DESC LIMIT 25',[assignee,before??null])).rows.map(contact);
+  }
+  async getTestAcceptance(id: number, assignee: string): Promise<TestAcceptance | undefined> {
+    const row=(await this.pool.query(`SELECT r.* FROM assist_intake.test_staff_receipts r JOIN assist_intake.contacts c ON c.id=r.request_id WHERE c.id=$1 AND c.assignee=$2`,[id,assignee])).rows[0];
+    return row?{requestId:row.request_id,actor:row.actor,acceptedAt:new Date(row.accepted_at)}:undefined;
+  }
+  async acceptTestContact(id: number, assignee: string): Promise<TestAcceptance | undefined> {
+    const row=(await this.pool.query(`INSERT INTO assist_intake.test_staff_receipts(request_id,actor)
+      SELECT id,assignee FROM assist_intake.contacts WHERE id=$1 AND assignee=$2
+      ON CONFLICT(request_id) DO NOTHING RETURNING *`,[id,assignee])).rows[0];
+    return row?{requestId:row.request_id,actor:row.actor,acceptedAt:new Date(row.accepted_at)}:this.getTestAcceptance(id,assignee);
   }
   async recordTestNotification(id: number, assignee: string, success: boolean) {
     // Simulation only; atomic retries never touch the original inquiry payload.

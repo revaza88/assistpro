@@ -33,6 +33,8 @@ async function grant(databasePool){
  GRANT INSERT(payload,idempotency_key,payload_fingerprint,assignee,demo_estimate) ON assist_intake.contacts TO ${runtimeRole};
  GRANT INSERT(payload) ON assist_intake.job_applications TO ${runtimeRole};
  GRANT UPDATE(notification,attempts) ON assist_intake.contacts TO ${runtimeRole};
+ GRANT SELECT ON assist_intake.test_staff_receipts TO ${runtimeRole};
+ GRANT INSERT(request_id,actor) ON assist_intake.test_staff_receipts TO ${runtimeRole};
  GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA assist_intake TO ${runtimeRole};`);
 }
 async function startApp(databaseUrl,disabled=false){
@@ -63,9 +65,9 @@ try{
  const ddl=(await admin.query("SELECT format('CREATE ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE', $1::text,$2::text) AS ddl",[runtimeRole,runtimePassword])).rows[0].ddl;await admin.query(ddl);await grant(admin);
  runtime=new Pool({connectionString:runtimeUrl});runtime.on('error',()=>{});
  assert.deepEqual((await runtime.query('SELECT rolsuper,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user')).rows[0],{rolsuper:false,rolcreatedb:false,rolcreaterole:false});
- const tests=spawnSync(process.execPath,['--import','tsx','--test','server/postgres-storage.test.ts'],{env:{...process.env,ASSIST_PG_TEST_URL:runtimeUrl},encoding:'utf8'});
+ const tests=spawnSync(process.execPath,['--import','tsx','--test','server/postgres-storage.test.ts'],{env:{...process.env,ASSIST_PG_TEST_URL:runtimeUrl,ASSIST_PG_ADMIN_URL:adminUrl},encoding:'utf8'});
  await writeFile(path.join(dir,'postgres-tests.txt'),tests.stdout+tests.stderr);assert.equal(tests.status,0,'PostgreSQL regression suite failed (see local log)');result.postgresTestsPassed=true;
- await admin.query('TRUNCATE assist_intake.contacts,assist_intake.job_applications RESTART IDENTITY');
+ await admin.query('TRUNCATE assist_intake.test_staff_receipts,assist_intake.contacts,assist_intake.job_applications,assist_intake.file_imports RESTART IDENTITY');
  app=await startApp(runtimeUrl);
  let payload,key,id;
  if(!apiOnly){
@@ -91,7 +93,12 @@ try{
  }
  result.requestId=id;assert.equal((await post(app.origin,payload,key)).status,201);assert.equal((await admin.query('SELECT count(*)::int AS n FROM assist_intake.contacts')).rows[0].n,1);result.countAfterRetry=1;
  for(const [credential,status]of[[null,401],[other,403]])assert.equal((await staff(app.origin,id,credential)).status,status);
- const record=await(await staff(app.origin,id)).json();assert.equal(record.id,id);assert.equal(record.message,payload.message);assert.deepEqual(record.services,payload.services);assert.ok(record.createdAt);result.staffLookup={id:record.id,createdAt:record.createdAt,services:record.services,assignee:record.testHandoff.assignee,syntheticRoleOnly:true};
+ let record=await(await staff(app.origin,id)).json();assert.equal(record.id,id);assert.equal(record.message,payload.message);assert.deepEqual(record.services,payload.services);assert.ok(record.createdAt);result.staffLookup={id:record.id,createdAt:record.createdAt,services:record.services,assignee:record.testHandoff.assignee,syntheticRoleOnly:true};
+ const queue=await fetch(app.origin+'/api/test-staff/queue',{headers:{Authorization:'Bearer '+token}});assert.equal(queue.status,200);assert.equal((await queue.json()).items[0].id,id);
+ assert.equal((await fetch(app.origin+'/api/test-staff/queue',{headers:{Authorization:'Bearer '+other}})).status,403);
+ const accept=confirmed=>fetch(app.origin+'/api/test-staff/requests/'+id+'/accept',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({confirmed})});
+ assert.equal((await accept(false)).status,400);const accepted=await accept(true);assert.equal(accepted.status,200);const receipt=await accepted.json();assert.equal(receipt.actualDelivery,false);assert.deepEqual(await(await accept(true)).json(),receipt);
+ record=await(await staff(app.origin,id)).json();assert.equal(record.acceptance.requestId,id);result.testAcceptance={...record.acceptance,syntheticRoleOnly:true};
  assert.equal((await post(app.origin,{...payload,message:'შეცვლილი ტექსტი'},key)).status,409);
  await app.stop();app=await startApp(runtimeUrl);assert.equal((await(await post(app.origin,payload,key)).json()).id,id);assert.equal((await(await staff(app.origin,id)).json()).createdAt,record.createdAt);result.appRestartPreserved=true;
  // Real database outage: API must reject, then recover using the same key.
@@ -105,7 +112,7 @@ try{
  const dump=docker(['exec',name,'pg_dump','-U','postgres','-d','assist_test_pilot','-Fc']);await writeFile(path.join(dir,'synthetic.dump'),dump);result.backupSha256=createHash('sha256').update(dump).digest('hex');
  docker(['exec',name,'createdb','-U','postgres','assist_test_restore']);docker(['cp',path.join(dir,'synthetic.dump'),name+':/tmp/synthetic.dump']);docker(['exec',name,'pg_restore','-U','postgres','--exit-on-error','--no-owner','--no-acl','-d','assist_test_restore','/tmp/synthetic.dump']);
  const restoredUrl=runtimeUrl.replace('/assist_test_pilot','/assist_test_restore'),restoredAdmin=new Pool({connectionString:adminUrl.replace('/assist_test_pilot','/assist_test_restore')});
- try{await grant(restoredAdmin);for(const table of ['contacts','job_applications']){const sql=`SELECT * FROM assist_intake.${table} ORDER BY id`;assert.deepEqual((await restoredAdmin.query(sql)).rows,(await admin.query(sql)).rows);const sequence=`SELECT last_value,is_called FROM assist_intake.${table}_id_seq`;assert.deepEqual((await restoredAdmin.query(sequence)).rows,(await admin.query(sequence)).rows);}assert.deepEqual((await restoredAdmin.query('SELECT * FROM assist_intake.migrations')).rows,(await admin.query('SELECT * FROM assist_intake.migrations')).rows);}finally{await restoredAdmin.end();}
+ try{await grant(restoredAdmin);for(const table of ['contacts','job_applications']){const sql=`SELECT * FROM assist_intake.${table} ORDER BY id`;assert.deepEqual((await restoredAdmin.query(sql)).rows,(await admin.query(sql)).rows);const sequence=`SELECT last_value,is_called FROM assist_intake.${table}_id_seq`;assert.deepEqual((await restoredAdmin.query(sequence)).rows,(await admin.query(sequence)).rows);}for(const [table,order] of [['migrations','version'],['file_imports','source_sha256'],['test_staff_receipts','request_id']]){const sql=`SELECT * FROM assist_intake.${table} ORDER BY ${order}`;assert.deepEqual((await restoredAdmin.query(sql)).rows,(await admin.query(sql)).rows);}}finally{await restoredAdmin.end();}
  app=await startApp(restoredUrl);assert.equal((await(await post(app.origin,payload,key)).json()).id,id);assert.deepEqual(await(await staff(app.origin,id)).json(),record);result.restoredDataMatches=true;result.restoredReplayId=id;
  await app.stop();app=await startApp(runtimeUrl,true);assert.equal((await post(app.origin,payload,randomUUID())).status,503);assert.equal((await staff(app.origin,id)).status,404);assert.equal((await admin.query('SELECT count(*)::int AS n FROM assist_intake.contacts')).rows[0].n,2);result.disabledWrites=0;
  if(browser){const page=await browser.newPage({viewport:{width:390,height:844}});await page.goto(app.origin+'/contact');await page.locator('fieldset[disabled]').waitFor();assert.ok(await page.locator('a[href="mailto:info@assist.ge"]').count());await page.screenshot({path:path.join(dir,'disabled-contact-390.png')});await page.close();}

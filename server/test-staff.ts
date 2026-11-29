@@ -36,13 +36,28 @@ export function registerTestStaff(app: Express, storage: SubmissionStorage) {
   };
   app.use('/api/test-staff',rateLimit({windowMs:60_000,max:30,standardHeaders:true,legacyHeaders:false}),authorize);
   const validId = (id:string) => /^[1-9]\d{0,8}$/.test(id) ? Number(id) : null;
+  if(storage.listTestContacts && storage.acceptTestContact && storage.getTestAcceptance){
+    app.get('/api/test-staff/queue',async(req,res)=>{
+      const before=req.query.before===undefined?undefined:typeof req.query.before==='string'?validId(req.query.before):null;
+      if(before===null){res.sendStatus(400);return;}
+      try{const items=await storage.listTestContacts!(settings.assignee,before);res.json({testOnly:true,items:items.map(({id,createdAt,industry,services,message})=>({id,createdAt,industry,services,message})),nextBefore:items.length===25?items.at(-1)?.id:null});}
+      catch{res.status(503).json({code:'TEST_QUEUE_UNAVAILABLE'});}
+    });
+    app.post('/api/test-staff/requests/:id/accept',async(req,res)=>{
+      const id=validId(req.params.id);if(!id){res.sendStatus(400);return;}
+      if(!req.body||Object.keys(req.body).length!==1||req.body.confirmed!==true){res.status(400).json({code:'EXPLICIT_TEST_CONFIRMATION_REQUIRED'});return;}
+      try{const acceptance=await storage.acceptTestContact!(id,settings.assignee);if(!acceptance){res.sendStatus(404);return;}res.json({testOnly:true,acceptance,actualDelivery:false});}
+      catch{res.status(503).json({code:'TEST_ACCEPTANCE_UNAVAILABLE'});}
+    });
+  }
   app.get('/api/test-staff/requests/:id',async(req,res) => {
     const id=validId(req.params.id);if(!id){res.sendStatus(400);return;}
     try {
     const record=await storage.getTestContact(id,settings.assignee);
     if(!record){res.sendStatus(404);return;}
     const {firstName,lastName,email,phone,message,industry,services,createdAt,testHandoff}=record;
-    res.json({testOnly:true,id,firstName,lastName,email,phone,message,industry,services,createdAt,testHandoff});
+    const acceptance=storage.getTestAcceptance?await storage.getTestAcceptance(id,settings.assignee):undefined;
+    res.json({testOnly:true,id,firstName,lastName,email,phone,message,industry,services,createdAt,testHandoff,...(storage.getTestAcceptance?{acceptance:acceptance??null}:{})});
     } catch {res.status(503).json({code:'TEST_LOOKUP_UNAVAILABLE'});}
   });
   app.post('/api/test-staff/requests/:id/notification-attempt',async(req,res) => {

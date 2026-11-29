@@ -5,6 +5,10 @@ import {Pool} from 'pg';
 import {PostgresStorage} from './postgres-storage';
 import {ContactReplayConflict} from './file-storage';
 import {isolatedDatabaseUrl,postgresTestConfig} from './postgres-test-config';
+import {mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {FileStorage} from './file-storage';
+import {importPostgresTest} from '../scripts/import-postgres-test';
 
 test('PostgreSQL pilot configuration never uses live/default DB or a public bind',()=>{
  const base={SUBMISSION_STORAGE:'postgres-test',INTAKE_MODE:'local',HOST:'127.0.0.1',INDEXING_ENABLED:'false',POSTGRES_TEST_DATABASE_URL:'postgres://test:synthetic@127.0.0.1:5555/assist_test_unit'};
@@ -39,7 +43,7 @@ test('real PostgreSQL: concurrency, replay/conflict, roles, failures and notific
   assert.equal(await storage.getTestContact(id,'someone-else'),undefined);assert.equal((await storage.getTestContact(id,'qa-responsible'))?.id,id);
  });
  await t.test('runtime role cannot alter schema, erase rows, overwrite payload or bypass consent constraint',async()=>{
-  for(const sql of ['CREATE TABLE assist_intake.forbidden(id int)','DELETE FROM assist_intake.contacts','UPDATE assist_intake.contacts SET payload=\'{}\'::jsonb',"INSERT INTO assist_intake.contacts(payload,payload_fingerprint) VALUES('{}','"+'a'.repeat(64)+"')"]){await assert.rejects(pool.query(sql));}
+  for(const sql of ['CREATE TABLE assist_intake.forbidden(id int)','DELETE FROM assist_intake.contacts','SELECT * FROM assist_intake.file_imports','UPDATE assist_intake.contacts SET payload=\'{}\'::jsonb',"INSERT INTO assist_intake.contacts(payload,payload_fingerprint) VALUES('{}','"+'a'.repeat(64)+"')"]){await assert.rejects(pool.query(sql));}
  });
  await t.test('failed insert is rolled back and pool remains usable',async()=>{
   const before=(await storage.getAllContacts()).length;
@@ -62,6 +66,39 @@ test('real PostgreSQL: concurrency, replay/conflict, roles, failures and notific
  });
  await t.test('career API storage methods preserve validated payload and dates',async()=>{
   const row=await storage.createJobApplication({...input,lastName:'ტესტი',position:'სატესტო პოზიცია'});assert.ok(row.createdAt instanceof Date);assert.equal((await storage.getAllJobApplications())[0].id,row.id);
+ });
+ await t.test('assigned test queue and durable acceptance are isolated, immutable and idempotent',async()=>{
+  assert.ok((await storage.listTestContacts('qa-responsible')).some(row=>row.id===id));assert.equal((await storage.listTestContacts('unassigned')).length,0);
+  assert.equal(await storage.acceptTestContact(id,'unassigned'),undefined);
+  const [first,second]=await Promise.all([storage.acceptTestContact(id,'qa-responsible'),otherProcess.acceptTestContact(id,'qa-responsible')]);
+  assert.deepEqual(first,second);assert.equal(first?.requestId,id);assert.equal(first?.actor,'qa-responsible');assert.ok(first?.acceptedAt instanceof Date);
+  await assert.rejects(pool.query('UPDATE assist_intake.test_staff_receipts SET actor=$1 WHERE request_id=$2',['unassigned',id]));
+  await assert.rejects(pool.query('DELETE FROM assist_intake.test_staff_receipts WHERE request_id=$1',[id]));
+  assert.deepEqual(await otherProcess.getTestAcceptance(id,'qa-responsible'),first);assert.equal(await storage.getTestAcceptance(id,'unassigned'),undefined);
+ });
+ await t.test('synthetic FileStorage import: dry-run, concurrent replay, preserved identities, conflict rollback and refusal gates',async()=>{
+  const adminUrl=isolatedDatabaseUrl(process.env.ASSIST_PG_ADMIN_URL),owner=new Pool({connectionString:adminUrl});
+  await mkdir('.artifacts/file-import-fixtures',{recursive:true});const dir=await mkdtemp(path.resolve('.artifacts/file-import-fixtures/run-')),source=path.join(dir,'source.json');
+  const file=new FileStorage(source),importKey=randomUUID();
+  const legacyInput={...input,message:'გამოგონილი ისტორიული მოთხოვნა',calculator:{industry:'service' as const,documents:100,employees:5,vat:false,type:'monthly' as const}};
+  await file.createContact(legacyInput,importKey,'qa-responsible');await file.createJobApplication({firstName:input.firstName,lastName:'ტესტი',email:input.email,privacy:true,position:'საცდელი პოზიცია'});
+  const raw=JSON.parse(await readFile(source,'utf8'));raw.contacts[0].id=1001;raw.contacts[0].createdAt='2026-11-01T08:00:00.000Z';raw.jobApplications[0].id=2001;raw.jobApplications[0].createdAt='2026-11-01T09:00:00.000Z';await writeFile(source,JSON.stringify(raw));
+  const before=await readFile(source);const count=async()=>(await owner.query('SELECT count(*)::int AS n FROM assist_intake.contacts')).rows[0].n;
+  const originalCount=await count();
+  try{
+   const dry=await importPostgresTest({connectionString:adminUrl,source});assert.equal(dry.applied,false);assert.equal(dry.wouldInsertContacts,1);assert.equal(await count(),originalCount);assert.equal((await owner.query('SELECT count(*)::int AS n FROM assist_intake.file_imports')).rows[0].n,0);
+   const concurrent=await Promise.all([importPostgresTest({connectionString:adminUrl,source,apply:true}),importPostgresTest({connectionString:adminUrl,source,apply:true})]);assert.equal(concurrent.filter(r=>r.replayed).length,1);assert.equal(concurrent.reduce((n,r)=>n+r.contactsInserted,0),1);assert.equal(await count(),originalCount+1);
+   const row=await storage.getTestContact(1001,'qa-responsible');assert.equal(row?.createdAt.toISOString(),raw.contacts[0].createdAt);assert.deepEqual(row?.demoEstimate,raw.contacts[0].demoEstimate);assert.deepEqual(row?.services,input.services);assert.equal((await storage.createContact(legacyInput,importKey)).id,1001);assert.ok((await storage.createContact(input,randomUUID())).id>1001);
+   assert.ok((await storage.getAllJobApplications()).some(r=>r.id===2001&&r.createdAt.toISOString()===raw.jobApplications[0].createdAt));
+   const countBeforeConflict=await count(),sequenceBefore=(await owner.query('SELECT last_value,is_called FROM assist_intake.contacts_id_seq')).rows;
+   const bad=structuredClone(raw);bad.contacts=[{...bad.contacts[0],id:1500,idempotencyKey:randomUUID()}, {...bad.contacts[0],message:'შეცვლილი შინაარსი'}];const conflict=path.join(dir,'conflict.json');await writeFile(conflict,JSON.stringify(bad));
+   await assert.rejects(importPostgresTest({connectionString:adminUrl,source:conflict,apply:true}),/conflict/);assert.equal(await count(),countBeforeConflict);assert.equal(await storage.getTestContact(1500,'qa-responsible'),undefined);assert.deepEqual((await owner.query('SELECT last_value,is_called FROM assist_intake.contacts_id_seq')).rows,sequenceBefore);
+   for(const change of[{privacy:false},{email:'fixture@example.com'},{transcript:'DO_NOT_IMPORT_TRANSCRIPT'}]){
+    const rejected=structuredClone(raw);Object.assign(rejected.contacts[0],change);const denied=path.join(dir,'denied.json');await writeFile(denied,JSON.stringify(rejected));await assert.rejects(importPostgresTest({connectionString:adminUrl,source:denied,apply:true}));assert.equal(await count(),countBeforeConflict);
+   }
+   await assert.rejects(importPostgresTest({connectionString:process.env.ASSIST_PG_TEST_URL!,source,apply:true}));
+   assert.deepEqual(await readFile(source),before);
+  }finally{await owner.end();}
  });
  }finally{await pool.end();await anotherPool.end();}
 });

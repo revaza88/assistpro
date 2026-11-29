@@ -78,7 +78,7 @@ settings are **not** instructions to connect the deployed website to its live DB
    snapshot and a database dump. Do not assume the deployed DB is still empty.
 2. An authorized migration operator uses a separate owner credential. The pilot
    runner `npm run migrate:postgres-test` reads `POSTGRES_TEST_ADMIN_URL`, applies
-   `migrations/001-intake.sql` in a transaction under an advisory lock and records
+   ordered `migrations/001`–`003` files in a transaction under an advisory lock and records
    its checksum. Reapplying is a no-op; editing an applied file is rejected.
    No DDL is run during app startup. This runner also refuses the live DB name.
 3. For a future real import, inventory contacts/career records, validate consent,
@@ -86,8 +86,8 @@ settings are **not** instructions to connect the deployed website to its live DB
    timestamps and keys; recompute fingerprints from the same normalized input as
    the adapter. Set identity sequences beyond imported maxima. Consent=false or
    invalid historical rows require explicit review/quarantine, not silent loss or
-   fabricated consent. An actual legacy-data import is **not implemented/tested**
-   here; the migration tested here creates the schema in a new isolated database.
+   fabricated consent. A guarded **synthetic** importer is now implemented/tested;
+   importing real historical client data is still not authorized or tested.
 4. Compare counts, all validated fields and replay/conflict behavior before any
    cutover. Create a least-privilege runtime role. On Dokploy, a reviewed private
    application-to-DB network is required; keep PostgreSQL ports unpublished and
@@ -115,6 +115,58 @@ settings are **not** instructions to connect the deployed website to its live DB
 - Existing production dumps are on the same host. This local restore test does
   not establish off-host recovery or RPO/RTO. Off-host destination, retention,
   restoration access and alert recipient remain separate approvals.
+
+## Guarded FileStorage import and test queue — continuation
+
+`npm run import:postgres-test -- --source .artifacts/fixture.json` defaults to a
+dry-run. `--apply` is required to write. It reads only `POSTGRES_TEST_ADMIN_URL`,
+uses the same strict loopback/assist_test_* guard, and never creates migrations on
+its own. The source must resolve inside `.artifacts`, be JSON under 5MB / 5000
+rows, and contain only synthetic `.invalid` email records without phone numbers.
+This restriction is deliberate; it is not a general production importer.
+
+Consent/field/duplicate validation precedes DB work. One transaction locks both
+submission tables, preserves IDs, timestamps, keys and historical demo snapshots,
+and records a source SHA-256 receipt in operator-only `file_imports`. Repeating the
+same file verifies rows and adds no duplicates. An ID/key/content conflict rolls
+back the entire batch, including rows inserted earlier in that attempt. Source
+JSON is never changed. The runtime role cannot run the import or read its journal.
+Identity sequences are advanced with transactional `ALTER SEQUENCE RESTART`, never
+lowered; the old `setval` behavior would not roll back with a failed transaction.
+New writes are tested to continue above imported IDs. Real-data null/invalid/
+missing-consent records require a separately approved review, not silent repair.
+
+PostgreSQL test staff additionally has a bounded assigned-only queue and a durable
+receipt. These endpoints exist only behind the existing test-staff loopback/bearer
+guard, not as a public admin panel:
+
+```text
+GET  /api/test-staff/queue[?before=ID]
+GET  /api/test-staff/requests/ID
+POST /api/test-staff/requests/ID/accept   {"confirmed":true}
+```
+
+The queue exposes no contact email/phone. Accept requires an explicit boolean,
+records the server-derived test role and database timestamp, and replays the same
+receipt on concurrent/repeated acceptance. The runtime role cannot update/delete
+receipts. Staff lookup returns acceptance separately from notification state.
+Backup/restore includes receipts, and the acceptance survives app restart. Actual
+human identity/MFA/login, real message delivery and reassignment are **not** added
+by these technical test endpoints. A `qa-responsible` receipt is not a named
+employee acknowledgment; an automated test must not be labelled a human action.
+
+With isolated `TEST_STAFF_ORIGIN` and `TEST_STAFF_TOKEN` already configured:
+
+```sh
+node scripts/test-staff-queue.mjs list
+node scripts/test-staff-lookup.mjs 1
+# Only after the recipient personally reviews that record:
+node scripts/test-staff-queue.mjs accept 1 --confirm
+```
+
+The user's personal work email was requested for the next identity stage. No real
+account, invitation, privilege expansion, external identity provider or email has
+been created while that information/identity configuration remains unconfirmed.
 
 ## Reproduce without touching production
 
@@ -159,8 +211,9 @@ must not be relabelled as PostgreSQL staff-system acceptance.
    enforcement, per-user/IP limits and an emergency off switch; the simulation's
    per-process counter is not a production monetary cap. No key/provider added.
 5. Staff sees only assigned records under production identity/authorization, with
-   separate viewed/accepted timestamps and audit history. Implement and test this
-   separately; current `qa-responsible` remains synthetic. A real notification
+   separate viewed/accepted timestamps and audit history. A durable test-role
+   acceptance now exists; real login, viewed history and named employee identity
+   still need their own implementation. Current `qa-responsible` remains synthetic. A real notification
    would need transactional outbox/retry, a confirmed destination and separate
    authorization. Saving, staff acceptance and delivery stay distinct.
 6. Keep `CHAT_MODE=disabled`, `INTAKE_MODE=disabled`, `INDEXING_ENABLED=false` and

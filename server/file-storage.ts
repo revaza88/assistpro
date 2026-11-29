@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 
 export class ContactReplayConflict extends Error {}
 
-const savedDataSchema = z.object({
+export const savedDataSchema = z.object({
   version: z.literal(1),
   contacts: z.array(contactFieldsSchema.extend({
     idempotencyKey: z.string().uuid().optional(),

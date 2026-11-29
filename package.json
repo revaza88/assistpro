@@ -40,7 +40,8 @@
     "qa:intake-pilot": "node --import tsx scripts/intake-pilot-qa.ts",
     "test:postgres": "node --import tsx --test server/postgres-storage.test.ts",
     "qa:postgres": "node --import tsx scripts/postgres-pilot-qa.mjs",
-    "migrate:postgres-test": "node --import tsx scripts/migrate-postgres-test.ts"
+    "migrate:postgres-test": "node --import tsx scripts/migrate-postgres-test.ts",
+    "import:postgres-test": "node --import tsx scripts/import-postgres-test.ts"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
