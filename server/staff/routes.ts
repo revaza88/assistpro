@@ -49,7 +49,8 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
     res.set({
       "Cache-Control": "no-store",
       "X-Robots-Tag": "noindex,nofollow",
-      "Referrer-Policy": "no-referrer",
+      // Keep native same-origin form Origin usable; send no referrer externally.
+      "Referrer-Policy": "same-origin",
     });
     if (
       !["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(

@@ -148,7 +148,7 @@ export async function staffScenario({
         lastName: "სატესტო",
         email: "work-pilot@example.invalid",
         message:
-          "დამტკიცებული სატესტო აღწერა: მაღაზიის მიმდინარე აღრიცხვა და საგადასახადო კონსულტაცია. <script>window.UNSAFE=true</script>",
+          "დამტკიცებული სატესტო აღწერა: მაღაზიის მიმდინარე აღრიცხვა. <script>window.UNSAFE=true</script>",
         industry: "retail",
         services: ["bookkeeping", "tax-advice"],
         privacy: true,
@@ -355,11 +355,40 @@ export async function staffScenario({
       await page.goto(app.origin + "/staff/login");
       await page.getByLabel("სატესტო ელფოსტა", { exact: true }).fill(b.email);
       await page.getByLabel("პაროლი", { exact: true }).fill(b.password);
+      const signingIn = page.waitForResponse(
+        (r) =>
+          r.url().endsWith("/staff/login") && r.request().method() === "POST",
+      );
       await page.getByRole("button", { name: "შესვლა", exact: true }).click();
+      const signResponse = await signingIn;
+      if (signResponse.status() !== 303)
+        await page.screenshot({
+          path: path.join(dir, "staff-login-error.png"),
+          fullPage: true,
+        });
+      const requestHeaders = await signResponse.request().allHeaders();
+      assert.equal(
+        signResponse.status(),
+        303,
+        "browser login response " +
+          JSON.stringify({
+            origin: requestHeaders.origin,
+            site: requestHeaders["sec-fetch-site"],
+            cookiePresent: !!requestHeaders.cookie,
+          }),
+      );
+      await page.waitForURL("**/staff/requests");
       await page
         .getByLabel("განაცხადის ნომერი", { exact: true })
         .fill(String(id));
       await page.getByRole("button", { name: "მოძებნა", exact: true }).click();
+      await page
+        .getByRole("link", { name: "განაცხადი #" + id, exact: true })
+        .waitFor();
+      await page.screenshot({
+        path: path.join(dir, "staff-queue-1440.png"),
+        fullPage: true,
+      });
       await page
         .getByRole("link", { name: "განაცხადი #" + id, exact: true })
         .click();
@@ -401,7 +430,19 @@ export async function staffScenario({
         ),
       );
       await page.keyboard.press("Enter");
-      await page.getByText("დამუშავება დასრულებული", { exact: false }).count();
+      await page
+        .locator(".staff-status")
+        .getByText("დასრულებული", { exact: true })
+        .waitFor();
+      await page.screenshot({
+        path: path.join(dir, "staff-completed-390.png"),
+        fullPage: true,
+      });
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page.screenshot({
+        path: path.join(dir, "staff-completed-1440.png"),
+        fullPage: true,
+      });
       await page.getByRole("button", { name: "გასვლა", exact: true }).click();
       await page
         .getByRole("heading", { name: "შესვლა", exact: true })
@@ -504,12 +545,27 @@ export async function staffScenario({
       [b.id],
     );
     const fresh = await login(b),
-      f = await state(fresh, id);
+      f = await state(fresh, id),
+      revoked = new Map(fresh);
     assert.equal(
       (await call(fresh, "/staff/logout", { _csrf: f.token })).status,
       303,
     );
     assert.equal((await call(fresh, "/staff/requests")).status, 303);
+    assert.equal(
+      (await call(revoked, "/staff/requests")).status,
+      303,
+      "logged-out token cannot be reused",
+    );
+    await owner.query(
+      "UPDATE assist_intake.staff_sessions SET expires_at=now()-interval '1 second' WHERE user_id=$1",
+      [a.id],
+    );
+    assert.equal(
+      (await call(ja, "/staff/requests")).status,
+      303,
+      "expired session rejected",
+    );
     await app.stop();
     app = undefined;
     const dump = docker([
@@ -561,7 +617,8 @@ export async function staffScenario({
         ["staff_events", "id"],
         ["migrations", "version"],
       ]) {
-        const sql = `SELECT * FROM assist_intake.${table} ORDER BY ${order}`;
+        // Preserve timestamp microseconds too: do not compare JS Date truncations.
+        const sql = `SELECT to_jsonb(t) AS row FROM (SELECT * FROM assist_intake.${table} ORDER BY ${order}) t`;
         assert.deepEqual(
           (await restored.query(sql)).rows,
           (await owner.query(sql)).rows,

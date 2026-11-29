@@ -66,6 +66,10 @@ try{
  result.checks.push('Versioned migration applies once; second invocation preserves schema; mismatched checksum is rejected');
  const ddl=(await admin.query("SELECT format('CREATE ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE', $1::text,$2::text) AS ddl",[runtimeRole,runtimePassword])).rows[0].ddl;await admin.query(ddl);await grant(admin);
  runtime=new Pool({connectionString:runtimeUrl});runtime.on('error',()=>{});
+ if(process.argv.includes('--staff-only')){
+  if(!apiOnly){const require=createRequire(import.meta.url),{chromium}=require('playwright');browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});}
+  result.staffPilot=await staffScenario({adminUrl,runtimeUrl,runtimeRole,grant,startApp,docker,name,dir,browser});result.passed=true;
+ }else{
  assert.deepEqual((await runtime.query('SELECT rolsuper,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user')).rows[0],{rolsuper:false,rolcreatedb:false,rolcreaterole:false});
  const tests=spawnSync(process.execPath,['--import','tsx','--test','server/postgres-storage.test.ts'],{env:{...process.env,ASSIST_PG_TEST_URL:runtimeUrl,ASSIST_PG_ADMIN_URL:adminUrl},encoding:'utf8'});
  await writeFile(path.join(dir,'postgres-tests.txt'),tests.stdout+tests.stderr);assert.equal(tests.status,0,'PostgreSQL regression suite failed (see local log)');result.postgresTestsPassed=true;
@@ -123,6 +127,7 @@ try{
  result.checks.push('Assigned synthetic staff API 401/403 isolation; 409 conflict; real app restart and DB stop/start; populated dump restored with exact row/migration/sequence match; same-key replay after restore; disabled intake writes nothing');
  if(process.argv.includes('--staff')){await app.stop();app=undefined;result.staffPilot=await staffScenario({adminUrl,runtimeUrl,runtimeRole,grant,startApp,docker,name,dir,browser,assertPrivateLogs:values=>{for(const value of values)assert.ok(!logs.includes(value),'Staff confidential data entered application logs');}});}
  result.passed=true;
+ }
 }catch(error){result.passed=false;result.error=String(error?.stack??error).replaceAll(adminPassword,'[redacted]').replaceAll(runtimePassword,'[redacted]').replaceAll(token,'[redacted]');process.exitCode=1;}
 finally{
  await app?.stop();await browser?.close();await runtime?.end();await admin?.end();
