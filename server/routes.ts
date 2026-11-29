@@ -9,10 +9,13 @@ import { config } from './config';
 import { registerTestStaff } from './test-staff';
 import { registerChat } from './chat/routes';
 import { ContactReplayConflict } from './file-storage';
+import {registerStaffPilot} from './staff/routes';
 
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  const testStaff = registerTestStaff(app, storage);
+  registerStaffPilot(app,storage);
+  // Individual identities replace the legacy shared-token demo, never coexist.
+  const testStaff = process.env.STAFF_PILOT_MODE==='local' ? null : registerTestStaff(app, storage);
   registerChat(app);
   // Health check endpoint with detailed information
   app.get("/health", (req, res) => {

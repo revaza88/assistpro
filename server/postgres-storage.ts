@@ -17,7 +17,7 @@ function job(row: QueryResultRow): JobApplication {
 }
 export class PostgresStorage implements SubmissionStorage {
   readonly pool: Pool;
-  constructor(pool: Pool) {
+  constructor(pool: Pool, private staffAssignee?: string) {
     this.pool = pool;
     // A DB restart must not cause an unhandled idle-client error or leak SQL/PII.
     pool.on('error', () => console.error('PostgreSQL idle connection unavailable'));
@@ -41,6 +41,13 @@ export class PostgresStorage implements SubmissionStorage {
         const previous = await client.query('SELECT * FROM assist_intake.contacts WHERE idempotency_key=$1::uuid',[key]);
         row = previous.rows[0];
         if (!row || row.payload_fingerprint !== fingerprint) throw new ContactReplayConflict('Submission key already belongs to another payload');
+      }
+      if(inserted.rowCount && this.staffAssignee){
+        const assigned=await client.query(`INSERT INTO assist_intake.staff_requests(request_id,assignee)
+          SELECT $1,id FROM assist_intake.staff_users WHERE id=$2 AND active AND role='operator' RETURNING request_id`,[row.id,this.staffAssignee]);
+        if(assigned.rowCount!==1)throw new Error('STAFF_ASSIGNEE_UNAVAILABLE');
+        await client.query(`INSERT INTO assist_intake.staff_events(request_id,version,action,to_status,assignee,at)
+          SELECT request_id,version,'created',status,assignee,updated_at FROM assist_intake.staff_requests WHERE request_id=$1`,[row.id]);
       }
       const result = contact(row);
       await client.query('COMMIT');

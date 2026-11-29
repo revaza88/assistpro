@@ -10,6 +10,7 @@ import path from 'node:path';
 import {Pool} from 'pg';
 import {migratePostgresTest} from './migrate-postgres-test.ts';
 import {auditRelease} from './audit-release.mjs';
+import {staffScenario} from './staff-pilot-scenario.mjs';
 const apiOnly=process.argv.includes('--api-only');
 const image='postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7';
 await mkdir('.artifacts/postgres-pilot',{recursive:true});
@@ -37,10 +38,11 @@ async function grant(databasePool){
  GRANT INSERT(request_id,actor) ON assist_intake.test_staff_receipts TO ${runtimeRole};
  GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA assist_intake TO ${runtimeRole};`);
 }
-async function startApp(databaseUrl,disabled=false){
+async function startApp(databaseUrl,disabled=false,staffOptions={}){
  const socket=createServer().listen(0,'127.0.0.1');await once(socket,'listening');const port=socket.address().port;await new Promise(r=>socket.close(r));
  const origin='http://127.0.0.1:'+port;
  const env={...process.env,NODE_ENV:'production',HOST:'127.0.0.1',PORT:String(port),CORS_ORIGIN:origin,INTAKE_MODE:disabled?'disabled':'local',SUBMISSION_STORAGE:disabled?'file':'postgres-test',POSTGRES_TEST_DATABASE_URL:databaseUrl,INDEXING_ENABLED:'false',CHAT_MODE:disabled?'disabled':'simulation',TEST_STAFF_MODE:disabled?'disabled':'local',TEST_STAFF_TOKEN:token,TEST_OTHER_STAFF_TOKEN:other,TEST_NOTIFICATION_RESULT:'fail',DATA_FILE:path.join(dir,'disabled-file.json'),LOG_TO_FILE:'false'};
+ Object.assign(env,staffOptions,{STAFF_PILOT_MODE:disabled?'disabled':staffOptions.STAFF_PILOT_MODE??'disabled'});
  const child=spawn(process.execPath,['dist/index.js'],{env,stdio:['ignore','pipe','pipe']});child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
  const stop=async()=>{if(child.exitCode!==null)return;const closed=once(child,'close');child.kill();await closed;};
  try{for(let n=0;n<100;n++){try{if((await fetch(origin+'/health')).ok)return{origin,stop};}catch{}if(child.exitCode!==null)break;await delay(100);}throw Error('Local app failed to start');}catch(e){await stop();throw e;}
@@ -67,7 +69,7 @@ try{
  assert.deepEqual((await runtime.query('SELECT rolsuper,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user')).rows[0],{rolsuper:false,rolcreatedb:false,rolcreaterole:false});
  const tests=spawnSync(process.execPath,['--import','tsx','--test','server/postgres-storage.test.ts'],{env:{...process.env,ASSIST_PG_TEST_URL:runtimeUrl,ASSIST_PG_ADMIN_URL:adminUrl},encoding:'utf8'});
  await writeFile(path.join(dir,'postgres-tests.txt'),tests.stdout+tests.stderr);assert.equal(tests.status,0,'PostgreSQL regression suite failed (see local log)');result.postgresTestsPassed=true;
- await admin.query('TRUNCATE assist_intake.test_staff_receipts,assist_intake.contacts,assist_intake.job_applications,assist_intake.file_imports RESTART IDENTITY');
+ await admin.query('TRUNCATE assist_intake.staff_events,assist_intake.staff_requests,assist_intake.test_staff_receipts,assist_intake.contacts,assist_intake.job_applications,assist_intake.file_imports RESTART IDENTITY');
  app=await startApp(runtimeUrl);
  let payload,key,id;
  if(!apiOnly){
@@ -118,7 +120,9 @@ try{
  if(browser){const page=await browser.newPage({viewport:{width:390,height:844}});await page.goto(app.origin+'/contact');await page.locator('fieldset[disabled]').waitFor();assert.ok(await page.locator('a[href="mailto:info@assist.ge"]').count());await page.screenshot({path:path.join(dir,'disabled-contact-390.png')});await page.close();}
  if(!apiOnly)result.releaseAudit=await auditRelease(app.origin,result.sourceCommit);
  for(const sensitive of[adminPassword,runtimePassword,token,payload.email,payload.message])assert.ok(!logs.includes(sensitive),'Sensitive content entered application logs');assert.equal(result.externalBrowserRequests,0);
- result.checks.push('Assigned synthetic staff API 401/403 isolation; 409 conflict; real app restart and DB stop/start; populated dump restored with exact row/migration/sequence match; same-key replay after restore; disabled intake writes nothing');result.passed=true;
+ result.checks.push('Assigned synthetic staff API 401/403 isolation; 409 conflict; real app restart and DB stop/start; populated dump restored with exact row/migration/sequence match; same-key replay after restore; disabled intake writes nothing');
+ if(process.argv.includes('--staff')){await app.stop();app=undefined;result.staffPilot=await staffScenario({adminUrl,runtimeUrl,runtimeRole,grant,startApp,docker,name,dir,browser,assertPrivateLogs:values=>{for(const value of values)assert.ok(!logs.includes(value),'Staff confidential data entered application logs');}});}
+ result.passed=true;
 }catch(error){result.passed=false;result.error=String(error?.stack??error).replaceAll(adminPassword,'[redacted]').replaceAll(runtimePassword,'[redacted]').replaceAll(token,'[redacted]');process.exitCode=1;}
 finally{
  await app?.stop();await browser?.close();await runtime?.end();await admin?.end();

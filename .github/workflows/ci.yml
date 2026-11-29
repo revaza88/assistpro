@@ -36,7 +36,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Isolated PostgreSQL 17 integration and populated backup restore
-        run: npm run qa:postgres -- --api-only
+        run: npm run qa:postgres -- --api-only --staff
       - name: Verify clean build identity
         run: |
           node --input-type=module <<'NODE'
