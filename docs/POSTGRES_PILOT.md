@@ -41,6 +41,8 @@ only its own container/anonymous volume. Synthetic dumps remain in ignored
   A new key represents a deliberate new inquiry, even with the same contact data.
   Sequence gaps on conflict/failure are normal; receipt numbers are unique, not
   a gap-free counter. No automatic fallback to a JSON file on a database error.
+  Existing `/health` remains a liveness endpoint, not proof of database readiness;
+  a future production release needs a reviewed DB readiness/alert check as well.
 - The runtime role has schema USAGE, table SELECT, column-scoped INSERT, sequence
   USAGE/SELECT and only simulation-field UPDATE. No DDL, payload UPDATE, DELETE,
   superuser, role creation or database creation. It is a server credential, not a
