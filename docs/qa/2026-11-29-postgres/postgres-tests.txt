@@ -1,18 +1,19 @@
-✔ PostgreSQL pilot configuration never uses live/default DB or a public bind (1.5064ms)
+✔ PostgreSQL pilot configuration never uses live/default DB or a public bind (1.0955ms)
 ▶ real PostgreSQL: concurrency, replay/conflict, roles, failures and notification simulation
-  ✔ two independent pools and twelve concurrent requests commit one inquiry (80.2594ms)
-  ✔ reordered input keys replay; changed payload conflicts without overwrite; new intent is distinct (26.8177ms)
-  ✔ consent required; unrecognized transcript fields are stripped; wrong assignee sees nothing (16.3795ms)
-  ✔ runtime role cannot alter schema, erase rows, overwrite payload or bypass consent constraint (9.2933ms)
-  ✔ failed insert is rolled back and pool remains usable (15.572ms)
-  ✔ failed and retried simulation updates same row, with idempotent terminal state (11.5317ms)
-  ✔ career API storage methods preserve validated payload and dates (6.4354ms)
-✔ real PostgreSQL: concurrency, replay/conflict, roles, failures and notification simulation (171.567ms)
-ℹ tests 9
+  ✔ two independent pools and twelve concurrent requests commit one inquiry (86.7776ms)
+  ✔ reordered input keys replay; changed payload conflicts without overwrite; new intent is distinct (24.8249ms)
+  ✔ consent required; unrecognized transcript fields are stripped; wrong assignee sees nothing (14.5304ms)
+  ✔ runtime role cannot alter schema, erase rows, overwrite payload or bypass consent constraint (8.0488ms)
+  ✔ failed insert is rolled back and pool remains usable (13.9757ms)
+  ✔ failed and retried simulation updates same row, with idempotent terminal state (11.4756ms)
+  ✔ demo estimate is an immutable persisted snapshot rather than a read-time recalculation (13.0653ms)
+  ✔ career API storage methods preserve validated payload and dates (6.3046ms)
+✔ real PostgreSQL: concurrency, replay/conflict, roles, failures and notification simulation (183.9233ms)
+ℹ tests 10
 ℹ suites 0
-ℹ pass 9
+ℹ pass 10
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 649.2812
+ℹ duration_ms 631.6683

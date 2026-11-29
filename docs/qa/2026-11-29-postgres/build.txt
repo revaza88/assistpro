@@ -51,18 +51,10 @@ dist/public/assets/pricing-Cq-SW_rx.js               89.49 kB │ gzip: 25.80 kB
 dist/public/assets/proxy-DeG8SPka.js                108.22 kB │ gzip: 35.66 kB
 dist/public/assets/index-DDphI3On.js                274.92 kB │ gzip: 78.97 kB
 
-✓ built in 3.14s
-[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.0s of this 3.1s build (95%).
-The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
-  - plugin vite:build-html transform (51%, 1.6s, 1 call)
-Additional callback time came from the callbacks below and from callbacks under 1s.
-1 callback is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
-  - plugin vite:css transform (4 calls)
-See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
-
+✓ built in 3.02s
 Prerendered 45 localized pages and 3 localized 404s with actual React content.
 
-  dist\index.js  100.3kb
+  dist\index.js  100.4kb
 
-Done in 12ms
-Release identity: 601288401733aafd6914f41d0bd0d699f5284744; source clean
+Done in 8ms
+Release identity: 5bd732b86a4342b3bacfb32754ac3bab41be799a; source clean
