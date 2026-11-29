@@ -2,14 +2,14 @@ import { Pool, type QueryResultRow } from 'pg';
 import { createHash } from 'node:crypto';
 import type { Contact, InsertContact, InsertJobApplication, JobApplication } from '../src/shared/types';
 import { contactFieldsSchema, insertContactSchema, insertJobApplicationSchema, jobApplicationFieldsSchema } from '../src/shared/schemas';
-import { calculateDemoEstimate } from '../src/shared/pricing';
+import { calculateDemoEstimate, demoEstimateSchema } from '../src/shared/pricing';
 import { ContactReplayConflict } from './file-storage';
 import type { SubmissionStorage } from './submission-storage';
 
 function contact(row: QueryResultRow): Contact {
   const input = contactFieldsSchema.parse(row.payload);
   return { ...input, id: row.id, createdAt: new Date(row.created_at),
-    ...(input.calculator ? { demoEstimate: calculateDemoEstimate(input.calculator) } : {}),
+    ...(row.demo_estimate ? { demoEstimate: demoEstimateSchema.parse(row.demo_estimate) } : {}),
     ...(row.assignee ? { testHandoff: { assignee: row.assignee, notification: row.notification, attempts: row.attempts } } : {}) };
 }
 function job(row: QueryResultRow): JobApplication {
@@ -31,8 +31,9 @@ export class PostgresStorage implements SubmissionStorage {
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
-      const inserted = await client.query(`INSERT INTO assist_intake.contacts (payload,idempotency_key,payload_fingerprint,assignee)
-        VALUES ($1::jsonb,$2::uuid,$3,$4) ON CONFLICT (idempotency_key) DO NOTHING RETURNING *`, [json,key ?? null,fingerprint,testAssignee ?? null]);
+      const estimate = payload.calculator ? calculateDemoEstimate(payload.calculator) : null;
+      const inserted = await client.query(`INSERT INTO assist_intake.contacts (payload,idempotency_key,payload_fingerprint,assignee,demo_estimate)
+        VALUES ($1::jsonb,$2::uuid,$3,$4,$5::jsonb) ON CONFLICT (idempotency_key) DO NOTHING RETURNING *`, [json,key ?? null,fingerprint,testAssignee ?? null,estimate ? JSON.stringify(estimate) : null]);
       let row = inserted.rows[0];
       if (!row) {
         // Separate statement gets a fresh READ COMMITTED snapshot after a

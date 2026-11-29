@@ -5,6 +5,7 @@ CREATE TABLE assist_intake.contacts (
   payload jsonb NOT NULL CHECK (jsonb_typeof(payload) = 'object' AND payload @> '{"privacy":true}'::jsonb),
   idempotency_key uuid UNIQUE,
   payload_fingerprint char(64) NOT NULL CHECK (payload_fingerprint ~ '^[0-9a-f]{64}$'),
+  demo_estimate jsonb CHECK (demo_estimate IS NULL OR (jsonb_typeof(demo_estimate)='object' AND demo_estimate @> '{"isDemo":true}'::jsonb)),
   assignee text,
   notification text NOT NULL DEFAULT 'not_attempted' CHECK (notification IN ('not_attempted','failed','simulated')),
   attempts integer NOT NULL DEFAULT 0 CHECK (attempts >= 0)

@@ -30,7 +30,7 @@ async function readyDatabase(pool){for(let n=0;n<100;n++){try{await pool.query('
 async function grant(databasePool){
  await databasePool.query(`GRANT USAGE ON SCHEMA assist_intake TO ${runtimeRole};
  GRANT SELECT ON assist_intake.contacts,assist_intake.job_applications TO ${runtimeRole};
- GRANT INSERT(payload,idempotency_key,payload_fingerprint,assignee) ON assist_intake.contacts TO ${runtimeRole};
+ GRANT INSERT(payload,idempotency_key,payload_fingerprint,assignee,demo_estimate) ON assist_intake.contacts TO ${runtimeRole};
  GRANT INSERT(payload) ON assist_intake.job_applications TO ${runtimeRole};
  GRANT UPDATE(notification,attempts) ON assist_intake.contacts TO ${runtimeRole};
  GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA assist_intake TO ${runtimeRole};`);

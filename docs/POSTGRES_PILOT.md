@@ -28,6 +28,8 @@ only its own container/anonymous volume. Synthetic dumps remain in ignored
 - Private schema `assist_intake`: `contacts` has integer identity ID, database
   timestamptz, validated JSONB payload, unique nullable UUID idempotency key,
   SHA-256 payload fingerprint, optional synthetic assignee and simulation state.
+  The optional `demo_estimate` snapshot preserves creation-time demo rule version
+  and result, like FileStorage; reads never silently recalculate historical amounts.
 - `job_applications` preserves the existing career storage methods. Migration
   version/checksum are separate from inquiry payloads. The assignee/ID index
   supports the existing numbered lookup; no speculative full-text/GIN index.

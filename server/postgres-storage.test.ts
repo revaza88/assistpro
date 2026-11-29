@@ -53,6 +53,13 @@ test('real PostgreSQL: concurrency, replay/conflict, roles, failures and notific
   await Promise.all([storage.recordTestNotification(id,'qa-responsible',true),otherProcess.recordTestNotification(id,'qa-responsible',true)]);
   const row=await storage.getTestContact(id,'qa-responsible');assert.equal(row?.testHandoff?.notification,'simulated');assert.equal(row?.testHandoff?.attempts,2);assert.equal(row?.message,input.message);
  });
+ await t.test('demo estimate is an immutable persisted snapshot rather than a read-time recalculation',async()=>{
+  const row=await storage.createContact({...input,calculator:{industry:'service',documents:100,employees:5,vat:false,type:'monthly'}},randomUUID(),'qa-responsible');
+  const snapshot=(await pool.query('SELECT demo_estimate FROM assist_intake.contacts WHERE id=$1',[row.id])).rows[0].demo_estimate;
+  assert.deepEqual(snapshot,row.demoEstimate);assert.equal(snapshot.isDemo,true);assert.equal(snapshot.version,'demo-1');
+  await assert.rejects(pool.query('UPDATE assist_intake.contacts SET demo_estimate=$1 WHERE id=$2',[JSON.stringify({...snapshot,version:'changed'}),row.id]));
+  assert.deepEqual((await otherProcess.getTestContact(row.id,'qa-responsible'))?.demoEstimate,snapshot);
+ });
  await t.test('career API storage methods preserve validated payload and dates',async()=>{
   const row=await storage.createJobApplication({...input,lastName:'ტესტი',position:'სატესტო პოზიცია'});assert.ok(row.createdAt instanceof Date);assert.equal((await storage.getAllJobApplications())[0].id,row.id);
  });
