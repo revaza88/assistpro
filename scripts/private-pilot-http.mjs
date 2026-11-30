@@ -45,5 +45,5 @@ export async function privatePilotHttp({owner,app,call,js,jb,jr,reviewer,login,b
   assert.equal(external,0);await ctx.close();
   assert.equal(scans,3);
  }
- return {protectedContentAndPolicy:true,independentApproval:true,defaultOrKilled503:true,revokedSource503:true,models:['fixture-v1','fixture-v2'],externalRequests:0,humanReviewer:false};
+ return {protectedContentAndPolicy:true,independentApproval:true,defaultOrKilled503:true,revokedSource503:true,models:['fixture-v1','fixture-v2'],externalRequests:0,humanReviewer:false,axeScans:browser?3:0,axeViolations:0,widths:browser?[1440,768,390,320]:[]};
 }

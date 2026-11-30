@@ -88,5 +88,5 @@ export async function preparePrivatePilot({owner,runtime,url,users}) {
   });
  }finally{await separate.end();}
  await ledger.configure(editor,{...policy,model:'fixture-v1',dailyMicros:10_000_000,monthlyMicros:50_000_000});
- return {checks,sourceRecords:27,sourceCategories:['knowledge','service','faq','industry'],languages:['ka','en','ru'],actualExternalCostUsd:0,costUnit:'synthetic micro-USD',realModel:false,humanApproval:false};
+ return {checks,sourceRecords:27,sourceCategories:['knowledge','service','faq','industry'],languages:['ka','en','ru'],ledger:await ledger.summary(),actualExternalCostUsd:0,costUnit:'synthetic micro-USD',realModel:false,humanApproval:false};
 }

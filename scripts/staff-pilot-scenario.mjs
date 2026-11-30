@@ -9,6 +9,7 @@ import { seedSyntheticStaff, grantStaffTest } from "./seed-staff-test.ts";
 import { interactiveDemo } from "./staff-demo-session.mjs";
 import {preparePrivatePilot} from './private-pilot-checks.mjs';
 import {privatePilotHttp} from './private-pilot-http.mjs';
+import {PilotLedger} from '../server/chat/pilot-ledger.ts';
 
 export async function staffScenario({
   adminUrl,
@@ -643,6 +644,7 @@ export async function staffScenario({
     );
     await app.stop();
     app = undefined;
+    if(privatePilot)evidence.ledgerBeforeRestore=await new PilotLedger(runtime).summary();
     const dump = docker([
       "exec",
       name,
@@ -700,6 +702,14 @@ export async function staffScenario({
           (await owner.query(sql)).rows,
         );
       }
+      if(privatePilot){
+        for(const seq of ['contacts_id_seq','staff_events_id_seq','content_events_id_seq','ai_policy_events_id_seq'])assert.deepEqual((await restored.query(`SELECT last_value,is_called FROM assist_intake.${seq}`)).rows,(await owner.query(`SELECT last_value,is_called FROM assist_intake.${seq}`)).rows);
+        const ledger=new PilotLedger(restored),policy=await ledger.policy();
+        assert.deepEqual(await ledger.summary(),evidence.ledgerBeforeRestore);
+        const run=(await restored.query("SELECT id,language FROM assist_intake.ai_runs WHERE model=$1 AND status='settled' ORDER BY created_at DESC LIMIT 1",[policy.model])).rows[0];
+        const before=await ledger.summary();assert.equal((await ledger.reserve(run)).replayed,true);assert.deepEqual(await ledger.summary(),before);
+        evidence.ledgerRestore={policyAndPeriodsAndRunCountsMatch:true,sameRunReplayWithoutNewCharge:true,sequencesMatch:true,comparedTables:12};
+      }
     } finally {
       await restored.end();
     }
@@ -743,7 +753,7 @@ export async function staffScenario({
     evidence.checks = [
       "Separate operator identities and supervisor reassignment; other operator 404; auditor read-only403",
       "Origin/CSRF/forwarded-host guards; escaped summary; legacy bearer absent",
-      "Concurrent/replayed actions have five immutable events; stale version409; no skipped state",
+      `Concurrent/replayed actions have ${5+planCount} immutable events; stale version409; no skipped state`,
       "Runtime cannot modify roles/passwords/history; disabled assignee rolls back contact",
       "Session survives restart; disabled account rejected; logout revokes session",
       "Lost successful response replay; content conflict409; intentional second request distinct",
