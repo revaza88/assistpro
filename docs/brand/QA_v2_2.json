@@ -84,13 +84,14 @@
     "merged_main": false,
     "public_flags": "disabled",
     "open_gates": [
-      "named receiver and KA/EN/RU reviewers",
+      "Map user-designated receiver to approved IdP/roles; appoint KA/EN/RU source reviewers",
       "IdP/MFA and production adapter/wiring implementation",
       "retention/import/off-site custodian/RPO-RTO",
       "real model/data/price/budget approval",
       "five human acceptance cases and physical phone",
       "live Node24/release.json provenance deferred"
-    ]
+    ],
+    "designated_recipient": "User already confirmed in this conversation; no reappointment needed"
   },
   "private_pilot_2026_11_30": {
     "source_commit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
