@@ -87,7 +87,7 @@ try {
       await revealHome(page);
       await page.screenshot({
         path: path.join(dir, `${lang}-home-${width}.png`),
-        fullPage: true,
+        fullPage: false,
       });
       await page.evaluate(axe.source);
       const a = await page.evaluate(async () =>

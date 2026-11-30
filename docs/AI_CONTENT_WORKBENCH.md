@@ -34,7 +34,7 @@ gets `contentReviewRequired` and blocks an automated pass. This intentionally
 prevents a fake review from certifying new facts. Start a new directory/revision
 for edits; no command can replace the runtime registry or publish to the site.
 
-The evaluation tool reuses shared26KA/14EN/14RU cases (54 total), including the original36 and18 additional cases.
+The evaluation tool reuses shared32KA/20EN/20RU cases (72 total), preserving the prior54 and adding18 ambiguity/insufficient-data/unsupported-claim/action-safety cases.
 It runs existing classifier/context/service-ID behavior and selected local excerpts,
 checks expected source/route, fallback contact, demo-price disclaimer, unsupported
 numeric tariffs/guarantees and output bounds. Full per-question text/issues are in
@@ -49,7 +49,7 @@ email drafts are not counted as delivered requests.
 
 ## Cost/privacy/launch boundary
 
-Evaluation is simulation-only, ≤60 cases/run (currently36), 500-character question,
+Evaluation is simulation-only, ≤90 cases/run (currently72), 500-character question,
 1.5second deadline/case, ≤1500-character output check, zero external calls/USD0.
 No provider injection option or credential lookup exists in this CLI. Existing
 server rate/call controls remain unchanged and per-process; neither is a durable

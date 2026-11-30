@@ -49,6 +49,7 @@
     "qa:retrieval": "node --import tsx scripts/retrieval-qa.ts",
     "qa:platform": "node scripts/platform-browser-qa.mjs",
     "qa:consultant-controls": "node --import tsx scripts/consultant-controls-qa.mjs",
+    "qa:consultant-readiness": "node --import tsx scripts/consultant-readiness-qa.mjs",
     "qa:lighthouse": "node scripts/platform-lighthouse.mjs"
   },
   "dependencies": {

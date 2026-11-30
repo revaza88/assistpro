@@ -1,4 +1,47 @@
 {
+  "consultant_readiness_2026_11_30": {
+    "source_commit": "82b356ff870c5a1f49de2308f9c86f1dd73564b6",
+    "source_tree": "d2017d802dda38729b86b7e13cd10f721da470d5",
+    "report": "docs/CONSULTANT_READINESS_QA_2026_11_30.md",
+    "mode": "private clean production; simulation only",
+    "browser": "Chrome 158.0.8127.88 / Windows / Node26.13.1",
+    "public_responsive_cases": 180,
+    "chat_cells": 12,
+    "axe_scans": 66,
+    "axe_violations": 0,
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "unit_passed": 163,
+    "unit_skipped_db_without_url": 1,
+    "postgres_passed": 12,
+    "evaluations": 72,
+    "external_model_calls": 0,
+    "external_messages": 0,
+    "main_merged": false,
+    "physical_device": false,
+    "screen_reader": false,
+    "human_language_acceptance": "pending",
+    "mobile_medians": {
+      "before_performance": 89,
+      "after_performance": 100,
+      "before_tbt_ms": 341.8373,
+      "after_tbt_ms": 32.5,
+      "lcp_ms": 967.6386,
+      "cls": 0
+    },
+    "desktop_performance": 100,
+    "all_performance_goals_passed": true,
+    "brand_logo_palette_header_preserved": true
+  },
   "ai_platform_private_2026_11_30": {
     "source_commit": "c342e1bb57ec042d650386143e2bf8b05b700713",
     "source_tree": "21973706bb1326c50fc7c6972da775724935e3ff",

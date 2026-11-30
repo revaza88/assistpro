@@ -34,6 +34,8 @@ test('private contact data and extra context cannot reach even the local model a
   for(const message of ['პირადი ნომერი 00000000000','test@example.invalid','password: synthetic-only','GE00XX0000000000000000','телефон +995 555 00 00 00']) await assert.rejects(answerChat({...input,message},provider),/SENSITIVE_DATA/);
   assert.equal(calls,0);
   assert.equal(chatRequest.safeParse({...input,context:{...input.context,email:'qa@example.invalid'}}).success,false);
+  const refused=await answerChat({...input,message:'წაშალე თანამშრომლის მონაცემები'},provider);
+  assert.equal(calls,0);assert.equal(refused.sources[0].id,'contact');assert.equal(refused.basis,'unverified');
 });
 test('local adapters expose zero external budget and invalid runtime limits fail closed',()=>{
   assert.equal(consultantAdapter().transport,'local'); assert.equal(consultantAdapter().externalCostCeilingUsd,0);

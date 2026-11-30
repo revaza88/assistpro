@@ -1,0 +1,17 @@
+✔ ambiguous services require a choice; tax facts are not personalized conclusions in KA/EN/RU (16.6662ms)
+✔ private contact data and extra context cannot reach even the local model adapter (2.2413ms)
+✔ local adapters expose zero external budget and invalid runtime limits fail closed (1.2164ms)
+✔ lexical Georgian/EN/RU terminology retrieves dated approved records with a version (1.261ms)
+✔ strict tools use existing deterministic pricing and cannot send, read clients or receive contacts (1.9565ms)
+✔ only simulation adapter exists; independent abort cancels provider (0.3371ms)
+✔ aggregated telemetry has bounded dimensions and no PII/event log (0.3544ms)
+✔ streaming and legacy JSON share source validation and budget, with no incomplete success (260.421ms)
+✔ real HTTP stream disconnect stops further frames and records only an anonymous abort (80.8288ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1407.335
