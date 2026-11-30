@@ -9,6 +9,8 @@ services:
         RELEASE_TREE: ${ASSIST_PRIVATE_TREE:?Full clean Git tree required}
         RELEASE_DIRTY: 'false'
     init: true
+    mem_limit: 256m
+    pids_limit: 128
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]

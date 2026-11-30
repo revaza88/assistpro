@@ -64,6 +64,8 @@ jobs:
         run: npm run qa:postgres -- --api-only --staff --private-pilot
       - name: Interactive demo timeout and cleanup smoke
         run: npm run demo:staff -- --demo-seconds=2
+      - name: Isolated Node24 staging image and strict HTTP identity
+        run: npm run qa:private-staging
       - name: Verify clean build identity
         run: |
           node --input-type=module <<'NODE'
