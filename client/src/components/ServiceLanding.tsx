@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Navigation from './navigation';
 import Footer from './footer';
 import ServiceIntro, { serviceSelectionHref } from './ServiceIntro';
-import { pageSeo,serviceEditorialRevision } from '@shared/seo';
+import { pageSeo,serviceEditorialRevision } from '@shared/seo-meta';
 import { requestCopy } from '@/lib/request-copy';
 import type copyType from '@/lib/service-search/ka';
 import {company} from '@/lib/company';

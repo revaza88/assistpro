@@ -6,7 +6,7 @@ import { inquiryEntryHref } from '@shared/calculator-context';
 import { parseSelection, selectionHref } from '@shared/selection';
 import { requestCopy } from '@/lib/request-copy';
 import { interfaceCopy } from '@/lib/interface-copy';
-import { pageSeo } from '@shared/seo';
+import { pageSeo } from '@shared/seo-meta';
 
 const serviceKeys = { accounting: 'accounting', tax: 'tax', legal: 'legal', business: 'businessAssist', audit: 'audit', hr: 'hr' } as const;
 const icons = { accounting: Calculator, tax: Landmark, legal: Scale, business: Building2, audit: SearchCheck, hr: UsersRound };

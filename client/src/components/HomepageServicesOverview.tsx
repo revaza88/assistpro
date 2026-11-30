@@ -2,7 +2,7 @@ import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { Calculator, Landmark, Scale, Building2, SearchCheck, UsersRound } from 'lucide-react';
 import { designCopy } from '@/lib/design-copy';
-import { pageSeo } from '@shared/seo';
+import { pageSeo } from '@shared/seo-meta';
 
 const services = [['accounting','accounting'],['tax','tax'],['legal','legal'],['businessAssist','business'],['audit','audit'],['hr','hr']] as const;
 const serviceIcons = [Calculator, Landmark, Scale, Building2, SearchCheck, UsersRound];

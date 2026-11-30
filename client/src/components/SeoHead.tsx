@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useSearch } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import { isPublicPath, pageSeo, structuredData } from '@shared/seo';
 import { localizedPath, siteLanguages } from '@shared/localization';
 
 export default function SeoHead() {

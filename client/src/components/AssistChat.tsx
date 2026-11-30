@@ -27,7 +27,7 @@ import { useInquiryDraft } from "@/contexts/inquiry-draft";
 import "./assist-chat.css";
 import { readChatReply } from "@/lib/chat-stream";
 import { consultantCopy } from "@/lib/consultant-copy";
-import { pageSeo } from "@shared/seo";
+import { pageSeo } from "@shared/seo-meta";
 import { calculateDemoEstimate } from "@shared/pricing";
 
 export default function AssistChat({
