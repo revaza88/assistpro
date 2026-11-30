@@ -589,7 +589,7 @@ export async function staffScenario({
     const second = await post(payload, randomUUID());
     assert.equal(second.status, 201);
     assert.notEqual((await second.json()).id, id);
-    evidence.operations=await operationalChecks({owner,runtime,users,call,session:js,primaryId:id});
+    evidence.operations=await operationalChecks({owner,runtime,users,call,session:js,primaryId:id,browser,origin:app.origin,dir});
     assert.equal(
       (await owner.query("SELECT count(*)::int n FROM assist_intake.contacts"))
         .rows[0].n,

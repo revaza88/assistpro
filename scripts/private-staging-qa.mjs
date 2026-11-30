@@ -36,6 +36,8 @@ try{
  const release=await auditRelease(origin,commit);
  await assert.rejects(auditRelease(origin,parent),/different commit/);
  assert.equal((await(await fetch(origin+'/api/chat/config')).json()).enabled,false);
+ assert.match(await(await fetch(origin+'/contact')).text(),/name="intake-mode" content="disabled"/);
+ assert.equal((await fetch(origin+'/staff/requests')).status,404);
  assert.equal((await fetch(origin+'/sitemap.xml')).status,503);
  assert.match((await fetch(origin+'/')).headers.get('x-robots-tag')??'',/noindex/);
  const record={sourceCommit:commit,sourceTree:tree,clean:true,node:health.node.version,release,wrongCommitRejected:true,chatEnabled:false,indexing:false,intakeEnabled:false,privateStaffEnabled:false,externalMessages:0,productionTouched:false,pass:true};

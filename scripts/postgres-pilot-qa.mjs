@@ -22,6 +22,7 @@ const endpoint=JSON.parse(execFileSync('docker',['context','inspect',context,'--
 assert.match(endpoint,/^(?:npipe:\/\/|unix:\/\/)/,'Only a local Docker engine is permitted');
 const docker=(args,options={})=>execFileSync('docker',['--context',context,...args],{...options,maxBuffer:16*1024*1024});
 const result={checkedAt:new Date().toISOString(),sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),image,apiOnly,realModel:false,realEmployee:false,externalNotifications:0,externalBrowserRequests:0,productionTouched:false,checks:[]};
+result.applicationRelease=JSON.parse(await readFile('dist/release.json','utf8'));
 const adminPassword=randomBytes(24).toString('hex'),runtimePassword=randomBytes(24).toString('hex'),token=randomBytes(32).toString('hex'),other=randomBytes(32).toString('hex');
 await writeFile(path.join(dir,'docker.env'),'POSTGRES_PASSWORD='+adminPassword+'\nPOSTGRES_DB=assist_test_pilot\n',{mode:0o600});
 let admin,runtime,app,browser,logs='',created=false;
