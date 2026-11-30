@@ -10,11 +10,14 @@ export default function SeoHead() {
   const { i18n } = useTranslation();
   const first=useRef(true);
   useEffect(() => {
-    const meta = pageSeo(path, i18n.language);
     const initial=first.current; first.current=false;
-    // The server already emitted the same complete, nonce-authorized head.
-    // Preserve it on hydration; client-side route changes still update the head.
-    if(initial && document.head.querySelector('meta[name="site-indexing"]') && document.title===meta.title && document.documentElement.lang===meta.lang && document.head.querySelector('meta[name="description"]')?.getAttribute('content')===meta.description) return;
+    // The complete trusted prerendered head needs no metadata/FAQ dictionary
+    // hydration. Load route metadata only for SPA changes or non-prerendered dev.
+    if(initial && document.head.querySelector('meta[name="site-indexing"]') && document.documentElement.lang===i18n.language) return;
+    let cancelled=false;
+    void import('@shared/seo').then(({isPublicPath,pageSeo,structuredData})=>{
+    if(cancelled)return;
+    const meta=pageSeo(path,i18n.language);
     document.title = meta.title;
     document.documentElement.lang = meta.lang;
     const set = (key: string, value: string, property = false) => {
@@ -46,6 +49,10 @@ export default function SeoHead() {
       script.nonce=document.querySelector<HTMLScriptElement>('script[nonce]')?.nonce ?? '';
       script.textContent=JSON.stringify(data).replaceAll('<','\\u003c');document.head.append(script);
     }
+    }).catch(()=>{
+      if(!cancelled)document.head.querySelector('meta[name="robots"]')?.setAttribute('content','noindex,follow');
+    });
+    return ()=>{cancelled=true;};
   }, [path, search, i18n.language]);
   return null;
 }

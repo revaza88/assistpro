@@ -19,6 +19,13 @@ try{
   await page.locator('.site-faq summary').first().focus();await page.keyboard.press('Enter');assert.ok(await page.locator('.site-faq details').first().evaluate(e=>e.open));
   if(width===390){await page.evaluate(axe.source);const a=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));assert.deepEqual(a.violations.map(v=>v.id),[]);result.axeScans++;}
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:`${folder}/${language}-home-${width}.png`});
+  if(width===390){
+   await page.locator('#services-overview a').first().focus();await page.keyboard.press('Enter');
+   const route=(language==='ka'?'':'/'+language)+'/services/accounting';await page.waitForURL('**'+route);
+   await page.waitForFunction(expected=>document.querySelector('link[rel="canonical"]')?.href===expected,origin+route);
+   const html=await(await fetch(origin+route)).text(),title=html.match(/<title>(.*?)<\/title>/s)[1];
+   await page.waitForFunction(expected=>document.title===expected,title);
+  }
   result.cases.push({language,width,overflow:false,keyboardDisclosure:true});
  }
  assert.deepEqual(errors,[]);assert.equal(result.externalRequests,0);result.passed=true;
