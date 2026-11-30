@@ -16,13 +16,13 @@ export class StaffWork {
   constructor(readonly pool: Pool) {}
   async list(
     user: StaffUser,
-    options: { id?: number; status?: string; before?: number; priority?:string } = {},
+    options: { id?: number; status?: string; before?: number; priority?:string; assignee?:string; attention?:'overdue'|'unaccepted' } = {},
   ) {
     return (
       await this.pool.query(
         `SELECT c.id,c.created_at,c.payload->>'message' AS summary,c.payload->'services' AS services,q.status,q.version,q.priority,q.due_date::text,q.completion_reason,u.display_name AS assignee
   FROM assist_intake.staff_requests q JOIN assist_intake.contacts c ON c.id=q.request_id JOIN assist_intake.staff_users u ON u.id=q.assignee
-  WHERE ($1::text<>'operator' OR q.assignee=$2::uuid) AND ($3::integer IS NULL OR c.id=$3) AND ($4::text IS NULL OR q.status=$4) AND ($5::integer IS NULL OR c.id<$5) AND ($6::text IS NULL OR q.priority=$6) ORDER BY c.id DESC LIMIT 25`,
+  WHERE ($1::text<>'operator' OR q.assignee=$2::uuid) AND ($3::integer IS NULL OR c.id=$3) AND ($4::text IS NULL OR q.status=$4) AND ($5::integer IS NULL OR c.id<$5) AND ($6::text IS NULL OR q.priority=$6) AND ($7::uuid IS NULL OR q.assignee=$7) AND ($8::text IS NULL OR ($8='overdue' AND q.status<>'done' AND q.due_date<(now() AT TIME ZONE 'Asia/Tbilisi')::date) OR ($8='unaccepted' AND q.status='new' AND c.created_at<now()-interval '24 hours')) ORDER BY c.id DESC LIMIT 25`,
         [
           user.role,
           user.id,
@@ -30,6 +30,8 @@ export class StaffWork {
           options.status ?? null,
           options.before ?? null,
           options.priority ?? null,
+          options.assignee ?? null,
+          options.attention ?? null,
         ],
       )
     ).rows;
@@ -171,6 +173,13 @@ export class StaffWork {
     }
   }
   async analytics(user:StaffUser) {
-    return (await this.pool.query(`SELECT count(*)::int AS total,count(*) FILTER(WHERE q.status='new')::int AS new,count(*) FILTER(WHERE q.status='processing')::int AS processing,count(*) FILTER(WHERE q.status='done')::int AS done,count(*) FILTER(WHERE q.status<>'done' AND q.due_date<(now() AT TIME ZONE 'Asia/Tbilisi')::date)::int AS overdue,count(*) FILTER(WHERE q.priority='urgent' AND q.status<>'done')::int AS urgent FROM assist_intake.staff_requests q WHERE ($1::text<>'operator' OR q.assignee=$2::uuid)`,[user.role,user.id])).rows[0];
+    return (await this.pool.query(`SELECT count(*)::int AS total,count(*) FILTER(WHERE q.status='new')::int AS new,count(*) FILTER(WHERE q.status='accepted')::int AS accepted,count(*) FILTER(WHERE q.status='processing')::int AS processing,count(*) FILTER(WHERE q.status='done')::int AS done,count(*) FILTER(WHERE q.status<>'done')::int AS backlog,count(*) FILTER(WHERE q.status='new' AND c.created_at<now()-interval '24 hours')::int AS unaccepted24h,count(*) FILTER(WHERE q.status<>'done' AND q.due_date<(now() AT TIME ZONE 'Asia/Tbilisi')::date)::int AS overdue,count(*) FILTER(WHERE q.priority='urgent' AND q.status<>'done')::int AS urgent,
+    round((avg(extract(epoch FROM(q.accepted_at-c.created_at))/60) FILTER(WHERE q.accepted_at IS NOT NULL))::numeric,1)::float8 AS acceptance_minutes,
+    round((avg(extract(epoch FROM(q.updated_at-c.created_at))/60) FILTER(WHERE q.status='done'))::numeric,1)::float8 AS completion_minutes
+    FROM assist_intake.staff_requests q JOIN assist_intake.contacts c ON c.id=q.request_id WHERE ($1::text<>'operator' OR q.assignee=$2::uuid)`,[user.role,user.id])).rows[0];
+  }
+  async overview(user:StaffUser){
+    if(user.role!=='supervisor')return [];
+    return (await this.pool.query(`SELECT u.id,u.display_name,count(q.request_id)::int AS total,count(q.request_id) FILTER(WHERE q.status<>'done')::int AS backlog,count(q.request_id) FILTER(WHERE q.status='done')::int AS done FROM assist_intake.staff_users u LEFT JOIN assist_intake.staff_requests q ON q.assignee=u.id WHERE u.role='operator' AND u.active GROUP BY u.id,u.display_name ORDER BY u.display_name`)).rows;
   }
 }

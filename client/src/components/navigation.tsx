@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, ElementType } from "react";
-import { requestCopy } from '@/lib/request-copy';
+import { navigationCopy as requestCopy } from '@/lib/navigation-copy';
 import { designCopy } from '@/lib/design-copy';
 import BrandLogo from '@/components/BrandLogo';
 import { Bars3Icon as MenuIcon, XMarkIcon as XIcon, ChevronDownIcon } from "@heroicons/react/24/outline"; // Using Heroicons
@@ -8,7 +8,7 @@ import LanguageSelector from "@/components/language-selector";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useSearch } from "wouter";
 import { calculatorEntryHref, inquiryEntryHref } from '@shared/calculator-context';
-import { calculatorCopy } from '@/lib/calculator-copy';
+import { navigationCopy as calculatorCopy } from '@/lib/navigation-copy';
 import {
   DocumentChartBarIcon,
   ShieldCheckIcon,

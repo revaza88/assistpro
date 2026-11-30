@@ -1,9 +1,9 @@
 import { Check } from 'lucide-react';
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
-import { requestCopy } from '@/lib/request-copy';
+import { navigationCopy as requestCopy } from '@/lib/navigation-copy';
 import { designCopy } from '@/lib/design-copy';
-import { calculatorCopy } from '@/lib/calculator-copy';
+import { navigationCopy as calculatorCopy } from '@/lib/navigation-copy';
 import { brandSlogan } from '@/lib/company';
 
 import {chatEntryCopy} from '@/lib/chat-entry-copy';

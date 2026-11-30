@@ -1,12 +1,12 @@
 import {randomUUID} from 'node:crypto';
 import type {Pool} from 'pg';
-import {simulationProvider,type ChatProvider} from './service';
+import {type ChatProvider} from './service';
+import {fixtureModel} from './model-contract';
 import {ContentWork} from './content-work';
 import {PilotLedger} from './pilot-ledger';
 import {staffPilotConfig} from '../staff/config';
 import type {KnowledgeId} from './knowledge';
 import type {ChatLanguage} from '../../src/shared/chat';
-import {setTimeout as delay} from 'node:timers/promises';
 
 export class PrivateConsultant {
  readonly content:ContentWork;
@@ -16,9 +16,7 @@ export class PrivateConsultant {
   const id=randomUUID();const reservation=await this.ledger.reserve({id,language:input.language});
   try{
    if(signal.aborted)throw Error('CHAT_ABORTED');
-   if(this.fixtureDelayMs)await delay(this.fixtureDelayMs,undefined,{signal});
-   // Two interchangeable LOCAL fixtures, not two real-model quality claims.
-   const adapter=reservation.model==='fixture-v2'?{classify:simulationProvider.classify.bind(simulationProvider)}:simulationProvider;
+   const adapter=fixtureModel({id:reservation.model,delayMs:this.fixtureDelayMs});
    const topic=await adapter.classify(input,signal);
    if(signal.aborted)throw Error('CHAT_ABORTED');
    await this.ledger.settle(id,{input:Math.min(512,Array.from(input.message).length),output:40});

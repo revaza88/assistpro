@@ -6,6 +6,7 @@ import path from "node:path";
 import { Pool } from "pg";
 import { migratePostgresTest } from "./migrate-postgres-test.ts";
 import { seedSyntheticStaff, grantStaffTest } from "./seed-staff-test.ts";
+import {operationalChecks} from './operational-checks.mjs';
 import { interactiveDemo } from "./staff-demo-session.mjs";
 import {preparePrivatePilot} from './private-pilot-checks.mjs';
 import {privatePilotHttp} from './private-pilot-http.mjs';
@@ -588,6 +589,7 @@ export async function staffScenario({
     const second = await post(payload, randomUUID());
     assert.equal(second.status, 201);
     assert.notEqual((await second.json()).id, id);
+    evidence.operations=await operationalChecks({owner,runtime,users,call,session:js,primaryId:id});
     assert.equal(
       (await owner.query("SELECT count(*)::int n FROM assist_intake.contacts"))
         .rows[0].n,

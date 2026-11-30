@@ -210,8 +210,8 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
   );
   app.get('/staff/content',wrap(async(req,res)=>{
     const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role==='operator'){res.sendStatus(403);return;}
-    const query=z.object({entry:z.string().max(110).optional(),revision:z.string().uuid().optional()}).strict().safeParse(req.query);if(!query.success){res.sendStatus(400);return;}
-    res.type('html').send(page('კონტენტის სამუშაო პროცესი',contentView(await pilot.content.list(),who.user,csrf(settings.secret,'session',who.token),query.data.entry,query.data.revision),css,who.user,csrf(settings.secret,'session',who.token)));
+    const query=z.object({entry:z.string().max(110).optional(),revision:z.string().uuid().optional(),review:z.enum(['renewal','draft']).optional()}).strict().safeParse(req.query);if(!query.success){res.sendStatus(400);return;}
+    res.type('html').send(page('კონტენტის სამუშაო პროცესი',contentView(await pilot.content.list(query.data.review),who.user,csrf(settings.secret,'session',who.token),query.data.entry,query.data.revision),css,who.user,csrf(settings.secret,'session',who.token)));
   }));
   app.post('/staff/content',wrap(async(req,res)=>{
     const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role!=='supervisor'||!stateToken(req,who.token)){res.sendStatus(403);return;}
@@ -269,6 +269,8 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
             .optional(),
           before: idSchema.optional(),
           priority:z.enum(['','normal','high','urgent']).optional(),
+          assignee:z.union([z.literal(''),z.string().uuid()]).optional(),
+          attention:z.enum(['','overdue','unaccepted']).optional(),
         })
         .strict()
         .safeParse(req.query);
@@ -293,13 +295,15 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
           status: f.status || undefined,
           before: f.before,
           priority:f.priority||undefined,
+          assignee:f.assignee||undefined,
+          attention:f.attention||undefined,
         });
       res
         .type("html")
         .send(
           page(
             "განაცხადები",
-            queueView(rows, { id: f.id ? String(f.id) : "", status: f.status,priority:f.priority },await work.analytics(who.user),who.user.role),
+            queueView(rows, { id: f.id ? String(f.id) : "", status: f.status,priority:f.priority,assignee:f.assignee,attention:f.attention },await work.analytics(who.user),who.user.role,await work.overview(who.user)),
             css,
             who.user,
             csrf(settings.secret, "session", who.token),

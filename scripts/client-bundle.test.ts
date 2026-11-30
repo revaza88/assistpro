@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { clientContentFiles } from './tailwind-content';
 import i18n, { changeSiteLanguage } from '../client/src/lib/i18n';
+import {navigationCopy} from '../client/src/lib/navigation-copy';
+import {requestCopy} from '../client/src/lib/request-copy';
+import {calculatorCopy} from '../client/src/lib/calculator-copy';
+import {homeFaqItems} from '../client/src/lib/home-faq-copy';
+import {faqItems} from '../client/src/lib/faq-copy';
+
+test('small eager action labels and home FAQ match full reviewed lazy-route copy in all locales',()=>{
+ for(const l of ['ka','en','ru']){
+  const {nav,...actions}=navigationCopy(l),full=requestCopy(l);
+  assert.equal(nav,calculatorCopy(l).nav);
+  for(const key of Object.keys(actions) as (keyof typeof actions)[])assert.equal(actions[key],full[key]);
+  assert.deepEqual(homeFaqItems(l),faqItems(l).filter(([id])=>['multiple','price','scope'].includes(id)));
+ }
+});
 
 test('optional translations load on demand and match the reviewed dictionaries', async () => {
   assert.equal(i18n.hasResourceBundle('en', 'translation'), false);

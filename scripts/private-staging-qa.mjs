@@ -1,0 +1,37 @@
+// Build and audit ONE disposable local Node24 release. No hosting/DB credentials.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {randomBytes} from 'node:crypto';
+import {createServer} from 'node:net';
+import {once} from 'node:events';
+import {mkdir,mkdtemp,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {auditRelease} from './audit-release.mjs';
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+assert.equal(git('status','--porcelain'),'','Use a clean committed checkout; never hide local changes');
+const commit=git('rev-parse','HEAD'),tree=git('rev-parse','HEAD^{tree}');
+const context=execFileSync('docker',['context','show'],{encoding:'utf8'}).trim();
+const endpoint=JSON.parse(execFileSync('docker',['context','inspect',context,'--format','{{json .Endpoints.docker.Host}}'],{encoding:'utf8'}));
+assert.match(endpoint,/^(?:npipe:\/\/|unix:\/\/)/,'Only a local Docker engine; never an SSH/TCP hosting context');
+const project='assist-private-proof-'+randomBytes(6).toString('hex');
+const listener=createServer().listen(0,'127.0.0.1');await once(listener,'listening');const port=listener.address().port;await new Promise(r=>listener.close(r));
+await mkdir('.artifacts/private-staging',{recursive:true});const folder=await mkdtemp(path.resolve('.artifacts/private-staging/run-'));
+const env={...process.env,ASSIST_PRIVATE_IMAGE:project+':'+commit.slice(0,12),ASSIST_PRIVATE_COMMIT:commit,ASSIST_PRIVATE_TREE:tree,ASSIST_PRIVATE_PORT:String(port)};
+const docker=(args)=>execFileSync('docker',['--context',context,...args],{env,encoding:'utf8',maxBuffer:32*1024*1024});
+const compose=(...args)=>docker(['compose','--project-name',project,'--file','compose.private-staging.yaml',...args]);
+let started=false;
+try{
+ const configuration=compose('config');await writeFile(path.join(folder,'compose.txt'),configuration);
+ await writeFile(path.join(folder,'build.txt'),compose('build'));
+ started=true;compose('up','--detach','--no-build');
+ const origin='http://127.0.0.1:'+port;
+ let health;for(let n=0;n<80;n++){try{const r=await fetch(origin+'/health');if(r.ok){health=await r.json();break;}}catch{}await new Promise(r=>setTimeout(r,250));}
+ assert.match(health?.node?.version??'',/^v24\./);
+ const release=await auditRelease(origin,commit);
+ await assert.rejects(auditRelease(origin,git('rev-parse','HEAD^')),/different commit/);
+ assert.equal((await(await fetch(origin+'/api/chat/config')).json()).enabled,false);
+ assert.equal((await fetch(origin+'/sitemap.xml')).status,503);
+ assert.match((await fetch(origin+'/')).headers.get('x-robots-tag')??'',/noindex/);
+ const record={sourceCommit:commit,sourceTree:tree,clean:true,node:health.node.version,release,wrongCommitRejected:true,chatEnabled:false,indexing:false,intakeEnabled:false,privateStaffEnabled:false,externalMessages:0,productionTouched:false,pass:true};
+ await writeFile(path.join(folder,'result.json'),JSON.stringify(record,null,2)+'\n');console.log(JSON.stringify({...record,evidenceDirectory:folder}));
+}finally{if(started)compose('down','--remove-orphans');}

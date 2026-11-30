@@ -48,7 +48,7 @@ export const simulationProvider: ChatProvider = {
       )
     )
       return null;
-    if (/(?:^|[^a-zა-ჰ])ფას|ღირებულ|ღირს|price|cost|цен|стоим/.test(text))
+    if (/(?:^|[^a-zა-ჰ])ფას|ღირებულ|ღირს|price|cost|цен|сто(?:ит|им)/.test(text))
       return "pricing";
     if (/გადასახ|საგადასახ|tax|налог/.test(text)) return "tax";
     if (/აუდიტ|audit|аудит/.test(text)) return "audit";

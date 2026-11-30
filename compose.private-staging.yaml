@@ -1,0 +1,39 @@
+# Local isolated release proof. Does not modify the existing Dokploy project.
+services:
+  web:
+    image: ${ASSIST_PRIVATE_IMAGE:?Use qa:private-staging to provide an isolated image}
+    build:
+      context: .
+      args:
+        RELEASE_COMMIT: ${ASSIST_PRIVATE_COMMIT:?Full clean Git commit required}
+        RELEASE_TREE: ${ASSIST_PRIVATE_TREE:?Full clean Git tree required}
+        RELEASE_DIRTY: 'false'
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: '3000'
+      SITE_URL: http://127.0.0.1:${ASSIST_PRIVATE_PORT:?Loopback port required}
+      CORS_ORIGIN: http://127.0.0.1:${ASSIST_PRIVATE_PORT}
+      TRUST_PROXY: 'false'
+      INTAKE_MODE: disabled
+      INDEXING_ENABLED: 'false'
+      CHAT_MODE: disabled
+      AI_PILOT_MODE: disabled
+      STAFF_PILOT_MODE: disabled
+      TEST_STAFF_MODE: disabled
+      SUBMISSION_STORAGE: file
+      LOG_TO_FILE: 'false'
+      DATA_FILE: /app/data/submissions.json
+    ports:
+      - '127.0.0.1:${ASSIST_PRIVATE_PORT}:3000'
+    tmpfs:
+      - /tmp
+      - /app/data:uid=1000,gid=1000,mode=0700
+    networks: [private]
+networks:
+  private:
+    internal: true

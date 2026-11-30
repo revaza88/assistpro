@@ -20,6 +20,7 @@ export async function preparePrivatePilot({owner,runtime,url,users}) {
  });
  await check('Immutable revisions, idempotent draft/approval, independent reviewer, no changed facts/expired approval',async()=>{
   const d=draft();await content.create(editor,d);await content.create(editor,d);
+  assert.ok((await content.list('draft')).some(r=>r.id===d.id));
   await assert.rejects(content.create(editor,{...d,text:d.text+' X'}),e=>e.status===409);
   await assert.rejects(content.act(editor,d.id,'approve'),e=>e.status===403);
   const edited={...draft(),parent:d.id,text:d.text+' Unverified change'};await content.create(editor,edited);await assert.rejects(content.act(reviewer,edited.id,'approve'),e=>e.status===409);
@@ -38,6 +39,7 @@ export async function preparePrivatePilot({owner,runtime,url,users}) {
  await check('Expired/revoked/disabled-reviewer content denied; replacement leaves immutable history',async()=>{
   const active=(await runtime.query("SELECT id FROM assist_intake.content_revisions WHERE content_key=$1 AND language='ka' AND state='approved'",[base.key])).rows[0];
   await owner.query("UPDATE assist_intake.content_revisions SET review_due='2020-01-01' WHERE id=$1",[active.id]);await assert.rejects(content.released('accounting','ka'),/CONTENT_NOT_APPROVED/);
+  assert.ok((await content.list('renewal')).some(r=>r.id===active.id));
   const d=draft();await content.create(editor,d);await content.act(reviewer,d.id,'approve');
   await owner.query('UPDATE assist_intake.staff_users SET active=false WHERE id=$1',[reviewer.id]);await assert.rejects(content.released('accounting','ka'),/CONTENT_NOT_APPROVED/);await owner.query('UPDATE assist_intake.staff_users SET active=true WHERE id=$1',[reviewer.id]);
   await content.act(editor,d.id,'revoke');await assert.rejects(content.released('accounting','ka'),/CONTENT_NOT_APPROVED/);

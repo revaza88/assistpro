@@ -3,9 +3,9 @@ import { localizedHref } from '@shared/localization';
 import { calculatorEntryHref, inquiryEntryHref } from '@shared/calculator-context';
 import { useTranslation } from 'react-i18next';
 import { brandSlogan, company } from '@/lib/company';
-import { requestCopy } from '@/lib/request-copy';
+import { navigationCopy as requestCopy } from '@/lib/navigation-copy';
 import { designCopy } from '@/lib/design-copy';
-import { calculatorCopy } from '@/lib/calculator-copy';
+import { navigationCopy as calculatorCopy } from '@/lib/navigation-copy';
 import BrandLogo from '@/components/BrandLogo';
 import { chatEntryCopy } from '@/lib/chat-entry-copy';
 

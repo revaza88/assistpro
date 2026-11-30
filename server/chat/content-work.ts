@@ -30,7 +30,7 @@ export class ContentWork {
   const r=(await c.query("SELECT role,active FROM assist_intake.staff_users WHERE id=$1",[user.id])).rows[0];
   if(user.role!=='supervisor'||!r?.active||r.role!==user.role)throw new StaffFault(403,'კონტენტს მართავს უფლებამოსილი ხელმძღვანელი');
  }
- async list(){return (await this.pool.query('SELECT r.*,u.display_name AS owner_name,v.display_name AS reviewer_name FROM assist_intake.content_revisions r JOIN assist_intake.staff_users u ON u.id=r.owner LEFT JOIN assist_intake.staff_users v ON v.id=r.reviewer ORDER BY r.created_at DESC,r.id LIMIT 150')).rows;}
+ async list(review?:'renewal'|'draft'){return (await this.pool.query(`SELECT r.*,r.review_due::text AS review_date,u.display_name AS owner_name,v.display_name AS reviewer_name FROM assist_intake.content_revisions r JOIN assist_intake.staff_users u ON u.id=r.owner LEFT JOIN assist_intake.staff_users v ON v.id=r.reviewer WHERE ($1::text IS NULL OR ($1='draft' AND r.state='draft') OR ($1='renewal' AND r.state='approved' AND r.review_due<=(now() AT TIME ZONE 'UTC')::date+7)) ORDER BY CASE WHEN r.state='approved' AND r.review_due<=(now() AT TIME ZONE 'UTC')::date+7 THEN 0 ELSE 1 END,r.review_due,r.created_at DESC,r.id LIMIT 150`,[review??null])).rows;}
  async create(user:StaffUser,value:unknown){
   const d=draftSchema.parse(value),entry=contentCatalog().find(e=>e.key===d.key&&e.language===d.language);
   if(!entry)throw new StaffFault(400,'დაუმტკიცებელი წყარო');
