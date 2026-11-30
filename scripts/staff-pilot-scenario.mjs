@@ -193,13 +193,14 @@ export async function staffScenario({
       });
       try {
         const page = await visitor.newPage(),
-          chats = [];
+          chats = [],submittedKeys=[];
         page.on("request", (r) => {
           if (r.method() === "POST" && r.url().endsWith("/api/chat"))
             chats.push(r.postDataJSON());
           if (r.method() === "POST" && r.url().endsWith("/api/contacts")) {
             payload = r.postDataJSON();
             key = r.headers()["idempotency-key"];
+            submittedKeys.push(key);
           }
         });
         await page.goto(app.origin+(privatePilot?'/industries':''));
@@ -247,14 +248,29 @@ export async function staffScenario({
           .click();
         await page.locator("#name").fill("გამოგონილი სატესტო");
         await page.locator("#contact").fill(payload.email);
+        if(privatePilot){
+          await page.getByRole('button',{name:'მოთხოვნის გაგზავნა',exact:true}).click();await page.locator('#privacy-error').waitFor();assert.equal(submittedKeys.length,0);
+          await page.route('**/api/contacts',async route=>{const saved=await route.fetch();assert.equal(saved.status(),201);await route.abort('failed');},{times:1});
+        }
         await page.locator("#privacy").check();
         await page
           .getByRole("button", { name: "მოთხოვნის გაგზავნა", exact: true })
           .click();
+        if(privatePilot){
+          await page.locator('.form-status--error').waitFor();const back=page.url();
+          await page.locator('main a[href^="/calculator?"]').first().click();await page.waitForURL(/\/calculator\?/);await page.goBack();await page.waitForURL(back);
+          assert.equal(await page.locator('#contact').inputValue(),payload.email);assert.equal(await page.locator('#privacy').isChecked(),true);
+          await page.getByRole('button',{name:'მოთხოვნის გაგზავნა',exact:true}).click();
+          assert.ok(submittedKeys.every(k=>k===submittedKeys[0]));
+        }
         await page.locator(".form-status--success").waitFor();
+        if(privatePilot){
+          const success=await page.locator('.form-status--success').innerText(),back=page.url();await page.locator('main a[href^="/calculator?"]').first().click();await page.waitForURL(/\/calculator\?/);await page.goBack();await page.waitForURL(back);assert.equal(await page.locator('.form-status--success').innerText(),success);assert.equal((await owner.query('SELECT count(*)::int n FROM assist_intake.contacts')).rows[0].n,1);
+        }
         await page.screenshot({
           path: path.join(dir, "staff-visitor-receipt-390.png"),
         });
+        if(privatePilot){await page.getByRole('button',{name:'ახალი მოთხოვნის დაწყება',exact:true}).click();assert.equal(await page.locator('#name').inputValue(),'');assert.equal(await page.locator('#name').isEnabled(),true);assert.equal(submittedKeys.length,2);}
         assert.ok(
           chats.every((i) => !JSON.stringify(i).includes(payload.email)),
         );

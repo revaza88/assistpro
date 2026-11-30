@@ -27,23 +27,25 @@ export default function ContactPage() {
   const fromCalculator = isCalculatorQuery(search);
   const calculator = fromCalculator ? parseCalculatorQuery(search) : null;
   const selection = fromCalculator ? calculatorJourneySelection(search) : parseSelection(search);
-  const { draft, update, clear } = useInquiryDraft();
+  const receiptContext=JSON.stringify({selection,calculator});
+  const { draft, update, clear,keyFor,complete,receipt:savedReceipt } = useInquiryDraft();
   const [errors, setErrors] = useState<Partial<Record<Field, ErrorKey>>>({});
-  const [status, setStatus] = useState<'success' | 'error' | null>(null);
-  const [receipt, setReceipt] = useState<number | null>(null);
-  const attempt = useRef<{ payload: string; key: string } | null>(null);
+  const [requestStatus, setStatus] = useState<'error' | null>(null);
+  const receipt=savedReceipt?.context===receiptContext?savedReceipt.id:null;
+  const status=receipt!==null?'success':requestStatus;
   const [submitting, setSubmitting] = useState(false);
   const [ready, setReady] = useState(false);
   const [localIntake, setLocalIntake] = useState(false);
   useEffect(() => { setLocalIntake(document.querySelector('meta[name="intake-mode"]')?.getAttribute('content') === 'local'); setReady(true); }, []);
   const busy = useRef(false);
+  const mounted=useRef(true);
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
   const form = useRef<HTMLFormElement>(null);
-  useEffect(() => { setErrors({}); setStatus(null); setReceipt(null); }, [search]);
+  useEffect(() => { setErrors({}); setStatus(null); }, [search]);
   const change = (field: Field, value: string | boolean) => {
     update({ [field]: value });
     setErrors(previous => ({ ...previous, [field]: undefined }));
     setStatus(null);
-    setReceipt(null);
   };
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -72,16 +74,16 @@ export default function ContactPage() {
     setSubmitting(true);
     try {
       const serialized = JSON.stringify(parsed.data);
-      if (attempt.current?.payload !== serialized) attempt.current = { payload: serialized, key: crypto.randomUUID() };
+      const token=keyFor(serialized);
       const response = await fetch('/api/contacts', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.current.key },
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': token.key },
         body: serialized, signal: AbortSignal.timeout(15000),
       });
       const body = await response.json();
-      if (!response.ok || body.success !== true || !Number.isInteger(body.id)) throw new Error('Submission failed');
-      clear();
-      setReceipt(body.id);
-      setStatus('success');
+      if (!response.ok || body.success !== true || !Number.isSafeInteger(body.id) || body.id<1) throw new Error('Submission failed');
+      if(!mounted.current)return;
+      complete(body.id,receiptContext,token);
+      setStatus(null);
     } catch {
       setStatus('error');
     } finally {
@@ -120,6 +122,7 @@ export default function ContactPage() {
           <button type="submit" aria-busy={submitting} className="site-button w-full">{submitting ? copy.sending : copy.send}</button>
         </fieldset>
         {status && <p role={status === 'success' ? 'status' : 'alert'} className={`form-status form-status--${status}`}>{status === 'success' ? <>{copy.sent}{receipt !== null && <span className="block mt-2">{copy.receipt}: #{receipt}</span>}</> : copy.failed}</p>}
+        {status==='success'&&<button type="button" className="site-button site-button-outline" onClick={()=>{clear();setStatus(null);setErrors({});}}>{i18n.language.startsWith('en')?'Start a new inquiry':i18n.language.startsWith('ru')?'Начать новый запрос':'ახალი მოთხოვნის დაწყება'}</button>}
       </form>
     </div>
     <CompanyDetails />

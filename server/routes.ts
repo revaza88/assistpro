@@ -93,12 +93,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log the contact submission
       logger.info("Contact saved", { id: contact.id });
+      const queued=process.env.STAFF_PILOT_MODE==='local'&&app.locals.testIntakeEnabled===true;
       
       res.status(201).json({ 
         success: true, 
-        message: testStaff ? "Saved in isolated test storage. Synthetic staff lookup is available; notification is tested separately." : "Saved in local test storage. Employee delivery is not configured.",
+        message: queued ? "Saved in the isolated staff queue. Human acceptance and notification delivery are separate checks." : testStaff ? "Saved in isolated test storage. Synthetic staff lookup is available; notification is tested separately." : "Saved in local test storage. Employee delivery is not configured.",
         intake: 'local',
-        delivery: testStaff ? 'test_lookup_available' : 'not_configured',
+        delivery: queued ? 'isolated_staff_queue' : testStaff ? 'test_lookup_available' : 'not_configured',
         id: contact.id 
       });
     } catch (error) {
