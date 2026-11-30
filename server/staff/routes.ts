@@ -5,6 +5,7 @@ import { z } from "../../src/shared/validation";
 import { PostgresStorage } from "../postgres-storage";
 import type { SubmissionStorage } from "../submission-storage";
 import { staffPilotConfig } from "./config";
+import { demoGuide } from "./demo";
 import { StaffAuth, csrf, equal, nonce, type StaffUser } from "./auth";
 import { StaffWork, StaffFault } from "./service";
 import {
@@ -176,6 +177,29 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
     }),
   );
   app.get("/staff", (_req, res) => res.redirect(303, "/staff/requests"));
+  app.get(
+    "/staff/demo",
+    wrap(async (req, res) => {
+      const who = await identity(req, res);
+      if (!who) return;
+      const id = idSchema.safeParse(req.query.id);
+      if (!id.success) {
+        res.sendStatus(400);
+        return;
+      }
+      res
+        .type("html")
+        .send(
+          page(
+            "სატესტო სავარჯიშო",
+            demoGuide(who.user.role, id.data),
+            css,
+            who.user,
+            csrf(settings.secret, "session", who.token),
+          ),
+        );
+    }),
+  );
   app.get(
     "/staff/requests",
     wrap(async (req, res) => {

@@ -67,7 +67,7 @@ try{
  const ddl=(await admin.query("SELECT format('CREATE ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE', $1::text,$2::text) AS ddl",[runtimeRole,runtimePassword])).rows[0].ddl;await admin.query(ddl);await grant(admin);
  runtime=new Pool({connectionString:runtimeUrl});runtime.on('error',()=>{});
  if(process.argv.includes('--staff-only')){
-  if(!apiOnly){const require=createRequire(import.meta.url),{chromium}=require('playwright');browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});}
+  if(!apiOnly&&!process.argv.includes('--interactive-demo')){const require=createRequire(import.meta.url),{chromium}=require('playwright');browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});}
   result.staffPilot=await staffScenario({adminUrl,runtimeUrl,runtimeRole,grant,startApp,docker,name,dir,browser});result.passed=true;
  }else{
  assert.deepEqual((await runtime.query('SELECT rolsuper,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user')).rows[0],{rolsuper:false,rolcreatedb:false,rolcreaterole:false});

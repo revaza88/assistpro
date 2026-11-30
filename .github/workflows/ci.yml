@@ -34,9 +34,12 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - run: npm run qa:content
       - run: npm run build
       - name: Isolated PostgreSQL 17 integration and populated backup restore
         run: npm run qa:postgres -- --api-only --staff
+      - name: Interactive demo timeout and cleanup smoke
+        run: npm run demo:staff -- --demo-seconds=2
       - name: Verify clean build identity
         run: |
           node --input-type=module <<'NODE'

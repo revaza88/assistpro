@@ -6,6 +6,7 @@ import path from "node:path";
 import { Pool } from "pg";
 import { migratePostgresTest } from "./migrate-postgres-test.ts";
 import { seedSyntheticStaff, grantStaffTest } from "./seed-staff-test.ts";
+import { interactiveDemo } from "./staff-demo-session.mjs";
 
 export async function staffScenario({
   adminUrl,
@@ -154,6 +155,24 @@ export async function staffScenario({
         privacy: true,
       },
       key = randomUUID();
+    if (process.argv.includes("--interactive-demo")) {
+      payload.message =
+        "გამოგონილი მაღაზიის მიმდინარე აღრიცხვა და საგადასახადო კონსულტაცია.";
+      const saved = await post(payload, key);
+      assert.equal(saved.status, 201);
+      const id = (await saved.json()).id;
+      const duration = process.argv.find((v) =>
+        v.startsWith("--demo-seconds="),
+      );
+      return await interactiveDemo({
+        app,
+        users,
+        id,
+        pool: owner,
+        dir,
+        seconds: duration ? Number(duration.split("=")[1]) : 1800,
+      });
+    }
     if (browser) {
       const visitor = await browser.newContext({
         viewport: { width: 390, height: 844 },
