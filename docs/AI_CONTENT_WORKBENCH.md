@@ -4,7 +4,7 @@ Implemented files: `server/chat/content-pilot.ts`, `evaluation-cases.ts`,
 `scripts/content-pilot.ts`, `scripts/content-workbench-qa.ts`. This is a local
 versioned content-management/evaluation module, **not a production CMS**, provider
 integration or public publishing endpoint. No real model/API key/network transport.
-Existing `knowledge.ts` and public chat behavior are unchanged.
+The registry now includes explicit per-record version metadata; private progressive chat behavior is documented in `AI_PLATFORM_QA_2026_11_30.md`. This workbench still cannot publish the registry.
 
 ## Operate the workbench
 
@@ -19,7 +19,7 @@ npm run qa:content
 ```
 
 The candidate has a revision UUID, baseline registry version and27 records
-(9topics×KA/EN/RU), source URL, exact baseline excerpt, proposed text, review date
+(9topics×KA/EN/RU), source URL, exact baseline excerpt, proposed text, review date, per-record version
 and synthetic content owner. Every language/topic is required once. Dates must
 be valid/nonfuture UTC days; unapproved routes, HTML, obvious personal data and
 real email identities are rejected (the approved info@assist.ge contact is allowed).
@@ -34,7 +34,7 @@ gets `contentReviewRequired` and blocks an automated pass. This intentionally
 prevents a fake review from certifying new facts. Start a new directory/revision
 for edits; no command can replace the runtime registry or publish to the site.
 
-The evaluation tool reuses existing20KA/8EN/8RU cases rather than duplicating them.
+The evaluation tool reuses shared26KA/14EN/14RU cases (54 total), including the original36 and18 additional cases.
 It runs existing classifier/context/service-ID behavior and selected local excerpts,
 checks expected source/route, fallback contact, demo-price disclaimer, unsupported
 numeric tariffs/guarantees and output bounds. Full per-question text/issues are in

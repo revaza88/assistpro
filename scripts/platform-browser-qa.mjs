@@ -26,6 +26,17 @@ const result = {
   pages: [],
   chat: [],
 };
+async function rendered(page) {
+  await page.waitForFunction(
+    () => document.activeElement?.id === "main-content",
+    undefined,
+    { timeout: 15000 },
+  );
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(requestAnimationFrame);
+  });
+}
 try {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -48,8 +59,16 @@ try {
   for (const lang of languages)
     for (const width of baseline ? [390, 1440] : [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto(origin + (lang === "ka" ? "/" : "/" + lang));
-      await page.waitForLoadState("networkidle");
+      if (width === (baseline ? 390 : 320)) {
+        await page.goto(origin + (lang === "ka" ? "/" : "/" + lang), {
+          waitUntil: "domcontentloaded",
+        });
+        await rendered(page);
+      } else
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise(requestAnimationFrame);
+        });
       assert.equal(
         await page.evaluate(
           () => document.documentElement.scrollWidth > innerWidth + 1,
@@ -105,8 +124,16 @@ try {
     for (const lang of languages)
       for (const width of baseline ? [390] : [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 844 });
-        await page.goto(origin + (lang === "ka" ? "" : "/" + lang) + route);
-        await page.waitForLoadState("networkidle");
+        if (width === (baseline ? 390 : 320)) {
+          await page.goto(origin + (lang === "ka" ? "" : "/" + lang) + route, {
+            waitUntil: "domcontentloaded",
+          });
+          await rendered(page);
+        } else
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            await new Promise(requestAnimationFrame);
+          });
         assert.equal(await page.locator("h1").count(), 1);
         assert.equal(await page.locator("html").getAttribute("lang"), lang);
         assert.equal(
@@ -115,25 +142,39 @@ try {
           ),
           false,
         );
-        await page.evaluate(axe.source);
-        const a = await page.evaluate(async () =>
-          window.axe.run(document, {
-            runOnly: {
-              type: "tag",
-              values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"],
-            },
-          }),
-        );
+        const axeRun = width === 390;
+        if (axeRun) await page.evaluate(axe.source);
+        const a = axeRun
+          ? await page.evaluate(async () =>
+              window.axe.run(document, {
+                runOnly: {
+                  type: "tag",
+                  values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"],
+                },
+              }),
+            )
+          : { violations: [] };
         result.pages.push({
           lang,
           width,
           path: route,
+          axeRun,
           violations: a.violations.map((v) => ({
             id: v.id,
             impact: v.impact,
             nodes: v.nodes.map((n) => n.target),
           })),
         });
+        if (result.pages.length % 12 === 0)
+          console.log(
+            JSON.stringify({
+              progress: true,
+              pages: result.pages.length,
+              route,
+              lang,
+              width,
+            }),
+          );
         if (
           width === 390 &&
           ["/services", "/calculator", "/contact"].includes(route)

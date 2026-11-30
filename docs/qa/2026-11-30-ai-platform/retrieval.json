@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "image": "pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+  "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "vector": "0.8.7",
+  "records": 27,
+  "dimensions": 4,
+  "realEmbeddings": false,
+  "semanticQualityConfirmed": false,
+  "vectorFixture": "Manually assigned topic vectors, including query vector from expected label. Tests SQL/RRF plumbing ONLY; cannot compare embedding accuracy.",
+  "decision": "Use bounded lexical synonyms for 27 reviewed facts. FTS measured; vector/hybrid stays offline until a real embedding benchmark is approved.",
+  "rows": [
+    {
+      "language": "ka",
+      "query": "დღგ",
+      "expected": "tax",
+      "simple": "tax",
+      "fts": "tax",
+      "hybrid": "tax",
+      "simpleMs": 1.6687000000001717,
+      "sqlMs": 3.7731000000003405,
+      "syntheticQueryVectorFromExpected": true
+    },
+    {
+      "language": "ka",
+      "query": "აღრიცხვა",
+      "expected": "accounting",
+      "simple": "accounting",
+      "fts": "accounting",
+      "hybrid": "accounting",
+      "simpleMs": 0.06190000000015061,
+      "sqlMs": 2.083099999999831,
+      "syntheticQueryVectorFromExpected": true
+    },
+    {
+      "language": "ka",
+      "query": "აუდიტი",
+      "expected": "audit",
+      "simple": "audit",
+      "fts": "audit",
+      "hybrid": "audit",
+      "simpleMs": 0.05029999999987922,
+      "sqlMs": 2.2199000000000524,
+      "syntheticQueryVectorFromExpected": true
+    },
+    {
+      "language": "en",
+      "query": "VAT",
+      "expected": "tax",
+      "simple": "tax",
+      "fts": "tax",
+      "hybrid": "tax",
+      "simpleMs": 0.1995999999999185,
+      "sqlMs": 1.9259999999999309,
+      "syntheticQueryVectorFromExpected": true
+    },
+    {
+      "language": "en",
+      "query": "bookkeeping",
+      "expected": "accounting",
+      "simple": "accounting",
+      "fts": "accounting",
+      "hybrid": "accounting",
+      "simpleMs": 0.03710000000000946,
+      "sqlMs": 1.8919000000000779,
+      "syntheticQueryVectorFromExpected": true
+    },
+    {
+      "language": "ru",
+      "query": "НДС",
+      "expected": "tax",
+      "simple": "tax",
+      "fts": "tax",
+      "hybrid": "tax",
+      "simpleMs": 0.06730000000015934,
+      "sqlMs": 2.349699999999757,
+      "syntheticQueryVectorFromExpected": true
+    },
+    {
+      "language": "ru",
+      "query": "учёт",
+      "expected": "accounting",
+      "simple": "accounting",
+      "fts": "accounting",
+      "hybrid": "accounting",
+      "simpleMs": 0.04570000000012442,
+      "sqlMs": 2.1089999999999236,
+      "syntheticQueryVectorFromExpected": true
+    },
+    {
+      "language": "ru",
+      "query": "аудит",
+      "expected": "audit",
+      "simple": "audit",
+      "fts": "audit",
+      "hybrid": "audit",
+      "simpleMs": 0.06219999999984793,
+      "sqlMs": 1.8694000000000415,
+      "syntheticQueryVectorFromExpected": true
+    }
+  ]
+}

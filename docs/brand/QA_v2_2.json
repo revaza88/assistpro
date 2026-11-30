@@ -1,10 +1,57 @@
 {
+  "ai_platform_private_2026_11_30": {
+    "source_commit": "c342e1bb57ec042d650386143e2bf8b05b700713",
+    "source_tree": "21973706bb1326c50fc7c6972da775724935e3ff",
+    "report": "docs/AI_PLATFORM_QA_2026_11_30.md",
+    "mode": "clean local production; simulation-only; no public activation",
+    "browser": "Chrome 158.0.8127.88 / Windows / Node 26.13.1",
+    "responsive_cases": 180,
+    "chat_language_width_cases": 12,
+    "axe_scans": 66,
+    "axe_violations": 0,
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
+    "tests": {
+      "passed": 141,
+      "failed": 0,
+      "skipped_db_group_without_url": 1,
+      "isolated_postgres_passed": 12
+    },
+    "content_cases": 54,
+    "external_model_calls": 0,
+    "real_employee_acceptance": false,
+    "physical_phone": false,
+    "screen_reader": false,
+    "brand_preserved": true,
+    "public_indexing_intake_notifications": false,
+    "real_model_embeddings_quality": "not tested",
+    "human_visual_and_language_acceptance": "pending"
+  },
   "readiness_pilot_2026_11_30": {
     "source_commit": "91b75c8ad178b01961accd6a87602f16b7362409",
     "report": "docs/READINESS_2026_11_30.md",
     "scope": "private role-specific demo guide and offline AI content management/evaluation; public brand unchanged",
-    "tests": { "passed": 135, "failed": 0, "skipped_db_group_without_url": 1 },
-    "content_cases": { "ka": 20, "en": 8, "ru": 8, "mode": "simulation-only", "external_calls": 0 },
+    "tests": {
+      "passed": 135,
+      "failed": 0,
+      "skipped_db_group_without_url": 1
+    },
+    "content_cases": {
+      "ka": 20,
+      "en": 8,
+      "ru": 8,
+      "mode": "simulation-only",
+      "external_calls": 0
+    },
     "browser": "Chrome 158.0.8127.88; Windows Node 26.13.1; clean local production build",
     "demo_and_strict_release_audit": "passed",
     "human_assessment": "pending",
@@ -19,11 +66,24 @@
     "public_client_files_changed": false,
     "master_logo_sha256": "449ff8c94c993a29bc58f9e0e43bb04d594088e367eeb015fd094fbd73191a5e",
     "check": "passed",
-    "tests": { "passed": 130, "failed": 0, "skipped_real_db_group_without_url": 1 },
-    "real_postgres_tests": { "passed": 12, "failed": 0, "skipped": 0 },
+    "tests": {
+      "passed": 130,
+      "failed": 0,
+      "skipped_real_db_group_without_url": 1
+    },
+    "real_postgres_tests": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
     "staff_workflow_and_populated_restore": "passed; four synthetic identities only",
     "browser": "Chrome 158.0.8127.88, isolated clean production build, Windows Node 26.13.1",
-    "widths_css_px": [1440, 768, 390, 320],
+    "widths_css_px": [
+      1440,
+      768,
+      390,
+      320
+    ],
     "text_200_percent_at_320": "passed",
     "real_employee_acceptance": false,
     "real_model": false,
@@ -35,19 +95,38 @@
     "branch": "codex/assist-content-consistency-2026-11-21",
     "scope": "About responsibility wording and dormant accounting copy aligned with existing FAQ in KA/EN/RU",
     "check": "passed",
-    "tests": { "passed": 87, "failed": 0 },
+    "tests": {
+      "passed": 87,
+      "failed": 0
+    },
     "build": "passed; working-tree source correctly marked dirty",
     "browser": "Chrome 157.0.8103.79; Windows; isolated production build",
     "responsive_checks": 27,
-    "widths_css_px": [320, 390, 1440],
-    "routes": ["/about", "/services/accounting", "/faq"],
-    "languages": ["ka", "en", "ru"],
+    "widths_css_px": [
+      320,
+      390,
+      1440
+    ],
+    "routes": [
+      "/about",
+      "/services/accounting",
+      "/faq"
+    ],
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
     "horizontal_overflow_detected": false,
     "external_browser_requests": 0,
     "physical_device_tested": false,
     "public_deployment_performed": false,
     "report": "../CONTENT_CONSISTENCY_QA_2026_11_21.md",
-    "open": ["Editorial owner acceptance", "Real employee receipt", "Hosting build provenance (deferred)"]
+    "open": [
+      "Editorial owner acceptance",
+      "Real employee receipt",
+      "Hosting build provenance (deferred)"
+    ]
   },
   "title": "ASSIST Brand System 2.2 — current and historical QA",
   "date": "2026-11-19",

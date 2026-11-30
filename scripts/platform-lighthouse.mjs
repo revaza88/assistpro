@@ -31,7 +31,7 @@ for (const mode of ["mobile", "desktop"]) {
   assert.equal(collect.status, 0, "Lighthouse collection failed");
   const rows = [];
   for (const f of (await readdir(path.join(dir, ".lighthouseci"))).filter((f) =>
-    f.endsWith(".json"),
+    /^lhr-.*\.json$/.test(f),
   )) {
     const r = JSON.parse(
       await readFile(path.join(dir, ".lighthouseci", f), "utf8"),
