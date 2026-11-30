@@ -27,7 +27,8 @@ try{
  await writeFile(path.join(folder,'build.txt'),compose('build'));
  started=true;compose('up','--detach','--no-build');
  const origin='http://127.0.0.1:'+port;
- let health;for(let n=0;n<80;n++){try{const r=await fetch(origin+'/health');if(r.ok){health=await r.json();break;}}catch{}await new Promise(r=>setTimeout(r,250));}
+ let health;for(let n=0;n<80;n++){try{const r=await fetch(origin+'/health',{signal:AbortSignal.timeout(2000)});if(r.ok){health=await r.json();break;}}catch{}await new Promise(r=>setTimeout(r,250));}
+ assert.ok(health,'Staging HTTP health unavailable; inspect isolated container diagnostics');
  assert.match(health?.node?.version??'',/^v24\./);
  const release=await auditRelease(origin,commit);
  await assert.rejects(auditRelease(origin,git('rev-parse','HEAD^')),/different commit/);
@@ -36,4 +37,7 @@ try{
  assert.match((await fetch(origin+'/')).headers.get('x-robots-tag')??'',/noindex/);
  const record={sourceCommit:commit,sourceTree:tree,clean:true,node:health.node.version,release,wrongCommitRejected:true,chatEnabled:false,indexing:false,intakeEnabled:false,privateStaffEnabled:false,externalMessages:0,productionTouched:false,pass:true};
  await writeFile(path.join(folder,'result.json'),JSON.stringify(record,null,2)+'\n');console.log(JSON.stringify({...record,evidenceDirectory:folder}));
+}catch(error){
+ if(started){try{const logs=compose('logs','--no-color');await writeFile(path.join(folder,'container.log'),logs);console.error(logs);}catch{}}
+ throw error;
 }finally{if(started)compose('down','--remove-orphans');}
