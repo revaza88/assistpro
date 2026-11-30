@@ -38,6 +38,7 @@ jobs:
       - run: npm run build
       - name: Mobile Lighthouse median performance budgets (private loopback only)
         env:
+          NODE_ENV: production
           HOST: 127.0.0.1
           PORT: '5392'
           CORS_ORIGIN: http://127.0.0.1:5392
@@ -52,6 +53,10 @@ jobs:
             if curl --fail --silent http://127.0.0.1:5392/health >/dev/null; then break; fi
             sleep 0.25
           done
+          if ! kill -0 "$preview_pid" 2>/dev/null || ! curl --fail --silent http://127.0.0.1:5392/health >/dev/null; then
+            cat .artifacts/lighthouse-server.log
+            exit 1
+          fi
           export CHROME_PATH="$(command -v google-chrome)"
           node node_modules/@lhci/cli/src/cli.js collect --config=lighthouserc.cjs
           node node_modules/@lhci/cli/src/cli.js assert --config=lighthouserc.cjs

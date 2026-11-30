@@ -94,7 +94,7 @@ can be regenerated; summaries include browser, throttle and original run values.
 ## Reproduce privately
 
 1. `npm ci`, `npm run check`, `npm test`, `npm run build` on the desired clean ref.
-2. In PowerShell set `$env:HOST='127.0.0.1'; $env:PORT='5392';
+2. In PowerShell set `$env:NODE_ENV='production'; $env:HOST='127.0.0.1'; $env:PORT='5392';
    $env:CORS_ORIGIN='http://127.0.0.1:5392'; $env:INTAKE_MODE='disabled';
    $env:INDEXING_ENABLED='false'; $env:CHAT_MODE='simulation';
    $env:TEST_STAFF_MODE='disabled'; $env:STAFF_PILOT_MODE='disabled';
@@ -149,3 +149,12 @@ that observation alone does not explain the regression. Retain this as a follow-
 for a dedicated-device/field interaction run, without weakening the≥90 budget.
 Three-run local medians are not guaranteed deployment or user metrics. The actual
 LHCI median assertions passed (see lighthouse-assert.txt).
+
+## CI configuration correction
+
+First dc422db Node24 CI passed check/test/content/build, then Lighthouse failed
+because its new preview step omitted the application-required NODE_ENV. The
+preview exited before navigation; the readiness loop did not fail closed. Set
+NODE_ENV=production for that step and explicitly require a live process plus
+healthy HTTP before Lighthouse. No browser-security, CSP, performance budget or
+release identity assertion was relaxed. Final CI is separate from local evidence.
