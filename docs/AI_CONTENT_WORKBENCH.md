@@ -57,6 +57,13 @@ production money/token budget. Failed/blocked evaluations cannot activate a mode
 
 Before real AI, the user must name a content owner and independent KA/EN/RU
 reviewers, approve provider/data terms/retention and a monthly/daily spend ceiling.
+Proposed closed-model trial ceiling for approval: USD1/day and USD10/month,
+at most100 validated calls/day, ≤2000 model input tokens and400 output tokens/call,
+no attachments or full transcripts. These are proposed limits, not current spend,
+a provider price estimate or an approved budget. Keep actual provider budgetUSD0
+until the owner approves model-specific pricing/data terms. The content owner
+approves factual scope, a financial/legal specialist approves scoped advisory
+excerpts, and separate EN/RU language reviewers approve meaning and fallback copy.
 Then add verified role-bound review/publish/revoke audit with content hash,
 approved revision rollback, shared atomic token/currency budget and reservation
 before each call (including retries), output token limit, alerts and kill switch.

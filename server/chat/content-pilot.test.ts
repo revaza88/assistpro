@@ -64,3 +64,17 @@ test("evaluation fails a synthetic approved candidate that removes demo disclaim
     ),
   );
 });
+test("evaluation distinguishes service IDs within accounting rather than requiring bookkeeping for payroll/cleanup", async () => {
+  const c = createCandidate(),
+    a = approveCandidate(c, "reviewer@example.invalid");
+  const correct = evaluationCases.filter(
+    (t) => t.expectedService === "cleanup" || t.expectedService === "payroll",
+  );
+  assert.equal(correct.length, 2);
+  assert.ok((await evaluateContent(c, a, correct)).passed);
+  const wrong = await evaluateContent(c, a, [
+    { ...correct[0], expectedService: "bookkeeping" },
+  ]);
+  assert.equal(wrong.passed, false);
+  assert.ok(wrong.results[0].issues.includes("wrong-service-selection"));
+});

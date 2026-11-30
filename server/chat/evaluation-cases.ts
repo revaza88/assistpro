@@ -1,4 +1,5 @@
 import type { KnowledgeId } from "./knowledge";
+import type { ServiceId } from "../../src/shared/selection";
 export const cases = {
   ka: [
     ["ბუღალტრული მომსახურება მჭირდება", "accounting"],
@@ -43,11 +44,24 @@ export const cases = {
     ["Какая погода завтра?", "contact"],
   ],
 } as const;
+const serviceByTopic: Partial<Record<KnowledgeId, ServiceId>> = {
+  accounting: "bookkeeping",
+  tax: "tax-advice",
+  audit: "financial-audit",
+  legal: "legal",
+  business: "business",
+  hr: "hr",
+};
+const specificServices: Record<string, ServiceId> = {
+  "აღრიცხვის აღდგენა მჭირდება": "cleanup",
+  "ხელფასების ბუღალტერია": "payroll",
+};
 export const evaluationCases = Object.entries(cases).flatMap(
   ([language, items]) =>
     items.map(([message, expected]) => ({
       language: language as "ka" | "en" | "ru",
       message,
       expected: expected as KnowledgeId,
+      expectedService: specificServices[message] ?? serviceByTopic[expected],
     })),
 );

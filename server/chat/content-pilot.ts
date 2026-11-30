@@ -4,6 +4,7 @@ import { z } from "../../src/shared/validation";
 import { knowledge, knowledgeVersion, source } from "./knowledge";
 import { answerChat, hasSensitiveData, type ChatInput } from "./service";
 import type { KnowledgeId } from "./knowledge";
+import type { ServiceId } from "../../src/shared/selection";
 const syntheticIdentity = z.string().email().endsWith(".invalid");
 const record = z
   .object({
@@ -113,6 +114,7 @@ export async function evaluateContent(
     language: "ka" | "en" | "ru";
     message: string;
     expected: KnowledgeId;
+    expectedService?: ServiceId;
   }[],
   limit = 60,
 ) {
@@ -145,21 +147,9 @@ export async function evaluateContent(
     const text =
       actual === "contact" || result.need ? result.text : approved.text;
     const issues = [];
-    const requiredService: Partial<Record<KnowledgeId, string>> = {
-      accounting: "bookkeeping",
-      tax: "tax-advice",
-      audit: "financial-audit",
-      legal: "legal",
-      business: "business",
-      hr: "hr",
-    };
     if (
-      requiredService[test.expected] &&
-      !result.context.selection.services.includes(
-        requiredService[
-          test.expected
-        ] as (typeof result.context.selection.services)[number],
-      )
+      test.expectedService &&
+      !result.context.selection.services.includes(test.expectedService)
     )
       issues.push("wrong-service-selection");
     if (actual !== test.expected) issues.push("wrong-source");
