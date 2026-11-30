@@ -34,7 +34,9 @@ export class ContentWork {
  async create(user:StaffUser,value:unknown){
   const d=draftSchema.parse(value),entry=contentCatalog().find(e=>e.key===d.key&&e.language===d.language);
   if(!entry)throw new StaffFault(400,'დაუმტკიცებელი წყარო');
-  if(/[<>]/.test(d.text)||hasSensitiveData(d.text.replaceAll('info@assist.ge','official contact')))throw new StaffFault(400,'კონტენტში პირადი მონაცემები ან HTML დაუშვებელია');
+  // Existing public safety advice may mention the word "password". Exact source
+  // excerpts are trusted data; changed drafts still pass the privacy guard.
+  if(/[<>]/.test(d.text)||(d.text!==entry.text&&hasSensitiveData(d.text.replaceAll('info@assist.ge','official contact'))))throw new StaffFault(400,'კონტენტში პირადი მონაცემები ან HTML დაუშვებელია');
   const day=new Date(d.reviewDue+'T00:00:00Z');if(!Number.isFinite(+day)||day.toISOString().slice(0,10)!==d.reviewDue||d.reviewDue<'2000-01-01'||d.reviewDue>'2100-12-31')throw new StaffFault(400,'არასწორი თარიღი');
   const c=await this.pool.connect();try{await c.query('BEGIN');await this.manager(c,user);
    if(d.parent){const p=(await c.query('SELECT content_key,language FROM assist_intake.content_revisions WHERE id=$1',[d.parent])).rows[0];if(!p||p.content_key!==d.key||p.language!==d.language)throw new StaffFault(409,'ვერსიები სხვადასხვა წყაროს ეკუთვნის');}

@@ -34,9 +34,7 @@ export async function preparePrivatePilot({owner,runtime,url,users}) {
   if(entry.key===base.key&&entry.language===base.language)continue;
   const d=draft(entry);await content.create(editor,d);await content.act(reviewer,d.id,'approve');
  }
- for(const language of ['ka','en','ru'])for(const kind of ['service','faq','industry']){
-  const entry=contentCatalog().find(e=>e.language===language&&e.kind===kind),d=draft(entry);await content.create(editor,d);await content.act(reviewer,d.id,'approve');
- }
+ for(const entry of contentCatalog().filter(e=>e.kind!=='knowledge')){const d=draft(entry);await content.create(editor,d);await content.act(reviewer,d.id,'approve');}
  await check('Expired/revoked/disabled-reviewer content denied; replacement leaves immutable history',async()=>{
   const active=(await runtime.query("SELECT id FROM assist_intake.content_revisions WHERE content_key=$1 AND language='ka' AND state='approved'",[base.key])).rows[0];
   await owner.query("UPDATE assist_intake.content_revisions SET review_due='2020-01-01' WHERE id=$1",[active.id]);await assert.rejects(content.released('accounting','ka'),/CONTENT_NOT_APPROVED/);
@@ -88,5 +86,5 @@ export async function preparePrivatePilot({owner,runtime,url,users}) {
   });
  }finally{await separate.end();}
  await ledger.configure(editor,{...policy,model:'fixture-v1',dailyMicros:10_000_000,monthlyMicros:50_000_000});
- return {checks,sourceRecords:27,sourceCategories:['knowledge','service','faq','industry'],languages:['ka','en','ru'],ledger:await ledger.summary(),actualExternalCostUsd:0,costUnit:'synthetic micro-USD',realModel:false,humanApproval:false};
+ return {checks,sourceRecords:27,catalogRecords:contentCatalog().length,sourceCategories:['knowledge','service','faq','industry'],languages:['ka','en','ru'],ledger:await ledger.summary(),actualExternalCostUsd:0,costUnit:'synthetic micro-USD',realModel:false,humanApproval:false};
 }
