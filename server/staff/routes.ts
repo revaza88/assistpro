@@ -8,7 +8,9 @@ import { staffPilotConfig } from "./config";
 import { demoGuide } from "./demo";
 import { chatMetrics } from "../chat/telemetry";
 import { StaffAuth, csrf, equal, nonce, type StaffUser } from "./auth";
-import { StaffWork, StaffFault } from "./service";
+import { StaffWork, StaffFault,priorities,completionReasons } from "./service";
+import type {PrivateConsultant} from '../chat/private-pilot';
+import {contentView,aiView} from './pilot-view';
 import {
   page,
   loginForm,
@@ -28,7 +30,7 @@ function cookie(req: Request, name: string) {
   return parts.length === 1 ? parts[0].slice(name.length + 1) : undefined;
 }
 const idSchema = z.coerce.number().int().min(1).max(2147483647);
-export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
+export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilot?:PrivateConsultant) {
   const settings = staffPilotConfig();
   if (!settings) return;
   if (!(storage instanceof PostgresStorage))
@@ -205,6 +207,31 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
       );
     }),
   );
+  app.get('/staff/content',wrap(async(req,res)=>{
+    const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role==='operator'){res.sendStatus(403);return;}
+    const query=z.object({entry:z.string().max(110).optional(),revision:z.string().uuid().optional()}).strict().safeParse(req.query);if(!query.success){res.sendStatus(400);return;}
+    res.type('html').send(page('კონტენტის სამუშაო პროცესი',contentView(await pilot.content.list(),who.user,csrf(settings.secret,'session',who.token),query.data.entry,query.data.revision),css,who.user,csrf(settings.secret,'session',who.token)));
+  }));
+  app.post('/staff/content',wrap(async(req,res)=>{
+    const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role!=='supervisor'||!stateToken(req,who.token)){res.sendStatus(403);return;}
+    const body=z.object({_csrf:z.string(),action:z.enum(['create','approve','revoke']),id:z.string().uuid(),entry:z.string().max(110).optional(),text:z.string().min(1).max(1200).optional(),reviewDue:z.string().max(10).optional(),parent:z.string().uuid().optional()}).strict().safeParse(req.body);if(!body.success){res.sendStatus(400);return;}
+    const b=body.data;
+    if(b.action==='create'){
+      const [key,language,...extra]=(b.entry??'').split('|');if(extra.length||!['ka','en','ru'].includes(language)||!b.text||!b.reviewDue){res.sendStatus(400);return;}
+      await pilot.content.create(who.user,{id:b.id,key,language,text:b.text,reviewDue:b.reviewDue,...(b.parent?{parent:b.parent}:{})});
+    }else await pilot.content.act(who.user,b.id,b.action);
+    res.redirect(303,'/staff/content');
+  }));
+  app.get('/staff/ai',wrap(async(req,res)=>{
+    const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role!=='supervisor'){res.sendStatus(403);return;}
+    const t=csrf(settings.secret,'session',who.token);res.type('html').send(page('AI — კერძო სატესტო მართვა',aiView(await pilot.ledger.summary(),t),css,who.user,t));
+  }));
+  app.post('/staff/ai',wrap(async(req,res)=>{
+    const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role!=='supervisor'||!stateToken(req,who.token)){res.sendStatus(403);return;}
+    const b=z.object({_csrf:z.string(),action:z.enum(['configure','reconcile']),enabled:z.literal('yes').optional(),model:z.enum(['fixture-v1','fixture-v2']).optional(),dailyMicros:z.coerce.number().int().min(0).max(1_000_000_000).optional(),monthlyMicros:z.coerce.number().int().min(0).max(10_000_000_000).optional(),maxCalls:z.coerce.number().int().min(1).max(100).optional()}).strict().safeParse(req.body);if(!b.success){res.sendStatus(400);return;}
+    if(b.data.action==='reconcile')await pilot.ledger.reconcile(who.user);else{if(b.data.model===undefined||b.data.dailyMicros===undefined||b.data.monthlyMicros===undefined||b.data.maxCalls===undefined){res.sendStatus(400);return;}await pilot.ledger.configure(who.user,{enabled:b.data.enabled==='yes',model:b.data.model,dailyMicros:b.data.dailyMicros,monthlyMicros:b.data.monthlyMicros,maxCalls:b.data.maxCalls});}
+    res.redirect(303,'/staff/ai');
+  }));
   app.get(
     "/staff/demo",
     wrap(async (req, res) => {
@@ -240,6 +267,7 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
             .enum(["", "new", "accepted", "processing", "done"])
             .optional(),
           before: idSchema.optional(),
+          priority:z.enum(['','normal','high','urgent']).optional(),
         })
         .strict()
         .safeParse(req.query);
@@ -263,13 +291,14 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
           id: f.id || undefined,
           status: f.status || undefined,
           before: f.before,
+          priority:f.priority||undefined,
         });
       res
         .type("html")
         .send(
           page(
             "განაცხადები",
-            queueView(rows, { id: f.id ? String(f.id) : "", status: f.status }),
+            queueView(rows, { id: f.id ? String(f.id) : "", status: f.status,priority:f.priority },await work.analytics(who.user),who.user.role),
             css,
             who.user,
             csrf(settings.secret, "session", who.token),
@@ -318,9 +347,12 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
         data = z
           .object({
             _csrf: z.string(),
-            action: z.enum(["assign", "accept", "process", "complete"]),
+            action: z.enum(["assign", "accept", "process", "complete","plan"]),
             version: z.coerce.number().int().positive(),
             assignee: z.string().uuid().optional(),
+            priority:z.enum(['normal','high','urgent']).optional(),
+            dueDate:z.string().max(10).optional(),
+            reason:z.enum(['resolved','referred','withdrawn','out_of_scope']).optional(),
           })
           .strict()
           .safeParse(req.body);
@@ -335,6 +367,7 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
           data.data.action,
           data.data.version,
           data.data.assignee,
+          {priority:data.data.priority,dueDate:data.data.dueDate,reason:data.data.reason},
         );
         res.redirect(303, "/staff/requests/" + id.data);
       } catch (error) {

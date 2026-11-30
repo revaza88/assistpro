@@ -31,6 +31,7 @@ export const chatRequest = z
   })
   .strict();
 export type ChatInput = z.infer<typeof chatRequest>;
+export type SourceResolver=(id:KnowledgeId,language:ChatLanguage)=>Promise<Omit<ReturnType<typeof source>,'version'> & {version:string}>;
 export interface ChatProvider {
   classify(input: ChatInput, signal: AbortSignal): Promise<KnowledgeId | null>;
 }
@@ -106,7 +107,9 @@ export async function answerChat(
   provider: ChatProvider = simulationProvider,
   timeout = 1500,
   signal?: AbortSignal,
+  resolve?:SourceResolver,
 ): Promise<ChatReply> {
+  const deadline=performance.now()+timeout;
   if (signal?.aborted) throw new Error("CHAT_ABORTED");
   if (hasSensitiveData(input.message)) throw new Error("SENSITIVE_DATA");
   const context = structuredClone(input.context),
@@ -216,7 +219,16 @@ export async function answerChat(
         (s) => context.selection.services.includes(s) || s === service,
       );
   }
-  const item = source(need ? "process" : (id ?? "contact"), language);
+  const sourceId=need?'process':(id??'contact'),baseline=source(sourceId,language);
+  if(signal?.aborted)throw Error('CHAT_ABORTED');
+  if(performance.now()>=deadline)throw Error('CHAT_TIMEOUT');
+  let item:Omit<typeof baseline,'version'>&{version:string}=baseline;
+  if(resolve){
+    let alarm:ReturnType<typeof setTimeout>|undefined,abort:(()=>void)|undefined;
+    try{item=await Promise.race([resolve(sourceId,language),new Promise<never>((_,reject)=>{alarm=setTimeout(()=>reject(Error('CHAT_TIMEOUT')),Math.max(1,deadline-performance.now()));abort=()=>reject(Error('CHAT_ABORTED'));signal?.addEventListener('abort',abort,{once:true});})]);}
+    finally{clearTimeout(alarm);if(abort)signal?.removeEventListener('abort',abort);}
+  }
+  if(item.id!==baseline.id||item.href!==baseline.href||item.text!==baseline.text||item.language!==language||item.reviewed!==baseline.reviewed)throw Error('Unapproved source');
   const result: ChatReply = {
     mode: "simulation",
     text: need ? copy[language][need] : id && !requiresHumanFallback(input.message) ? item.text : copy[language].unknown,

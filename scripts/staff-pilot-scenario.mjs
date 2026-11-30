@@ -7,6 +7,8 @@ import { Pool } from "pg";
 import { migratePostgresTest } from "./migrate-postgres-test.ts";
 import { seedSyntheticStaff, grantStaffTest } from "./seed-staff-test.ts";
 import { interactiveDemo } from "./staff-demo-session.mjs";
+import {preparePrivatePilot} from './private-pilot-checks.mjs';
+import {privatePilotHttp} from './private-pilot-http.mjs';
 
 export async function staffScenario({
   adminUrl,
@@ -30,7 +32,8 @@ export async function staffScenario({
     url = replace(runtimeUrl, "assist_test_staff");
   const owner = new Pool({ connectionString: ownerUrl }),
     runtime = new Pool({ connectionString: url });
-  const users = ["operator", "operator", "supervisor", "auditor"].map(
+  const privatePilot=process.argv.includes('--private-pilot');
+  const users = ["operator", "operator", "supervisor", "auditor",...(privatePilot?['supervisor']:[])].map(
     (role, i) => ({
       id: randomUUID(),
       email: `staff-${i}@example.invalid`,
@@ -39,6 +42,7 @@ export async function staffScenario({
         "სატესტო ოპერატორი B",
         "სატესტო ხელმძღვანელი",
         "სატესტო მკითხველი",
+        "სატესტო დამოუკიდებელი რედაქტორი",
       ][i],
       role,
       password: randomBytes(24).toString("base64url"),
@@ -49,10 +53,11 @@ export async function staffScenario({
     STAFF_PILOT_MODE: "local",
     STAFF_SESSION_SECRET: randomBytes(32).toString("hex"),
     STAFF_DEFAULT_ASSIGNEE: a.id,
+    AI_PILOT_MODE:privatePilot?'local':'disabled',
   };
   let app, context;
   const evidence = {
-    syntheticAccounts: 4,
+    syntheticAccounts: users.length,
     realEmployee: false,
     realModel: false,
     externalNotifications: 0,
@@ -120,7 +125,7 @@ export async function staffScenario({
     call(
       jar,
       `/staff/requests/${id}/action`,
-      { _csrf: s.token, version: s.version ?? "1", action: act, ...extra },
+      { _csrf: s.token, version: s.version ?? "1", action: act,...(act==='complete'?{reason:'resolved'}:{}), ...extra },
       headers,
     );
   const post = (body, key) =>
@@ -134,6 +139,7 @@ export async function staffScenario({
     await grant(owner);
     await grantStaffTest(ownerUrl, runtimeRole);
     await seedSyntheticStaff(ownerUrl, users);
+    if(privatePilot)evidence.privatePilot=await preparePrivatePilot({owner,runtime,url,users});
     app = await startApp(url, false, settings);
     assert.equal(
       (await fetch(app.origin + "/api/test-staff/queue")).status,
@@ -196,7 +202,8 @@ export async function staffScenario({
             key = r.headers()["idempotency-key"];
           }
         });
-        await page.goto(app.origin);
+        await page.goto(app.origin+(privatePilot?'/industries':''));
+        if(privatePilot){await page.locator('#industry').selectOption('retail');await page.locator('input[value="bookkeeping"]').check();await page.locator('input[value="tax-advice"]').check();}
         await page
           .getByRole("button", { name: "ჰკითხე ასისტს", exact: true })
           .click();
@@ -207,12 +214,22 @@ export async function staffScenario({
         await dialog
           .getByRole("button", { name: "კითხვის დასმა", exact: true })
           .click();
-        await dialog
+        if(!privatePilot)await dialog
           .getByRole("button", { name: "ვაჭრობა / მაღაზია", exact: true })
           .click();
-        await dialog
+        if(!privatePilot)await dialog
           .getByRole("button", { name: "მიმდინარე აღრიცხვა", exact: true })
           .click();
+        if(privatePilot){
+          await dialog.locator('[data-answer-complete="true"]').waitFor();
+          await dialog.getByRole('link',{name:'დემო კალკულატორი',exact:true}).click();
+          await page.waitForURL(/\/calculator\?/);assert.equal(new URL(page.url()).searchParams.get('services'),'bookkeeping,tax-advice');
+          await page.locator('#calc-documents').fill('120');await page.locator('#calc-employees').fill('3');
+          await page.getByRole('button',{name:/შეფას/}).click();
+          await page.locator('#assist-chat-launcher').click();
+          await dialog.locator('.assist-chat-estimate').waitFor();
+          await page.screenshot({path:path.join(dir,'private-calculator-chat-390.png')});
+        }
         await dialog
           .getByRole("button", {
             name: "მონახაზის ნახვა და შესწორება",
@@ -280,6 +297,7 @@ export async function staffScenario({
       jb = await login(b),
       js = await login(supervisor),
       jr = await login(auditor);
+    if(privatePilot)evidence.privateHttp=await privatePilotHttp({owner,app,call,js,jb,jr,reviewer:users[4],login,browser,dir,id});
     assert.equal(
       (await call(js, "/staff/chat-metrics")).status,
       200,
@@ -332,6 +350,14 @@ export async function staffScenario({
       409,
       "cannot skip acceptance",
     );
+    if(privatePilot){
+      const plan=await state(js,id),details={priority:'urgent',dueDate:'2026-11-02'};
+      assert.equal((await action(ja,id,await state(ja,id),'plan',details)).status,403);
+      assert.equal((await action(js,id,plan,'plan',details)).status,303);
+      assert.equal((await action(js,id,plan,'plan',details)).status,303);
+      assert.equal((await action(js,id,plan,'plan',{priority:'normal',dueDate:'2026-11-03'})).status,409);
+      assert.match((await state(js,id)).html,/2026-11-02/);
+    }
     const sup = await state(js, id);
     assert.equal(
       (await action(js, id, sup, "assign", { assignee: b.id })).status,
@@ -449,6 +475,7 @@ export async function staffScenario({
       }
       await page.setViewportSize({ width: 390, height: 844 });
       await page.reload();
+      await page.locator('#completion-reason').selectOption('resolved');
       await page
         .getByRole("button", { name: "დასრულება", exact: true })
         .focus();
@@ -506,7 +533,10 @@ export async function staffScenario({
       )
     ).rows[0];
     assert.equal(row.status, "done");
-    assert.equal(row.version, 5);
+    const planCount=privatePilot?(browser?2:1):0;
+    assert.equal(row.version,5+planCount);
+    assert.equal(row.completion_reason,'resolved');
+    assert.equal((await action(jb,id,await state(jb,id),'complete',{reason:'referred'})).status,409);
     assert.deepEqual(row.accepted_at, accepted);
     const events = (
       await owner.query(
@@ -516,9 +546,9 @@ export async function staffScenario({
     ).rows;
     assert.deepEqual(
       events.map((e) => e.action),
-      ["created", "assign", "accept", "process", "complete"],
+      ["created",...Array(planCount).fill('plan'), "assign", "accept", "process", "complete"],
     );
-    assert.ok(events.slice(2).every((e) => e.actor === b.id));
+    assert.ok(events.slice(2+planCount).every((e) => e.actor === b.id));
     for (const sql of [
       "UPDATE assist_intake.staff_users SET role='supervisor'",
       "DELETE FROM assist_intake.staff_events",
@@ -645,6 +675,7 @@ export async function staffScenario({
         ["staff_requests", "request_id"],
         ["staff_events", "id"],
         ["migrations", "version"],
+        ['content_revisions','id'],['content_events','id'],['ai_policy','id'],['ai_policy_events','id'],['ai_periods','kind,period'],['ai_runs','id'],
       ]) {
         // Preserve timestamp microseconds too: do not compare JS Date truncations.
         const sql = `SELECT to_jsonb(t) AS row FROM (SELECT * FROM assist_intake.${table} ORDER BY ${order}) t`;

@@ -8,24 +8,28 @@ export class StaffFault extends Error {
     super(message);
   }
 }
-export type StaffAction = "assign" | "accept" | "process" | "complete";
+export type StaffAction = "assign" | "accept" | "process" | "complete" | "plan";
+export const priorities={normal:'ჩვეულებრივი',high:'მაღალი',urgent:'სასწრაფო'} as const;
+export const completionReasons={resolved:'საკითხი დასრულდა',referred:'გადაეცა სპეციალისტს',withdrawn:'მომხმარებელმა გააუქმა',out_of_scope:'მომსახურების ფარგლებს სცდება'} as const;
+export type WorkPlan={priority?:keyof typeof priorities;dueDate?:string;reason?:keyof typeof completionReasons};
 export class StaffWork {
   constructor(readonly pool: Pool) {}
   async list(
     user: StaffUser,
-    options: { id?: number; status?: string; before?: number } = {},
+    options: { id?: number; status?: string; before?: number; priority?:string } = {},
   ) {
     return (
       await this.pool.query(
-        `SELECT c.id,c.created_at,c.payload->>'message' AS summary,c.payload->'services' AS services,q.status,q.version,u.display_name AS assignee
+        `SELECT c.id,c.created_at,c.payload->>'message' AS summary,c.payload->'services' AS services,q.status,q.version,q.priority,q.due_date::text,q.completion_reason,u.display_name AS assignee
   FROM assist_intake.staff_requests q JOIN assist_intake.contacts c ON c.id=q.request_id JOIN assist_intake.staff_users u ON u.id=q.assignee
-  WHERE ($1::text<>'operator' OR q.assignee=$2::uuid) AND ($3::integer IS NULL OR c.id=$3) AND ($4::text IS NULL OR q.status=$4) AND ($5::integer IS NULL OR c.id<$5) ORDER BY c.id DESC LIMIT 25`,
+  WHERE ($1::text<>'operator' OR q.assignee=$2::uuid) AND ($3::integer IS NULL OR c.id=$3) AND ($4::text IS NULL OR q.status=$4) AND ($5::integer IS NULL OR c.id<$5) AND ($6::text IS NULL OR q.priority=$6) ORDER BY c.id DESC LIMIT 25`,
         [
           user.role,
           user.id,
           options.id ?? null,
           options.status ?? null,
           options.before ?? null,
+          options.priority ?? null,
         ],
       )
     ).rows;
@@ -33,7 +37,7 @@ export class StaffWork {
   async detail(user: StaffUser, id: number) {
     const row = (
       await this.pool.query(
-        `SELECT c.id,c.created_at,c.payload,c.demo_estimate,q.status,q.version,q.accepted_at,q.updated_at,q.assignee,u.display_name AS assignee_name
+        `SELECT c.id,c.created_at,c.payload,c.demo_estimate,q.status,q.version,q.accepted_at,q.updated_at,q.priority,q.due_date::text,q.completion_reason,q.assignee,u.display_name AS assignee_name
    FROM assist_intake.staff_requests q JOIN assist_intake.contacts c ON c.id=q.request_id JOIN assist_intake.staff_users u ON u.id=q.assignee
    WHERE c.id=$1 AND ($2::text<>'operator' OR q.assignee=$3::uuid)`,
         [id, user.role, user.id],
@@ -42,7 +46,7 @@ export class StaffWork {
     if (!row) throw new StaffFault(404, "განაცხადი ვერ მოიძებნა");
     const history = (
       await this.pool.query(
-        `SELECT e.version,e.action,e.from_status,e.to_status,e.at,coalesce(u.display_name,'სისტემა') AS actor,a.display_name AS assignee
+        `SELECT e.version,e.action,e.from_status,e.to_status,e.at,e.details,coalesce(u.display_name,'სისტემა') AS actor,a.display_name AS assignee
     FROM assist_intake.staff_events e LEFT JOIN assist_intake.staff_users u ON u.id=e.actor JOIN assist_intake.staff_users a ON a.id=e.assignee WHERE e.request_id=$1 ORDER BY e.version`,
         [id],
       )
@@ -63,6 +67,7 @@ export class StaffWork {
     action: StaffAction,
     version: number,
     assignee?: string,
+    plan:WorkPlan={},
   ) {
     const client = await this.pool.connect();
     try {
@@ -77,19 +82,24 @@ export class StaffWork {
         throw new StaffFault(403, "წვდომა შეზღუდულია");
       const q = (
         await client.query(
-          "SELECT * FROM assist_intake.staff_requests WHERE request_id=$1 FOR UPDATE",
+          "SELECT *,due_date::text AS due_day FROM assist_intake.staff_requests WHERE request_id=$1 FOR UPDATE",
           [id],
         )
       ).rows[0];
       if (!q || (user.role === "operator" && q.assignee !== user.id))
         throw new StaffFault(404, "განაცხადი ვერ მოიძებნა");
       if (
-        action === "assign"
+        action === "assign" || action === "plan"
           ? user.role !== "supervisor"
           : user.role !== "operator"
       )
         throw new StaffFault(403, "თქვენი როლი ამ მოქმედებას არ უშვებს");
-      if (action !== "assign") {
+      if(action==='plan') {
+        if(!plan.priority || !Object.hasOwn(priorities,plan.priority) || (plan.dueDate && (plan.dueDate<'2000-01-01'||plan.dueDate>'2100-12-31'||!/^\d{4}-\d{2}-\d{2}$/.test(plan.dueDate) || !Number.isFinite(Date.parse(plan.dueDate)) || new Date(plan.dueDate).toISOString().slice(0,10)!==plan.dueDate))) throw new StaffFault(400,'შეამოწმეთ პრიორიტეტი და ვადა');
+        if(q.status==='done') throw new StaffFault(409,'დასრულებული ჩანაწერის გეგმა უცვლელია');
+        const oldDate=q.due_day??'';
+        if(q.priority===plan.priority && oldDate===(plan.dueDate??'')){await client.query('COMMIT');return {replayed:true};}
+      } else if (action !== "assign") {
         const prior = (
           await client.query(
             "SELECT 1 FROM assist_intake.staff_events WHERE request_id=$1 AND actor=$2 AND action=$3",
@@ -97,6 +107,7 @@ export class StaffWork {
           )
         ).rowCount;
         if (prior) {
+          if(action==='complete' && q.completion_reason!==plan.reason) throw new StaffFault(409,'დასრულების მიზეზი უკვე შენახულია');
           await client.query("COMMIT");
           return { replayed: true };
         }
@@ -116,7 +127,10 @@ export class StaffWork {
       } as const;
       let status = q.status,
         nextAssignee = q.assignee;
-      if (action === "assign") {
+      if(action==='complete' && (!plan.reason || !Object.hasOwn(completionReasons,plan.reason))) throw new StaffFault(400,'აირჩიეთ დასრულების მიზეზი');
+      if(action==='plan') {
+        // Metadata changes keep the status and assignee unchanged.
+      } else if (action === "assign") {
         if (q.status !== "new")
           throw new StaffFault(
             409,
@@ -139,13 +153,13 @@ export class StaffWork {
         status = target[action][1];
       }
       await client.query(
-        `WITH stamp AS (SELECT clock_timestamp() AS t) UPDATE assist_intake.staff_requests SET status=$2,assignee=$3,version=version+1,updated_at=stamp.t,accepted_at=CASE WHEN $4='accept' THEN stamp.t ELSE accepted_at END FROM stamp WHERE request_id=$1`,
-        [id, status, nextAssignee, action],
+        `WITH stamp AS (SELECT clock_timestamp() AS t) UPDATE assist_intake.staff_requests SET status=$2,assignee=$3,version=version+1,updated_at=stamp.t,accepted_at=CASE WHEN $4='accept' THEN stamp.t ELSE accepted_at END,priority=CASE WHEN $4='plan' THEN $5 ELSE priority END,due_date=CASE WHEN $4='plan' THEN $6::date ELSE due_date END,completion_reason=CASE WHEN $4='complete' THEN $7 ELSE completion_reason END FROM stamp WHERE request_id=$1`,
+        [id, status, nextAssignee, action,plan.priority??null,plan.dueDate||null,plan.reason??null],
       );
       await client.query(
-        `INSERT INTO assist_intake.staff_events(request_id,version,actor,action,from_status,to_status,assignee,at)
-    SELECT request_id,version,$2,$3,$4,status,assignee,updated_at FROM assist_intake.staff_requests WHERE request_id=$1`,
-        [id, user.id, action, q.status],
+        `INSERT INTO assist_intake.staff_events(request_id,version,actor,action,from_status,to_status,assignee,at,details)
+    SELECT request_id,version,$2,$3,$4,status,assignee,updated_at,$5::jsonb FROM assist_intake.staff_requests WHERE request_id=$1`,
+        [id, user.id, action, q.status,JSON.stringify(action==='plan'?{priority:plan.priority,dueDate:plan.dueDate||null}:action==='complete'?{reason:plan.reason}:{})],
       );
       await client.query("COMMIT");
       return { replayed: false };
@@ -155,5 +169,8 @@ export class StaffWork {
     } finally {
       client.release();
     }
+  }
+  async analytics(user:StaffUser) {
+    return (await this.pool.query(`SELECT count(*)::int AS total,count(*) FILTER(WHERE q.status='new')::int AS new,count(*) FILTER(WHERE q.status='processing')::int AS processing,count(*) FILTER(WHERE q.status='done')::int AS done,count(*) FILTER(WHERE q.status<>'done' AND q.due_date<(now() AT TIME ZONE 'Asia/Tbilisi')::date)::int AS overdue,count(*) FILTER(WHERE q.priority='urgent' AND q.status<>'done')::int AS urgent FROM assist_intake.staff_requests q WHERE ($1::text<>'operator' OR q.assignee=$2::uuid)`,[user.role,user.id])).rows[0];
   }
 }

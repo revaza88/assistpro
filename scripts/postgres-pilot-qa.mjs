@@ -42,7 +42,7 @@ async function startApp(databaseUrl,disabled=false,staffOptions={}){
  const socket=createServer().listen(0,'127.0.0.1');await once(socket,'listening');const port=socket.address().port;await new Promise(r=>socket.close(r));
  const origin='http://127.0.0.1:'+port;
  const env={...process.env,NODE_ENV:'production',HOST:'127.0.0.1',PORT:String(port),CORS_ORIGIN:origin,INTAKE_MODE:disabled?'disabled':'local',SUBMISSION_STORAGE:disabled?'file':'postgres-test',POSTGRES_TEST_DATABASE_URL:databaseUrl,INDEXING_ENABLED:'false',CHAT_MODE:disabled?'disabled':'simulation',TEST_STAFF_MODE:disabled?'disabled':'local',TEST_STAFF_TOKEN:token,TEST_OTHER_STAFF_TOKEN:other,TEST_NOTIFICATION_RESULT:'fail',DATA_FILE:path.join(dir,'disabled-file.json'),LOG_TO_FILE:'false'};
- Object.assign(env,staffOptions,{STAFF_PILOT_MODE:disabled?'disabled':staffOptions.STAFF_PILOT_MODE??'disabled'});
+ Object.assign(env,staffOptions,{STAFF_PILOT_MODE:disabled?'disabled':staffOptions.STAFF_PILOT_MODE??'disabled',AI_PILOT_MODE:disabled?'disabled':staffOptions.AI_PILOT_MODE??'disabled'});
  const child=spawn(process.execPath,['dist/index.js'],{env,stdio:['ignore','pipe','pipe']});child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
  const stop=async()=>{if(child.exitCode!==null)return;const closed=once(child,'close');child.kill();await closed;};
  try{for(let n=0;n<100;n++){try{if((await fetch(origin+'/health')).ok)return{origin,stop};}catch{}if(child.exitCode!==null)break;await delay(100);}throw Error('Local app failed to start');}catch(e){await stop();throw e;}

@@ -1,7 +1,7 @@
 import express, { type Express } from "express";
 import rateLimit from "express-rate-limit";
 import { setTimeout as delay } from "node:timers/promises";
-import { answerChat, chatRequest, type ChatProvider } from "./service";
+import { answerChat, chatRequest, type ChatProvider,type SourceResolver } from "./service";
 import { knowledgeVersion } from "./knowledge";
 import { consultantAdapter } from "./adapters";
 import { chatMetrics, type Outcome } from "./telemetry";
@@ -13,6 +13,8 @@ export function registerChat(
     maxCalls?: number;
     rateMax?: number;
     timeout?: number;
+    resolve?:SourceResolver;
+    available?:()=>Promise<boolean>;
   } = {},
 ) {
   const mode = options.mode ?? process.env.CHAT_MODE ?? "disabled",
@@ -25,16 +27,18 @@ export function registerChat(
   for(const [value,min,max] of [[cap,0,100],[rateMax,1,100],[timeout,1,1500]]) {
     if(!Number.isInteger(value) || value<min || value>max) throw Error('CHAT_INVALID_LIMIT');
   }
-  app.get("/api/chat/config", (_req, res) =>
+  app.get("/api/chat/config", async(_req, res) => {
+    let active=enabled;
+    try{if(active&&options.available)active=await options.available();}catch{active=false;}
     res
       .set("Cache-Control", "no-store")
       .json({
-        enabled,
-        mode: enabled ? "simulation" : "disabled",
+        enabled:active,
+        mode: active ? "simulation" : "disabled",
         knowledgeVersion,
         testIntakeEnabled: app.locals.testIntakeEnabled === true,
-      }),
-  );
+      });
+  });
   const limiter = rateLimit({
     windowMs: 60_000,
     max: rateMax,
@@ -88,6 +92,7 @@ export function registerChat(
           options.provider ?? consultantAdapter(),
           timeout,
           controller.signal,
+          options.resolve,
         );
         handoff = reply.requiresSpecialist === true || reply.sources.some((s) => s.id === "contact");
         if (req.get("accept")?.includes("application/x-ndjson")) {

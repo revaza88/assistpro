@@ -10,13 +10,16 @@ import { registerTestStaff } from './test-staff';
 import { registerChat } from './chat/routes';
 import { ContactReplayConflict } from './file-storage';
 import {registerStaffPilot} from './staff/routes';
+import {PostgresStorage} from './postgres-storage';
+import {privateConsultant} from './chat/private-pilot';
 
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  registerStaffPilot(app,storage);
+  const pilot=privateConsultant(storage instanceof PostgresStorage?storage.pool:undefined);
+  registerStaffPilot(app,storage,pilot);
   // Individual identities replace the legacy shared-token demo, never coexist.
   const testStaff = process.env.STAFF_PILOT_MODE==='local' ? null : registerTestStaff(app, storage);
-  registerChat(app);
+  registerChat(app,pilot?{provider:pilot.provider,resolve:pilot.resolve,available:async()=>Boolean((await pilot.ledger.policy())?.enabled)}:{});
   // Health check endpoint with detailed information
   app.get("/health", (req, res) => {
     const memUsage = process.memoryUsage();

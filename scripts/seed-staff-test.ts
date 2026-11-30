@@ -47,9 +47,18 @@ export async function grantStaffTest(url: string, role: string) {
  GRANT SELECT ON assist_intake.staff_users,assist_intake.staff_sessions,assist_intake.staff_requests,assist_intake.staff_events TO ${role};
  GRANT INSERT(token_hash,user_id,expires_at),DELETE ON assist_intake.staff_sessions TO ${role};
  GRANT INSERT(request_id,assignee) ON assist_intake.staff_requests TO ${role};
- GRANT UPDATE(assignee,status,version,accepted_at,updated_at) ON assist_intake.staff_requests TO ${role};
- GRANT INSERT(request_id,version,actor,action,from_status,to_status,assignee,at) ON assist_intake.staff_events TO ${role};
- GRANT USAGE,SELECT ON SEQUENCE assist_intake.staff_events_id_seq TO ${role};`);
+ GRANT UPDATE(assignee,status,version,accepted_at,updated_at,priority,due_date,completion_reason) ON assist_intake.staff_requests TO ${role};
+ GRANT INSERT(request_id,version,actor,action,from_status,to_status,assignee,at,details) ON assist_intake.staff_events TO ${role};
+ GRANT SELECT ON assist_intake.content_revisions,assist_intake.content_events,assist_intake.ai_policy,assist_intake.ai_policy_events,assist_intake.ai_periods,assist_intake.ai_runs TO ${role};
+ GRANT INSERT(id,content_key,language,text,source_hash,owner,parent,review_due) ON assist_intake.content_revisions TO ${role};
+ GRANT UPDATE(state,reviewer,reviewed_at) ON assist_intake.content_revisions TO ${role};
+ GRANT INSERT(revision,actor,action) ON assist_intake.content_events TO ${role};
+ GRANT UPDATE(enabled,model,daily_micros,monthly_micros,max_calls,updated_by,updated_at) ON assist_intake.ai_policy TO ${role};
+ GRANT INSERT(actor,policy) ON assist_intake.ai_policy_events TO ${role};
+ GRANT INSERT(kind,period),UPDATE(reserved_micros,spent_micros,attempts) ON assist_intake.ai_periods TO ${role};
+ GRANT INSERT(id,model,language,day,month,reserved_micros) ON assist_intake.ai_runs TO ${role};
+ GRANT UPDATE(status,actual_micros,settled_at) ON assist_intake.ai_runs TO ${role};
+ GRANT USAGE,SELECT ON SEQUENCE assist_intake.staff_events_id_seq,assist_intake.content_events_id_seq,assist_intake.ai_policy_events_id_seq TO ${role};`);
   } finally {
     await pool.end();
   }
