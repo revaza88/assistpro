@@ -77,4 +77,5 @@ jobs:
           assert.equal(release.commit, git('rev-parse', 'HEAD'));
           assert.equal(release.tree, git('rev-parse', 'HEAD^{tree}'));
           assert.equal(release.dirty, false);
+          assert.ok(!release.assets.some(a=>/\/(?:faq-copy|request-copy|calculator-copy|AssistChat|MotionPage)-/.test(a.path)), 'Cold graph contains a lazy-only payload');
           NODE

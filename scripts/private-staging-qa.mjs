@@ -12,6 +12,9 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 assert.equal(git('status','--porcelain'),'','Use a clean committed checkout; never hide local changes');
 assert.ok(freemem()>=1024**3,'Local image build needs at least1GiB available RAM; do not exhaust the host or substitute an unverified old image');
 const commit=git('rev-parse','HEAD'),tree=git('rev-parse','HEAD^{tree}');
+// A shallow CI checkout still contains parent IDs in the current commit object.
+const parent=git('cat-file','-p','HEAD').match(/^parent ([a-f0-9]{40})$/m)?.[1];
+assert.ok(parent,'An actual parent commit ID is required for the negative audit');
 const context=execFileSync('docker',['context','show'],{encoding:'utf8'}).trim();
 const endpoint=JSON.parse(execFileSync('docker',['context','inspect',context,'--format','{{json .Endpoints.docker.Host}}'],{encoding:'utf8'}));
 assert.match(endpoint,/^(?:npipe:\/\/|unix:\/\/)/,'Only a local Docker engine; never an SSH/TCP hosting context');
@@ -31,7 +34,7 @@ try{
  assert.ok(health,'Staging HTTP health unavailable; inspect isolated container diagnostics');
  assert.match(health?.node?.version??'',/^v24\./);
  const release=await auditRelease(origin,commit);
- await assert.rejects(auditRelease(origin,git('rev-parse','HEAD^')),/different commit/);
+ await assert.rejects(auditRelease(origin,parent),/different commit/);
  assert.equal((await(await fetch(origin+'/api/chat/config')).json()).enabled,false);
  assert.equal((await fetch(origin+'/sitemap.xml')).status,503);
  assert.match((await fetch(origin+'/')).headers.get('x-robots-tag')??'',/noindex/);

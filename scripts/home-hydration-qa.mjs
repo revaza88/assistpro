@@ -14,6 +14,8 @@ try{
  for(const language of ['ka','en','ru'])for(const width of [1440,768,390,320]){
   await page.setViewportSize({width,height:900});await page.goto(origin+(language==='ka'?'':'/'+language)+'/');
   await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');await page.evaluate(()=>document.fonts.ready);
+  const coldScripts=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname).filter(p=>p.endsWith('.js')));
+  assert.ok(!coldScripts.some(p=>/\/(?:faq-copy|request-copy|calculator-copy|AssistChat|MotionPage)-/.test(p)),'Cold home loaded a lazy-only payload');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   // Native keyboard disclosure must work even before lower hydration settles.
   await page.locator('.site-faq summary').first().focus();await page.keyboard.press('Enter');assert.ok(await page.locator('.site-faq details').first().evaluate(e=>e.open));
