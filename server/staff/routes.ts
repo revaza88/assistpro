@@ -18,6 +18,7 @@ import {
   detailView,
   styles,
   statuses,
+  escape,
 } from "./view";
 
 const sessionCookie = "assist_staff_pilot",
@@ -406,7 +407,7 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
         .send(
           page(
             "მოქმედება ვერ შესრულდა",
-            `<p role="alert">${status === 404 ? "განაცხადი ვერ მოიძებნა" : status === 403 ? "წვდომა შეზღუდულია" : "სცადეთ ხელახლა. მონაცემები ავტომატურად არ იცვლება."}</p><a href="/staff/requests">რიგში დაბრუნება</a>`,
+            `<p role="alert">${error instanceof StaffFault && [400,409].includes(status) ? escape(error.message) : status === 404 ? "განაცხადი ვერ მოიძებნა" : status === 403 ? "წვდომა შეზღუდულია" : "სცადეთ ხელახლა. მონაცემები ავტომატურად არ იცვლება."}</p><a href="/staff/requests">რიგში დაბრუნება</a>`,
             css,
           ),
         );

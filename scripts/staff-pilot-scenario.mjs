@@ -225,7 +225,7 @@ export async function staffScenario({
           await dialog.getByRole('link',{name:'დემო კალკულატორი',exact:true}).click();
           await page.waitForURL(/\/calculator\?/);assert.equal(new URL(page.url()).searchParams.get('services'),'bookkeeping,tax-advice');
           await page.locator('#calc-documents').fill('120');await page.locator('#calc-employees').fill('3');
-          await page.getByRole('button',{name:/შეფას/}).click();
+          await page.waitForURL(url=>url.searchParams.get('documents')==='120'&&url.searchParams.get('employees')==='3');
           await page.locator('#assist-chat-launcher').click();
           await dialog.locator('.assist-chat-estimate').waitFor();
           await page.screenshot({path:path.join(dir,'private-calculator-chat-390.png')});
