@@ -2,9 +2,12 @@
 
 No Dokploy/live DB change or second infrastructure project. Existing Dockerfile
 uses Node24; `compose.private-staging.yaml` is a disposable **local release proof**,
-with random project/image/loopback port, internal network, read-only root, no extra
+with random project/image/loopback port, a separate bridge, read-only root, no extra
 capabilities, temporary data and every public/private intake/chat/indexing mode off.
-It does not substitute for a real authenticated staff staging deployment.
+It does not substitute for a real authenticated staff staging deployment. The
+bridge is not an egress firewall; no real adapter/keys/integrations are enabled.
+An internal-only bridge blocked the host HTTP audit on CI; use explicit127.0.0.1
+port publishing. See Docker's networking/port-publishing documentation.
 
 From a clean committed checkout, local Docker Compose v2 and Node24+:
 
@@ -13,7 +16,7 @@ npm ci
 npm run qa:private-staging
 ```
 
-The runner refuses a dirty tree or remote Docker engine. It derives full Git
+The runner refuses a dirty tree, less than1GiB available RAM or remote Docker engine. It derives full Git
 commit/tree, passes actual build args to the existing Dockerfile (Git is absent
 inside the build), starts only its own local release and checks Node24, strict
 HTTP manifest/asset identity, wrong-commit rejection and disabled modes. Finally

@@ -38,4 +38,6 @@ services:
     networks: [private]
 networks:
   private:
-    internal: true
+    # A regular bridge is needed for the deliberately loopback-published HTTP
+    # audit. `internal:true` prevented host reachability on the CI Docker engine.
+    driver: bridge
