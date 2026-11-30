@@ -34,7 +34,7 @@
     "pm2:restart": "pm2 restart assistpro",
     "pm2:logs": "pm2 logs assistpro",
     "health": "curl -f http://localhost:3000/health || curl -f http://localhost:5000/health",
-    "test": "node --import tsx --test server/chat/content-pilot.test.ts server/staff/staff.test.ts server/chat/evaluation.test.ts server/test-staff.test.ts server/chat/chat.test.ts server/storage.test.ts server/postgres-storage.test.ts server/inquiry.test.ts server/pricing.test.ts server/seo.test.ts server/http.test.ts scripts/browser-policy.test.ts scripts/client-bundle.test.ts scripts/brand-assets.test.ts scripts/release.test.mjs scripts/validation-csp.test.ts scripts/color-contrast.test.ts",
+    "test": "node --import tsx --test server/chat/consultant.test.ts server/chat/content-pilot.test.ts server/staff/staff.test.ts server/chat/evaluation.test.ts server/test-staff.test.ts server/chat/chat.test.ts server/storage.test.ts server/postgres-storage.test.ts server/inquiry.test.ts server/pricing.test.ts server/seo.test.ts server/http.test.ts scripts/browser-policy.test.ts scripts/client-bundle.test.ts scripts/brand-assets.test.ts scripts/release.test.mjs scripts/validation-csp.test.ts scripts/color-contrast.test.ts",
     "audit:release": "node scripts/audit-release.mjs",
     "audit:seo": "node --import tsx scripts/audit-seo.ts",
     "qa:intake-pilot": "node --import tsx scripts/intake-pilot-qa.ts",
@@ -45,7 +45,11 @@
     "demo:staff": "node --import tsx scripts/postgres-pilot-qa.mjs --staff-only --api-only --interactive-demo",
     "content:pilot": "node --import tsx scripts/content-pilot.ts",
     "qa:content": "node --import tsx scripts/content-workbench-qa.ts",
-    "qa:readiness": "node --import tsx scripts/readiness-qa.mjs"
+    "qa:readiness": "node --import tsx scripts/readiness-qa.mjs",
+    "qa:retrieval": "node --import tsx scripts/retrieval-qa.ts",
+    "qa:platform": "node scripts/platform-browser-qa.mjs",
+    "qa:consultant-controls": "node --import tsx scripts/consultant-controls-qa.mjs",
+    "qa:lighthouse": "node scripts/platform-lighthouse.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -111,6 +115,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@lhci/cli": "0.16.1",
     "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.19",
     "@types/express": "4.17.21",
@@ -122,6 +127,7 @@
     "@types/ws": "^8.5.13",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.4.20",
+    "axe-core": "4.14.1",
     "cross-env": "^7.0.3",
     "esbuild": "^0.28.2",
     "postcss": "^8.4.47",

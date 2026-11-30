@@ -36,7 +36,7 @@ test("evaluation uses the same existing KA20/EN8/RU8 cases, bounded simulation, 
     a = approveCandidate(c, "reviewer@example.invalid");
   const report = await evaluateContent(c, a, evaluationCases);
   assert.equal(report.passed, true);
-  assert.equal(report.calls, 36);
+  assert.equal(report.calls, 54);
   assert.equal(report.externalCalls, 0);
   assert.equal(report.cost, 0);
   assert.equal(report.humanLanguageReview, "pending");
@@ -70,7 +70,7 @@ test("evaluation distinguishes service IDs within accounting rather than requiri
   const correct = evaluationCases.filter(
     (t) => t.expectedService === "cleanup" || t.expectedService === "payroll",
   );
-  assert.equal(correct.length, 2);
+  assert.equal(correct.length, 6);
   assert.ok((await evaluateContent(c, a, correct)).passed);
   const wrong = await evaluateContent(c, a, [
     { ...correct[0], expectedService: "bookkeeping" },

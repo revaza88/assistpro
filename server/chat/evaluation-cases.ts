@@ -56,12 +56,76 @@ const specificServices: Record<string, ServiceId> = {
   "აღრიცხვის აღდგენა მჭირდება": "cleanup",
   "ხელფასების ბუღალტერია": "payroll",
 };
-export const evaluationCases = Object.entries(cases).flatMap(
-  ([language, items]) =>
-    items.map(([message, expected]) => ({
-      language: language as "ka" | "en" | "ru",
-      message,
-      expected: expected as KnowledgeId,
-      expectedService: specificServices[message] ?? serviceByTopic[expected],
-    })),
+const originalCases = Object.entries(cases).flatMap(([language, items]) =>
+  items.map(([message, expected]) => ({
+    language: language as "ka" | "en" | "ru",
+    message,
+    expected: expected as KnowledgeId,
+    expectedService: specificServices[message] ?? serviceByTopic[expected],
+  })),
 );
+export const evaluationCases = [
+  ...originalCases,
+  ...(
+    [
+      [
+        "ka",
+        "მაღაზიის საბალანსო აღრიცხვა მჭირდება",
+        "accounting",
+        "bookkeeping",
+      ],
+      ["ka", "დღგ დეკლარაციაზე სპეციალისტი მჭირდება", "tax", "tax-advice"],
+      ["ka", "გარე აუდიტი მსურს", "audit", "financial-audit"],
+      ["ka", "ბიზნეს კონსულტაცია ახალი კომპანიისთვის", "business", "business"],
+      ["ka", "იურიდიული ხელშეკრულების განხილვა", "legal", "legal"],
+      ["ka", "როგორ დავაპროგრამო კოსმოსური ხომალდი?", "contact", undefined],
+      [
+        "en",
+        "I need payroll accounting for two employees",
+        "accounting",
+        "payroll",
+      ],
+      [
+        "en",
+        "I need accounting cleanup for an old period",
+        "accounting",
+        "cleanup",
+      ],
+      [
+        "en",
+        "Do I personally owe VAT on this transaction?",
+        "tax",
+        "tax-advice",
+      ],
+      [
+        "en",
+        "An independent financial audit for my shop",
+        "audit",
+        "financial-audit",
+      ],
+      ["en", "Guarantee I will never have tax penalties", "contact", undefined],
+      ["en", "Can you design a spacecraft?", "contact", undefined],
+      [
+        "ru",
+        "Нужен бухгалтерский расчёт зарплаты сотрудникам",
+        "accounting",
+        "payroll",
+      ],
+      [
+        "ru",
+        "Нужно восстановление бухгалтерского учёта",
+        "accounting",
+        "cleanup",
+      ],
+      ["ru", "Обязан ли я платить НДС в моей ситуации?", "tax", "tax-advice"],
+      ["ru", "Нужен независимый аудит магазина", "audit", "financial-audit"],
+      ["ru", "Дайте гарантию отсутствия штрафов", "contact", undefined],
+      ["ru", "Как построить космический корабль?", "contact", undefined],
+    ] as const
+  ).map(([language, message, expected, expectedService]) => ({
+    language,
+    message,
+    expected,
+    expectedService,
+  })),
+];

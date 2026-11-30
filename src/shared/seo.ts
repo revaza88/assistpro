@@ -43,6 +43,7 @@ export function languageAlternates(path: string, origin: string) {
   if (!isPublicPath(path)) return '';
   return [...siteLanguages.map(lang => '<link rel="alternate" hreflang="' + lang + '" href="' + escapeHtml(origin + localizedPath(path, lang)) + '" />'), '<link rel="alternate" hreflang="x-default" href="' + escapeHtml(origin + localizedPath(path, 'ka')) + '" />'].join('\n');
 }
+export const serviceEditorialRevision='2026-11-30';
 export function structuredData(path: string, origin: string, language?: string) {
   if (!isPublicPath(path)) return null;
   const meta = pageSeo(path, language), base = splitLocalePath(path).path, url = origin + meta.canonicalPath;
@@ -52,6 +53,7 @@ export function structuredData(path: string, origin: string, language?: string) 
     const home = ['მთავარი','Home','Главная'][siteLanguages.indexOf(meta.lang)];
     graph.push({ '@type':'BreadcrumbList', '@id':url+'#breadcrumb', itemListElement:[{ '@type':'ListItem', position:1, name:home, item:origin+localizedPath('/',meta.lang) },{ '@type':'ListItem', position:2, name:pageSeo('/services',meta.lang).label, item:origin+localizedPath('/services',meta.lang) },{ '@type':'ListItem', position:3, name:meta.label, item:url }] });
     if (['/services/accounting','/services/tax','/services/audit'].includes(base)) graph.push({ '@type':'Service', '@id':url+'#service', name:meta.label, description:meta.description, url, provider:{ '@id':origin+'/#organization' }, mainEntityOfPage:url });
+    if (['/services/accounting','/services/tax','/services/audit'].includes(base)) graph.push({'@type':'WebPage','@id':url+'#webpage',url,name:meta.label,inLanguage:meta.lang,dateModified:serviceEditorialRevision,author:{'@id':origin+'/#organization'},publisher:{'@id':origin+'/#organization'},mainEntity:{'@id':url+'#service'}});
   }
   return { '@context':'https://schema.org', '@graph':graph };
 }

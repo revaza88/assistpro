@@ -280,6 +280,16 @@ export async function staffScenario({
       jb = await login(b),
       js = await login(supervisor),
       jr = await login(auditor);
+    assert.equal(
+      (await call(js, "/staff/chat-metrics")).status,
+      200,
+      "supervisor can inspect anonymous counters",
+    );
+    assert.equal(
+      (await call(jb, "/staff/chat-metrics")).status,
+      403,
+      "operator cannot inspect operational metrics",
+    );
     let s = await state(ja, id);
     assert.match(s.html, /&lt;script&gt;/);
     assert.ok(!s.html.includes("<script>window.UNSAFE"));

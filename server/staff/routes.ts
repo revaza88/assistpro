@@ -6,6 +6,7 @@ import { PostgresStorage } from "../postgres-storage";
 import type { SubmissionStorage } from "../submission-storage";
 import { staffPilotConfig } from "./config";
 import { demoGuide } from "./demo";
+import { chatMetrics } from "../chat/telemetry";
 import { StaffAuth, csrf, equal, nonce, type StaffUser } from "./auth";
 import { StaffWork, StaffFault } from "./service";
 import {
@@ -177,6 +178,33 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage) {
     }),
   );
   app.get("/staff", (_req, res) => res.redirect(303, "/staff/requests"));
+  app.get(
+    "/staff/chat-metrics",
+    wrap(async (req, res) => {
+      const who = await identity(req, res);
+      if (!who) return;
+      if (who.user.role !== "supervisor") {
+        res.sendStatus(403);
+        return;
+      }
+      const m = chatMetrics.snapshot();
+      res.type("html").send(
+        page(
+          "AI — სატესტო აგრეგატები",
+          `<p>მხოლოდ ამ პროცესის აგრეგატები; პირადი ტექსტი და მიმოწერა არ ინახება.</p><dl><dt>მოდელი</dt><dd>${m.model} / ${m.version}</dd><dt>რეალური გამოძახება / ხარჯი</dt><dd>0 / USD 0</dd><dt>ადამიანთან გადამისამართება</dt><dd>${m.humanHandoffs}</dd>${Object.entries(
+            m.outcomes,
+          )
+            .map(([key, count]) => `<dt>${key}</dt><dd>${count}</dd>`)
+            .join(
+              "",
+            )}</dl><p>Latency buckets ≤50/250/1000/2000/&gt;2000ms: ${m.latencyBuckets.join(" / ")}</p><a href="/staff/requests">სამუშაო რიგი</a>`,
+          css,
+          who.user,
+          csrf(settings.secret, "session", who.token),
+        ),
+      );
+    }),
+  );
   app.get(
     "/staff/demo",
     wrap(async (req, res) => {

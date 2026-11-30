@@ -73,3 +73,6 @@ vite.config.ts.*
 *.bak
 *.backup
 backup/
+
+# Local Lighthouse reports
+.lighthouseci/

@@ -6,14 +6,18 @@ import { designCopy } from '@/lib/design-copy';
 import { calculatorCopy } from '@/lib/calculator-copy';
 import { brandSlogan } from '@/lib/company';
 
+import {chatEntryCopy} from '@/lib/chat-entry-copy';
+
 export default function HeroSection() {
   const { i18n } = useTranslation();
   const copy = designCopy(i18n.language);
+  const language=i18n.language.startsWith('en')?'en':i18n.language.startsWith('ru')?'ru':'ka',assistant=chatEntryCopy(language);
   return <>
     <section id="hero" className="site-hero"><div className="design-wrap hero-grid">
       <div className="hero-copy"><div className="site-eyebrow" lang="ka">{brandSlogan}</div><h1 className="hero-heading"><span>{copy.titleLead}</span>{' '}<span className="hero-heading-support">{copy.titleSupport}</span></h1><p className="hero-summary">{copy.summary}</p>
         <div className="hero-actions"><Link href="/industries" className="site-button">{requestCopy(i18n.language).quote}</Link><Link href="/calculator" className="site-button site-button-outline">{calculatorCopy(i18n.language).nav}</Link></div>
         <p className="hero-note">{copy.note}</p>
+        <aside className="hero-consultant" aria-label={assistant.title}><div><h2>{assistant.start}</h2><p>{assistant.startNote}</p></div><button type="button" aria-haspopup="dialog" aria-label={assistant.title+" — "+assistant.start} className="hero-consultant-link" onClick={()=>window.dispatchEvent(new Event('assist-chat-open'))}>{assistant.title} <span aria-hidden="true">↗</span></button></aside>
       </div>
       <div className="report-scene" role="img" aria-label={copy.illustration + ' — ' + copy.report}>
         <div className="report-paper" aria-hidden="true"><div className="report-meta"><span>{copy.overview}</span><span className="report-index">01 — 06</span></div><div className="report-title">{copy.report}</div><p className="report-caption">{copy.chart}</p><strong className="report-amount">₾ 48,250</strong>

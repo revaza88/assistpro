@@ -153,3 +153,4 @@ main:focus-visible { outline: none; } /* Programmatic route/skip target, not a c
 }
 @media(max-width:22.4375em) { .team-page .page-heading h1:lang(ka) { font-size: 1.75rem; } }
 @media(max-width:22.4375em) { .service-page .service-intro h1:lang(ru) { font-size: 1.75rem; } }
+.service-editorial{font-size:.875rem;line-height:1.8;color:var(--assist-muted);border-bottom:1px solid var(--assist-rule);padding-bottom:1rem;margin-bottom:1.5rem}.service-editorial a{color:var(--assist-link);text-decoration:underline;text-underline-offset:.2em}

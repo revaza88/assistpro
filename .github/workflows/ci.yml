@@ -36,6 +36,25 @@ jobs:
       - run: npm test
       - run: npm run qa:content
       - run: npm run build
+      - name: Mobile Lighthouse median performance budgets (private loopback only)
+        env:
+          HOST: 127.0.0.1
+          PORT: '5392'
+          CORS_ORIGIN: http://127.0.0.1:5392
+          STAFF_PILOT_MODE: disabled
+          SUBMISSION_STORAGE: file
+        run: |
+          mkdir -p .artifacts
+          node dist/index.js > .artifacts/lighthouse-server.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5392/health >/dev/null; then break; fi
+            sleep 0.25
+          done
+          export CHROME_PATH="$(command -v google-chrome)"
+          node node_modules/@lhci/cli/src/cli.js collect --config=lighthouserc.cjs
+          node node_modules/@lhci/cli/src/cli.js assert --config=lighthouserc.cjs
       - name: Isolated PostgreSQL 17 integration and populated backup restore
         run: npm run qa:postgres -- --api-only --staff
       - name: Interactive demo timeout and cleanup smoke

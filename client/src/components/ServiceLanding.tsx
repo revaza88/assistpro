@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 import Navigation from './navigation';
 import Footer from './footer';
 import ServiceIntro, { serviceSelectionHref } from './ServiceIntro';
-import { pageSeo } from '@shared/seo';
+import { pageSeo,serviceEditorialRevision } from '@shared/seo';
 import { requestCopy } from '@/lib/request-copy';
 import type copyType from '@/lib/service-search/ka';
+import {company} from '@/lib/company';
 
 type Service = 'accounting' | 'tax' | 'audit';
 export default function ServiceLanding({ service }: { service: Service }) {
@@ -16,6 +17,7 @@ export default function ServiceLanding({ service }: { service: Service }) {
     <main id="main-content" tabIndex={-1} className="flex-grow">
       <ServiceIntro service={service} title={meta.label} description={meta.description} />
       <div id="service-details" className="service-content design-wrap"><article>
+        <p className="service-editorial">{i18n.language.startsWith('en')?'Editorial organization':i18n.language.startsWith('ru')?'Редакция':'კონტენტის რედაქცია'}: ASSIST ({company.legalName}) · <Link href="/about">{i18n.language.startsWith('en')?'About ASSIST':i18n.language.startsWith('ru')?'Об ASSIST':'ასისტის შესახებ'}</Link> · <Link href="/faq#scope">FAQ</Link><br/>{i18n.language.startsWith('en')?'Web edition':i18n.language.startsWith('ru')?'Веб-редакция':'ვებრედაქცია'}: <time dateTime={serviceEditorialRevision}>{serviceEditorialRevision}</time></p>
         <section aria-labelledby="service-audience"><h2 id="service-audience">{labels.audience}</h2><p>{data.audience}</p></section>
         <section aria-labelledby="service-includes"><h2 id="service-includes">{labels.includes}</h2><ul className="service-answer-list">{data.includes.map(item=><li key={item}>{item}</li>)}</ul></section>
         <section aria-labelledby="service-excludes"><h2 id="service-excludes">{labels.excludes}</h2><p>{data.excludes}</p></section>

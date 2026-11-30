@@ -13,6 +13,7 @@ const record = z
     href: z.string(),
     text: z.string().trim().min(1).max(1200),
     sourceExcerpt: z.string().min(1).max(1200),
+    version:z.literal(knowledgeVersion).default(knowledgeVersion),
     reviewed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     owner: syntheticIdentity,
   })
