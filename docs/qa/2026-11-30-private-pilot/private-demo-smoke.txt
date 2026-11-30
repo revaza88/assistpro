@@ -1,0 +1,32 @@
+
+> assistpro@1.0.0 demo:private-pilot
+> node --import tsx scripts/postgres-pilot-qa.mjs --staff-only --api-only --staff --private-pilot --interactive-demo --demo-seconds=2
+
+{"demoReady":true,"origin":"http://127.0.0.1:49186","guide":"http://127.0.0.1:49186/staff/demo?id=1","requestId":1,"accessFile":"D:\\Assist\\assist-release-main-20261121\\.artifacts\\postgres-pilot\\run-HSwoZc\\demo-access.private.json","humanAssessment":"pending","seconds":2,"stop":"Ctrl+C; fixture removed after timeout"}
+{
+  "checkedAt": "2026-11-30T11:05:13.411Z",
+  "sourceCommit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
+  "image": "postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+  "apiOnly": true,
+  "realModel": false,
+  "realEmployee": false,
+  "externalNotifications": 0,
+  "externalBrowserRequests": 0,
+  "productionTouched": false,
+  "checks": [
+    "Versioned migration applies once; second invocation preserves schema; mismatched checksum is rejected"
+  ],
+  "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "staffPilot": {
+    "interactiveDemo": true,
+    "requestId": 1,
+    "syntheticOnly": true,
+    "reason": "timeout",
+    "status": "new",
+    "version": 1,
+    "humanAssessment": "pending; complete human-review.json separately",
+    "externalNotifications": 0
+  },
+  "passed": true,
+  "evidenceDirectory": "D:\\Assist\\assist-release-main-20261121\\.artifacts\\postgres-pilot\\run-HSwoZc"
+}

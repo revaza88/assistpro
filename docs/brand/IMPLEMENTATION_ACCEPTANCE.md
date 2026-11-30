@@ -1,3 +1,16 @@
+# 2026-11-30 — სრული კერძო პილოტი და სამუშაო მართვა
+
+[ახალი ანგარიში](../PRIVATE_PILOT_QA_2026_11_30.md):108 კონტენტის workflow/27 AI
+წყარო, ორი ლოკალური fixture მოდელი და PostgreSQL ბიუჯეტი, პრიორიტეტი/ვადა/დასრულების
+მიზეზი, SPA retry/receipt შესწორება. სუფთა1231dae build და strict HTTP10asset PASS;
+UI ee483d7 კოდთან116 ფაილის byte equivalence ცალკეა აღრიცხული.166 unit pass+1 DB
+skip, ცალკე PG12/12,72 AI simulation,12-table restore და3 ახალი axe სკანი0 დარღვევით.
+320/390/768/1440,320/200% ტექსტი. ახალი რეალური თანამშრომლის/ფიზიკური ტელეფონის
+მიღება pending; real AI/notification0. MasterPNG,პალიტრა,Noto,სლოგანი,მობილური
+header უცვლელია. Node24 CI95/200/2500/.1 gates PASS; ახალი Windows3-run TBT239.43ms
+ზღვარს აჭარბებს და დაუდასტურებელ წარმატებად არ მონიშნულა. ძველი100/32.5 ქვემოთ
+ისტორიული მტკიცებულებაა. Main/live DB/hosting/ინდექსაცია არ შეცვლილა.
+
 # 2026-11-30 — მობილურის წარმადობა და კონსულტანტის მკაფიო პასუხები
 
 [ახალი ანგარიში](../CONSULTANT_READINESS_QA_2026_11_30.md): სუფთა `82b356ff870c5a1f49de2308f9c86f1dd73564b6`, tree `d2017d802dda38729b86b7e13cd10f721da470d5`, local production Chrome158. ახალმა ერთნაირმა სამჯერადმა გაზომვამ მობილურზე89→100, TBT341.8→32.5ms, LCP1040.4→967.6ms, CLS.0419→0 აჩვენა. ქვედა სექციების native render deferral, შრიფტის პრიორიტეტი და საწყისი ზედმეტი focus/head mutation გასწორდა. დიზაინი, მთელი PNG, ფერები, სლოგანი და მობილური header შენარჩუნებულია. KA/EN/RU დაზუსტება/წყარო/სპეციალისტი/დეტერმინისტული დემო/რედაქტირებადი მონახაზი გაიარა; 72 simulation შეფასება,163 unit pass+1 DB skip, ცალკე PG12/12,180 layout შემთხვევა,66 axe სკანი0 დარღვევით. ახალი კადრები viewport-ებია; offscreen capture placeholder არ ითვლება დაკარგულ შინაარსად. სხვისი სამუშაო შენარჩუნებულია; real AI, public intake/indexing/notifications, merge/deploy არ შესრულებულა.

@@ -1,0 +1,67 @@
+{
+  "testedCodeCommit": "ee483d71e1ea7954b3fa9f44912e654b1bdf00ba",
+  "testedDirty": true,
+  "testedDirtyReason": "untracked documentation drafts only; application code committed",
+  "cleanRelease": {
+    "schema_version": 1,
+    "commit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
+    "tree": "5eb38ef5329b87df1e6342f36757a28a5f70dd23",
+    "dirty": false,
+    "built_at": "2026-11-30T10:53:16.276Z",
+    "assets": [
+      {
+        "path": "/assets/calculator-context-BwH5ppIJ.js",
+        "sha256": "bae08c0088b96bb3d4031f5241e91c8036a2297f9c034fc3eecf551f7bd83cf1",
+        "bytes": 26479
+      },
+      {
+        "path": "/assets/createLucideIcon-CxNr_4aI.js",
+        "sha256": "f490bae87a094c0b428d03f7804245bb6da13b6162ead7e937b5465d1e6d9fd8",
+        "bytes": 886
+      },
+      {
+        "path": "/assets/faq-copy-CtmfQL2o.js",
+        "sha256": "b8dae38615b4ab0ab92ce772eca2afee05ee428e0191b81259b7318186d865bd",
+        "bytes": 10791
+      },
+      {
+        "path": "/assets/footer-Bv24I_JC.js",
+        "sha256": "0f531ed032244414a1f039dc8922e954760fc690c2fc8f2c8a4d08f14c6c5618",
+        "bytes": 32548
+      },
+      {
+        "path": "/assets/index-B54NGvcc.js",
+        "sha256": "94cb0a300e098a863dbf960ae517d117f2a7af79a33d2939a736600b72f00583",
+        "bytes": 266598
+      },
+      {
+        "path": "/assets/index-CoKq0smQ.css",
+        "sha256": "9e34720213ba14017f68e602b89bf86fe363beef33586fbfb750544454bcdd0d",
+        "bytes": 53389
+      },
+      {
+        "path": "/assets/jsx-runtime-Dn_YclF2.js",
+        "sha256": "69d8d9b5752d3eea0762c1d71123a64791e4fb7196449a9d772feae1eb0a43b4",
+        "bytes": 7968
+      },
+      {
+        "path": "/assets/seo-BSQ1uquw.js",
+        "sha256": "f18533303659f177f0ecfaacdc3bbdeeca0c7efe7c8498f3a178be8f4b0f1983",
+        "bytes": 16725
+      },
+      {
+        "path": "/assets/users-round-9pUGr_--.js",
+        "sha256": "230b38c9e118de7370712d0dade37f2cd8f95c4d620ea24fdd83852addb6c7cd",
+        "bytes": 1929
+      },
+      {
+        "path": "/theme-init.js",
+        "sha256": "6e510fb292b20ad381aa74cfb032118c5efe1f785e4812721a8bd0f5c8400b41",
+        "bytes": 390
+      }
+    ]
+  },
+  "applicationFiles": 116,
+  "serverPublicAndPrerenderBytesIdentical": true,
+  "strictAuditWaived": false
+}

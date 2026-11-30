@@ -1,4 +1,85 @@
 {
+  "private_pilot_2026_11_30": {
+    "source_commit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
+    "source_tree": "5eb38ef5329b87df1e6342f36757a28a5f70dd23",
+    "ui_code_commit": "ee483d71e1ea7954b3fa9f44912e654b1bdf00ba",
+    "ui_build_dirty_reason": "untracked documentation only; application committed",
+    "clean_application_files_identical": 116,
+    "strict_release_audit": true,
+    "verified_initial_assets": 10,
+    "report": "docs/PRIVATE_PILOT_QA_2026_11_30.md",
+    "browser": "Chrome158.0.8127.88 Windows Node26.13.1 production",
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "text_200_percent_at_320": true,
+    "axe_scans_new": 3,
+    "axe_violations": 0,
+    "unit_passed": 166,
+    "unit_skipped_db_without_url": 1,
+    "postgres_passed": 12,
+    "postgres_test_commit": "3b17eea3457e069585ba54b56c4da8bad25d6d40",
+    "ai_evaluations": 72,
+    "catalog_records": 108,
+    "approved_knowledge_fixture_records": 27,
+    "synthetic_approval_not_human": true,
+    "private_fixture_request_id": 1,
+    "count_after_retry_and_restart": 1,
+    "total_after_deliberate_new_intent": 2,
+    "staff_events": 7,
+    "final_status": "done",
+    "backup_tables_compared": 12,
+    "sequences_match": true,
+    "ledger_replay_after_restore_no_new_charge": true,
+    "external_model_calls": 0,
+    "external_messages": 0,
+    "actual_external_cost_usd": 0,
+    "fixture_cost_unit": "synthetic microUSD only",
+    "physical_device": false,
+    "screen_reader": false,
+    "new_human_acceptance": "pending",
+    "historical_local_human_acknowledgment": "preserved separately",
+    "main_merged": false,
+    "production_touched": false,
+    "public_modes": "disabled",
+    "seo_pages": 45,
+    "seo_internal_links": 84,
+    "local_mobile_alternating_medians": {
+      "baseline": {
+        "performance": 97,
+        "tbt_ms": 195.24715,
+        "lcp_ms": 987.9723,
+        "cls": 0
+      },
+      "new": {
+        "performance": 96,
+        "tbt_ms": 239.4299,
+        "lcp_ms": 935.1402,
+        "cls": 0
+      },
+      "tbt_target_confirmed": false
+    },
+    "ci": {
+      "commit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
+      "run": 46405704569,
+      "conclusion": "success",
+      "node": 24,
+      "unchanged_lighthouse_gates_passed": true,
+      "exact_metrics": "not emitted"
+    },
+    "open": [
+      "new assigned human receipt",
+      "physical phone and screen reader",
+      "local TBT target",
+      "real identity/MFA and production adapter",
+      "off-site restore and retention approval",
+      "live Node24/release.json provenance",
+      "real model/data/price/budget approval"
+    ]
+  },
   "consultant_readiness_2026_11_30": {
     "source_commit": "82b356ff870c5a1f49de2308f9c86f1dd73564b6",
     "source_tree": "d2017d802dda38729b86b7e13cd10f721da470d5",
