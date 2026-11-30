@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "revision": "c09fdf97-89df-4750-ad0b-8ed84d6889d1",
+  "basedOn": "public-facts-2026-11-20.1",
+  "records": [
+    {
+      "id": "accounting",
+      "language": "ka",
+      "href": "/services/accounting",
+      "text": "ბუღალტრული მომსახურება. სამუშაოს მოცულობა და პასუხისმგებლობები დაწყებამდე თანხმდება.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "ბუღალტრული მომსახურება. სამუშაოს მოცულობა და პასუხისმგებლობები დაწყებამდე თანხმდება."
+    },
+    {
+      "id": "accounting",
+      "language": "en",
+      "href": "/services/accounting",
+      "text": "Accounting services. Scope and responsibilities are agreed before work begins.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Accounting services. Scope and responsibilities are agreed before work begins."
+    },
+    {
+      "id": "accounting",
+      "language": "ru",
+      "href": "/services/accounting",
+      "text": "Бухгалтерское обслуживание. Объём и ответственность согласуются до начала работ.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Бухгалтерское обслуживание. Объём и ответственность согласуются до начала работ."
+    },
+    {
+      "id": "tax",
+      "language": "ka",
+      "href": "/services/tax",
+      "text": "საგადასახადო კონსულტაცია. კონკრეტულ საგადასახადო დასკვნას სპეციალისტი საკითხისა და დოკუმენტების განხილვის შემდეგ გასცემს.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "საგადასახადო კონსულტაცია. კონკრეტულ საგადასახადო დასკვნას სპეციალისტი საკითხისა და დოკუმენტების განხილვის შემდეგ გასცემს."
+    },
+    {
+      "id": "tax",
+      "language": "en",
+      "href": "/services/tax",
+      "text": "Tax consulting. A specialist must review your situation and documents before giving a specific conclusion.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Tax consulting. A specialist must review your situation and documents before giving a specific conclusion."
+    },
+    {
+      "id": "tax",
+      "language": "ru",
+      "href": "/services/tax",
+      "text": "Налоговая консультация. Конкретное заключение требует рассмотрения ситуации и документов специалистом.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Налоговая консультация. Конкретное заключение требует рассмотрения ситуации и документов специалистом."
+    },
+    {
+      "id": "audit",
+      "language": "ka",
+      "href": "/services/audit",
+      "text": "აუდიტის მომსახურება. მიზანი, პერიოდი და სამუშაოს მოცულობა ცალკე თანხმდება.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "აუდიტის მომსახურება. მიზანი, პერიოდი და სამუშაოს მოცულობა ცალკე თანხმდება."
+    },
+    {
+      "id": "audit",
+      "language": "en",
+      "href": "/services/audit",
+      "text": "Audit services. Purpose, period and scope are agreed separately.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Audit services. Purpose, period and scope are agreed separately."
+    },
+    {
+      "id": "audit",
+      "language": "ru",
+      "href": "/services/audit",
+      "text": "Аудиторские услуги. Цель, период и объём согласуются отдельно.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Аудиторские услуги. Цель, период и объём согласуются отдельно."
+    },
+    {
+      "id": "legal",
+      "language": "ka",
+      "href": "/services/legal",
+      "text": "იურიდიული მომსახურება. ინდივიდუალური სამართლებრივი დასკვნისთვის მიმართეთ სპეციალისტს.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "იურიდიული მომსახურება. ინდივიდუალური სამართლებრივი დასკვნისთვის მიმართეთ სპეციალისტს."
+    },
+    {
+      "id": "legal",
+      "language": "en",
+      "href": "/services/legal",
+      "text": "Legal services. Contact a specialist for individual legal advice.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Legal services. Contact a specialist for individual legal advice."
+    },
+    {
+      "id": "legal",
+      "language": "ru",
+      "href": "/services/legal",
+      "text": "Юридические услуги. За индивидуальным правовым заключением обратитесь к специалисту.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Юридические услуги. За индивидуальным правовым заключением обратитесь к специалисту."
+    },
+    {
+      "id": "business",
+      "language": "ka",
+      "href": "/services/business",
+      "text": "ბიზნეს კონსულტაცია. საჭირო სამუშაოს მოცულობა გუნდთან განიხილება.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "ბიზნეს კონსულტაცია. საჭირო სამუშაოს მოცულობა გუნდთან განიხილება."
+    },
+    {
+      "id": "business",
+      "language": "en",
+      "href": "/services/business",
+      "text": "Business consulting. Discuss the required scope with the team.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Business consulting. Discuss the required scope with the team."
+    },
+    {
+      "id": "business",
+      "language": "ru",
+      "href": "/services/business",
+      "text": "Бизнес-консалтинг. Необходимый объём обсуждается с командой.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Бизнес-консалтинг. Необходимый объём обсуждается с командой."
+    },
+    {
+      "id": "hr",
+      "language": "ka",
+      "href": "/services/hr",
+      "text": "HR მომსახურება. კონკრეტული საჭიროება და მოცულობა გუნდთან განიხილება.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "HR მომსახურება. კონკრეტული საჭიროება და მოცულობა გუნდთან განიხილება."
+    },
+    {
+      "id": "hr",
+      "language": "en",
+      "href": "/services/hr",
+      "text": "HR services. Discuss your specific needs and scope with the team.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "HR services. Discuss your specific needs and scope with the team."
+    },
+    {
+      "id": "hr",
+      "language": "ru",
+      "href": "/services/hr",
+      "text": "HR-услуги. Конкретные задачи и объём обсуждаются с командой.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "HR-услуги. Конкретные задачи и объём обсуждаются с командой."
+    },
+    {
+      "id": "process",
+      "language": "ka",
+      "href": "/faq",
+      "text": "დაწყებამდე თანხმდება სამუშაოს მოცულობა, შედეგის ფორმა, პერიოდულობა და პასუხისმგებლობები. ვადები და ფასი ცალკე თანხმდება.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "დაწყებამდე თანხმდება სამუშაოს მოცულობა, შედეგის ფორმა, პერიოდულობა და პასუხისმგებლობები. ვადები და ფასი ცალკე თანხმდება."
+    },
+    {
+      "id": "process",
+      "language": "en",
+      "href": "/faq",
+      "text": "Scope, deliverables, frequency and responsibilities are agreed before work begins. Timing and price are agreed separately.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Scope, deliverables, frequency and responsibilities are agreed before work begins. Timing and price are agreed separately."
+    },
+    {
+      "id": "process",
+      "language": "ru",
+      "href": "/faq",
+      "text": "До начала работ согласуются объём, результат, периодичность и ответственность. Сроки и цена согласуются отдельно.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "До начала работ согласуются объём, результат, периодичность и ответственность. Сроки и цена согласуются отдельно."
+    },
+    {
+      "id": "pricing",
+      "language": "ka",
+      "href": "/faq",
+      "text": "კალკულატორის თანხები და კოეფიციენტები დემოა — ეს არ არის მოქმედი ტარიფი ან კომერციული შეთავაზება.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "კალკულატორის თანხები და კოეფიციენტები დემოა — ეს არ არის მოქმედი ტარიფი ან კომერციული შეთავაზება."
+    },
+    {
+      "id": "pricing",
+      "language": "en",
+      "href": "/faq",
+      "text": "Calculator amounts and coefficients are a demo, not an active tariff or commercial offer.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Calculator amounts and coefficients are a demo, not an active tariff or commercial offer."
+    },
+    {
+      "id": "pricing",
+      "language": "ru",
+      "href": "/faq",
+      "text": "Суммы и коэффициенты калькулятора демонстрационные: это не тариф и не коммерческое предложение.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Суммы и коэффициенты калькулятора демонстрационные: это не тариф и не коммерческое предложение."
+    },
+    {
+      "id": "contact",
+      "language": "ka",
+      "href": "/contact",
+      "text": "ონლაინ მიღება გამორთულია. მოგვწერეთ info@assist.ge-ზე. წერილს თავად აგზავნით თქვენი საფოსტო პროგრამიდან; საიტი მას არ აგზავნის.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "ონლაინ მიღება გამორთულია. მოგვწერეთ info@assist.ge-ზე. წერილს თავად აგზავნით თქვენი საფოსტო პროგრამიდან; საიტი მას არ აგზავნის."
+    },
+    {
+      "id": "contact",
+      "language": "en",
+      "href": "/contact",
+      "text": "Online intake is disabled. Email info@assist.ge. You send the email from your own email app; this site does not send it.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Online intake is disabled. Email info@assist.ge. You send the email from your own email app; this site does not send it."
+    },
+    {
+      "id": "contact",
+      "language": "ru",
+      "href": "/contact",
+      "text": "Онлайн-приём отключён. Пишите на info@assist.ge. Вы отправляете письмо из своей почтовой программы; сайт его не отправляет.",
+      "reviewed": "2026-11-20",
+      "owner": "content-owner@example.invalid",
+      "sourceExcerpt": "Онлайн-приём отключён. Пишите на info@assist.ge. Вы отправляете письмо из своей почтовой программы; сайт его не отправляет."
+    }
+  ]
+}

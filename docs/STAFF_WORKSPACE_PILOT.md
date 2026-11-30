@@ -1,5 +1,11 @@
 # Individual staff workspace — closed pilot, 2026-11-29
 
+Continuation2026-11-30: [interactive demo, actual new tests and decision list](READINESS_2026_11_30.md),
+[identity proposal](STAFF_IDENTITY_DECISION.md), [release gates](RELEASE_READINESS_CHECKLIST.md),
+[offline source-based content workbench](AI_CONTENT_WORKBENCH.md). Earlier results
+below remain historical; real-human review, IdP/MFA, off-site backup and live release
+identity are not inferred from the new local simulation.
+
 Continues Draft PR #10 from `9144d2c90f2505d69c8e57425c3640d83edf632f`.
 Existing migrations 001–003, contact API, file importer and PostgreSQL harness
 are retained. Migration 004 is additive and operator-run, never application-start

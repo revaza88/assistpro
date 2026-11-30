@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sourceCommit": "91b75c8ad178b01961accd6a87602f16b7362409",
+  "releaseAudit": {
+    "origin": "http://127.0.0.1:52403",
+    "commit": "91b75c8ad178b01961accd6a87602f16b7362409",
+    "tree": "bd6d4f820eb6aaaeeed33a63a82e134da94f1011",
+    "verified_assets": 8
+  },
+  "browser": "158.0.8127.88",
+  "mode": "isolated production build",
+  "requestId": 1,
+  "historyEvents": 5,
+  "humanAssessment": "pending",
+  "physicalDevice": false,
+  "externalCalls": 0,
+  "guideWidths": [
+    1440,
+    390
+  ]
+}

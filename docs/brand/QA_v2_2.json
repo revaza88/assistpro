@@ -1,4 +1,17 @@
 {
+  "readiness_pilot_2026_11_30": {
+    "source_commit": "91b75c8ad178b01961accd6a87602f16b7362409",
+    "report": "docs/READINESS_2026_11_30.md",
+    "scope": "private role-specific demo guide and offline AI content management/evaluation; public brand unchanged",
+    "tests": { "passed": 135, "failed": 0, "skipped_db_group_without_url": 1 },
+    "content_cases": { "ka": 20, "en": 8, "ru": 8, "mode": "simulation-only", "external_calls": 0 },
+    "browser": "Chrome 158.0.8127.88; Windows Node 26.13.1; clean local production build",
+    "demo_and_strict_release_audit": "passed",
+    "human_assessment": "pending",
+    "real_mfa_tested": false,
+    "public_client_changed": false,
+    "public_deployment": false
+  },
   "staff_workspace_pilot_2026_11_29": {
     "source_commit": "c4ea7de4775e1d95cea5d4c95c25318ffcf6cda2",
     "report": "docs/STAFF_WORKSPACE_QA_2026_11_29.md",

@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-11-30T02:37:37.772Z",
+  "sourceCommit": "78ba10dfbc21660cb9f8da0bc336a1d0ccd2efa9",
+  "image": "postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+  "apiOnly": true,
+  "realModel": false,
+  "realEmployee": false,
+  "externalNotifications": 0,
+  "externalBrowserRequests": 0,
+  "productionTouched": false,
+  "checks": [
+    "Versioned migration applies once; second invocation preserves schema; mismatched checksum is rejected",
+    "Assigned synthetic staff API 401/403 isolation; 409 conflict; real app restart and DB stop/start; populated dump restored with exact row/migration/sequence match; same-key replay after restore; disabled intake writes nothing"
+  ],
+  "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "postgresTestsPassed": true,
+  "requestId": 1,
+  "countAfterRetry": 1,
+  "staffLookup": {
+    "id": 1,
+    "createdAt": "2026-11-30T02:37:52.053Z",
+    "services": [
+      "bookkeeping",
+      "tax-advice"
+    ],
+    "assignee": "qa-responsible",
+    "syntheticRoleOnly": true
+  },
+  "testAcceptance": {
+    "requestId": 1,
+    "actor": "qa-responsible",
+    "acceptedAt": "2026-11-30T02:37:52.228Z",
+    "syntheticRoleOnly": true
+  },
+  "appRestartPreserved": true,
+  "newIntentId": 5,
+  "outageRecovered": true,
+  "countBeforeBackup": 2,
+  "careerId": 1,
+  "backupSha256": "0e5f1d016ded392b13d0556d38fd7998e0dabaa7f258e391b3a7a9789e32b9c3",
+  "restoredDataMatches": true,
+  "restoredReplayId": 1,
+  "disabledWrites": 0,
+  "staffPilot": {
+    "syntheticAccounts": 4,
+    "realEmployee": false,
+    "realModel": false,
+    "externalNotifications": 0,
+    "checks": [
+      "Separate operator identities and supervisor reassignment; other operator 404; auditor read-only403",
+      "Origin/CSRF/forwarded-host guards; escaped summary; legacy bearer absent",
+      "Concurrent/replayed actions have five immutable events; stale version409; no skipped state",
+      "Runtime cannot modify roles/passwords/history; disabled assignee rolls back contact",
+      "Session survives restart; disabled account rejected; logout revokes session",
+      "Lost successful response replay; content conflict409; intentional second request distinct",
+      "Populated staff backup/restore exact six-table match; disabled panel404/intake503",
+      "No passwords, session secrets, cookies or submitted contact/summary in app logs"
+    ],
+    "requestId": 1,
+    "backupSha256": "37c016c708fba49b1a98db33f6847375b4211c04d2298e67d34641a216c4bcca",
+    "countAfterRetryAndRestart": 1,
+    "totalWithIndependentIntent": 2,
+    "status": "done",
+    "history": [
+      {
+        "version": 1,
+        "action": "created",
+        "at": "2026-11-30T02:38:00.789Z"
+      },
+      {
+        "version": 2,
+        "action": "assign",
+        "at": "2026-11-30T02:38:02.404Z"
+      },
+      {
+        "version": 3,
+        "action": "accept",
+        "at": "2026-11-30T02:38:02.457Z"
+      },
+      {
+        "version": 4,
+        "action": "process",
+        "at": "2026-11-30T02:38:02.512Z"
+      },
+      {
+        "version": 5,
+        "action": "complete",
+        "at": "2026-11-30T02:38:02.540Z"
+      }
+    ],
+    "assignee": "სატესტო ოპერატორი B",
+    "receivedAt": "2026-11-30T02:38:00.785Z",
+    "restoredTablesExactlyMatch": true,
+    "passed": true
+  },
+  "passed": true
+}
