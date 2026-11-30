@@ -1,0 +1,9 @@
+{
+  "measuredCommit": "ebc3c9bedd03143fab2f0009d73f3ff48362a852",
+  "testedCommit": "85add33cecc57669d63f0a9a4daf9284decca7c9",
+  "tree": "0908a7673bf0624adb0a92d218757e551af5aad8",
+  "dirty": false,
+  "identicalInitialAssets": 11,
+  "identicalPathsHashesAndBytes": true,
+  "reason": "Only protected staff presentation and QA changed after public EBC measurements"
+}

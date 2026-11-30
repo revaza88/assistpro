@@ -1,4 +1,97 @@
 {
+  "real_pilot_readiness_2026_11_30": {
+    "report": "docs/REAL_PILOT_READINESS_QA_2026_11_30.md",
+    "application_commit": "85add33cecc57669d63f0a9a4daf9284decca7c9",
+    "application_tree": "0908a7673bf0624adb0a92d218757e551af5aad8",
+    "dirty": false,
+    "public_measurement_commit": "ebc3c9bedd03143fab2f0009d73f3ff48362a852",
+    "public_initial_assets_identical": 11,
+    "unit_total": 200,
+    "unit_pass": 199,
+    "unit_db_group_skipped_without_url": 1,
+    "original_evaluations": 72,
+    "new_complex_contract_tests": 32,
+    "source_knowledge_records": 27,
+    "catalog_records": 108,
+    "postgres_regression_pass": 12,
+    "postgres_local_full_source": "2f6ea83b068b0e7c0ca9a292de7f4433d6a353c7",
+    "latest_staff_restore_source": "85add33cecc57669d63f0a9a4daf9284decca7c9",
+    "restored_tables": 12,
+    "sequences_equal": true,
+    "fixture_request_id": 1,
+    "after_retry_count": 1,
+    "after_deliberate_new_intent_count": 2,
+    "staff_history_events": 7,
+    "synthetic_metric_minutes": {
+      "acceptance": 30,
+      "completion": 120
+    },
+    "home_layout_cases": 12,
+    "home_axe": 3,
+    "protected_axe": 3,
+    "axe_violations": 0,
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
+    "browser": "Chrome158.0.8127.88 Windows Node26.13.1 production",
+    "physical_phone": false,
+    "screen_reader": false,
+    "human_acceptance": "pending; five realistic manual cases supplied",
+    "external_model_calls": 0,
+    "external_messages": 0,
+    "actual_ai_cost_usd": 0,
+    "local_mobile_medians": {
+      "before_performance": 94,
+      "after_performance": 100,
+      "before_tbt_ms": 277.1273,
+      "after_tbt_ms": 32,
+      "before_lcp_ms": 976.7454,
+      "after_lcp_ms": 979.9325,
+      "cls": 0,
+      "before_script_transfer": 125394,
+      "after_script_transfer": 117311,
+      "slow_new_run_tbt_ms": 302.5,
+      "all_runs_retained": true,
+      "causal_limit": "Baseline also measured43.5ms in an earlier paired series; environment contribution not isolated"
+    },
+    "node24_staging": {
+      "ci_run": 46440293846,
+      "branch": "358c1cd",
+      "actual_pr_merge_source": "c016ea8af79f0a1dcca3672237d08f9524de0370",
+      "actual_tree": "2ed8cba76ef9d4096b7567e7991c0f2e19aaec7e",
+      "node": "v24.22.3",
+      "strict_http_assets": 11,
+      "wrong_commit_rejected": true,
+      "local_windows_full_image_build": "blocked by available RAM; guard added",
+      "latest_ci": {
+        "branch": "85add33cecc57669d63f0a9a4daf9284decca7c9",
+        "run": 46441604615,
+        "actual_merge_commit": "29c9519bcb71946e9c63bc78bc68508dbb03aca1",
+        "tree": "0908a7673bf0624adb0a92d218757e551af5aad8",
+        "same_tree_as_local_application": true,
+        "conclusion": "success"
+      }
+    },
+    "production_changed": false,
+    "merged_main": false,
+    "public_flags": "disabled",
+    "open_gates": [
+      "named receiver and KA/EN/RU reviewers",
+      "IdP/MFA and production adapter/wiring implementation",
+      "retention/import/off-site custodian/RPO-RTO",
+      "real model/data/price/budget approval",
+      "five human acceptance cases and physical phone",
+      "live Node24/release.json provenance deferred"
+    ]
+  },
   "private_pilot_2026_11_30": {
     "source_commit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
     "source_tree": "5eb38ef5329b87df1e6342f36757a28a5f70dd23",

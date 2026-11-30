@@ -1,0 +1,27 @@
+{
+  "branchHead": "358c1cdceb83b0fc52ecb6b7eb7efdf2023c4c1f",
+  "run": 46440293846,
+  "job": 141923186118,
+  "mode": "CI temporary PR merge ref; not main merged; local Windows build blocked on RAM",
+  "result": {
+    "sourceCommit": "c016ea8af79f0a1dcca3672237d08f9524de0370",
+    "sourceTree": "2ed8cba76ef9d4096b7567e7991c0f2e19aaec7e",
+    "clean": true,
+    "node": "v24.22.3",
+    "release": {
+      "origin": "http://127.0.0.1:45107",
+      "commit": "c016ea8af79f0a1dcca3672237d08f9524de0370",
+      "tree": "2ed8cba76ef9d4096b7567e7991c0f2e19aaec7e",
+      "verified_assets": 11
+    },
+    "wrongCommitRejected": true,
+    "chatEnabled": false,
+    "indexing": false,
+    "intakeEnabled": false,
+    "privateStaffEnabled": false,
+    "externalMessages": 0,
+    "productionTouched": false,
+    "pass": true,
+    "evidenceDirectory": "/home/runner/work/assistpro/assistpro/.artifacts/private-staging/run-UMD44n"
+  }
+}

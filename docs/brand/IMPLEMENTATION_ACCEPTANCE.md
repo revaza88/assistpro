@@ -1,3 +1,16 @@
+# 2026-11-30 — პილოტის ოპერაციები და მცირე საწყისი გრაფი
+
+[უახლესი ანგარიში](../REAL_PILOT_READINESS_QA_2026_11_30.md):85add33 სუფთა აპი;
+199 unit pass+1 DB group skip,72 არსებული შეფასება და32 ახალი complex/contract ტესტი,
+ცალკე PG12/12 და12-table restore, ახალი კონტენტის/ვადის/როლების/ანალიტიკის UI.
+ზუსტი MasterPNG/ფერები/სლოგანი/header შენარჩუნებულია. საჯარო ebc3c9b Chrome158
+3-run100/TBT32ms/LCP979.93ms/CLS0;11 აქტივის იდენტურობა85add33-ზე შემოწმდა.
+ერთი302.5ms run და წინასწარი სერიაც შენახულია; გარემოს გავლენა გამიჯნულია.
+12 home layout/3 axe +3 protected axe0 დარღვევით, სამენოვანი კონსულტაციის გზა.
+Node24 container/strict HTTP provenance CI-ში დადასტურებულია; live provenance
+უცნობია. ფიზიკური ტელეფონისა და ახალი რეალური თანამშრომლის მიღება pending.
+არ არის merge/deploy/public enable/real model/notification.
+
 # 2026-11-30 — სრული კერძო პილოტი და სამუშაო მართვა
 
 [ახალი ანგარიში](../PRIVATE_PILOT_QA_2026_11_30.md):108 კონტენტის workflow/27 AI
