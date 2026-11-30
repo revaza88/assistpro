@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation, useSearch } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { isPublicPath, pageSeo, structuredData } from '@shared/seo';
@@ -8,8 +8,13 @@ export default function SeoHead() {
   const [path] = useLocation();
   const search = useSearch();
   const { i18n } = useTranslation();
+  const first=useRef(true);
   useEffect(() => {
     const meta = pageSeo(path, i18n.language);
+    const initial=first.current; first.current=false;
+    // The server already emitted the same complete, nonce-authorized head.
+    // Preserve it on hydration; client-side route changes still update the head.
+    if(initial && document.head.querySelector('meta[name="site-indexing"]') && document.title===meta.title && document.documentElement.lang===meta.lang && document.head.querySelector('meta[name="description"]')?.getAttribute('content')===meta.description) return;
     document.title = meta.title;
     document.documentElement.lang = meta.lang;
     const set = (key: string, value: string, property = false) => {

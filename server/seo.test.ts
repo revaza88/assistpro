@@ -3,6 +3,19 @@ import assert from 'node:assert/strict';
 import { isPublicPath, pageSeo, publicPaths, localizedPublicPaths, seoHead, siteOrigin, sitemapPaths, structuredData } from '../src/shared/seo';
 import { withPageStyles, robotsText, sitemapXml, pageHtml } from './seo';
 import { localizedHref, localizedPath, siteLanguages, splitLocalePath } from '../src/shared/localization';
+import { faqItems } from '../client/src/lib/faq-copy';
+
+test('FAQ structured answers exactly match visible localized disclosures and are not duplicated on the homepage',()=>{
+  for(const language of siteLanguages) for(const path of ['/faq']) {
+    const data=structuredData(path,'https://assist.example',language)!;
+    const faq=data['@graph'].find(item=>item['@type']==='FAQPage') as any;
+    const visible=faqItems(language);
+    assert.deepEqual(faq.mainEntity.map((q:any)=>[q.name,q.acceptedAnswer.text]),visible.map(([,q,a])=>[q,a]));
+    assert.equal(faq.inLanguage,language);
+  }
+  assert.equal(structuredData('/contact','https://assist.example')!['@graph'].some(item=>item['@type']==='FAQPage'),false);
+  assert.equal(structuredData('/','https://assist.example')!['@graph'].some(item=>item['@type']==='FAQPage'),false);
+});
 import { parseSelection } from '../src/shared/selection';
 import { parseCalculatorQuery } from '../src/shared/pricing';
 import { company } from '../src/shared/company';

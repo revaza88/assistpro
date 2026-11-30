@@ -117,13 +117,13 @@ export async function evaluateContent(
     expected: KnowledgeId;
     expectedService?: ServiceId;
   }[],
-  limit = 60,
+  limit = 90,
 ) {
   const candidate = approvedContent(value, approval);
   if (
     !Number.isInteger(limit) ||
     limit < 1 ||
-    limit > 60 ||
+    limit > 90 ||
     cases.length > limit
   )
     throw Error("PILOT_BUDGET_LIMIT");

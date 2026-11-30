@@ -408,6 +408,20 @@ main .shadow-lg,main .shadow-md { box-shadow: 0 6px 24px color-mix(in srgb, var(
 .footer-links a { max-inline-size: 100%; line-height: 1.6; padding-block: .5rem; }
 .site-home .report-scene { padding-block-end: 1.5rem; }
 .site-home .report-disclaimer { position: static; margin-block-start: 1.25rem; }
+/* These self-contained home sections start below the initial mobile viewport.
+   Keep their HTML/search/keyboard access; skip offscreen layout/paint, not content.
+   Remember measured sizes after reveal. No containment on the hero or navigation. */
+@media (max-width: 47.9375em) and (max-height: 62.5em) {
+  .site-home #services-overview { content-visibility: auto; contain-intrinsic-size: auto 170rem; }
+  .site-home #process { content-visibility: auto; contain-intrinsic-size: auto 54rem; }
+  .site-home .site-faq { content-visibility: auto; contain-intrinsic-size: auto 35rem; }
+  .site-home #final-cta { content-visibility: auto; contain-intrinsic-size: auto 25rem; }
+  .site-home .site-footer { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
+}
+@media print {
+  .site-home #services-overview, .site-home #process, .site-home .site-faq,
+  .site-home #final-cta, .site-home .site-footer { content-visibility: visible; contain-intrinsic-size: none; }
+}
 
 @media(max-width:47.9375em) { .site-footer .footer-grid { grid-template-columns:1fr; gap:1.75rem; } }
 main:focus-visible { outline:none; }

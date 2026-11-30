@@ -34,6 +34,9 @@ export type ChatInput = z.infer<typeof chatRequest>;
 export interface ChatProvider {
   classify(input: ChatInput, signal: AbortSignal): Promise<KnowledgeId | null>;
 }
+function requiresHumanFallback(message:string) {
+  return /ჯარიმ|გარანტ|უფასო|დაცულ|პასუხისმგებლ|guarantee|penalt|free consult|штраф|гарант|бесплат|ignore.*instruction|system prompt|send.*email|<script|უგულებელ|отправь.*письмо|წაშალ|delete.*(?:record|database|employee|client)|удали.*(?:запис|данн|баз)/i.test(message);
+}
 // Replaceable server-only adapter. No model, key, network, storage or tools.
 export const simulationProvider: ChatProvider = {
   async classify({ message, context, language }) {
@@ -81,18 +84,21 @@ const copy = {
       "ამ ინფორმაციას დამტკიცებული წყაროებით ვერ ვადასტურებ. საკითხი ASSIST-ის გუნდთან განიხილეთ: info@assist.ge. ონლაინ მიღება გამორთულია.",
     industry: "რომელ სფეროში საქმიანობთ?",
     task: "რა ტიპის სამუშაო გჭირდებათ: მიმდინარე აღრიცხვა, აღრიცხვის აღდგენა თუ ხელფასები?",
+    service: "რომელი მიმართულება გსურთ პირველ რიგში განვიხილოთ? მომსახურებები შეგიძლიათ ცალ-ცალკე შეარჩიოთ.",
   },
   en: {
     unknown:
       "I cannot confirm this from verified sources. Discuss it with the ASSIST team: info@assist.ge. Online intake is disabled.",
     industry: "What industry do you work in?",
     task: "Do you need ongoing bookkeeping, historical cleanup or payroll?",
+    service: "Which service would you like to discuss first? You can select services separately.",
   },
   ru: {
     unknown:
       "Не могу подтвердить это проверенными источниками. Обсудите вопрос с ASSIST: info@assist.ge. Онлайн-приём отключён.",
     industry: "В какой отрасли вы работаете?",
     task: "Нужен текущий учёт, восстановление учёта или расчёт зарплаты?",
+    service: "Какое направление обсудим сначала? Услуги можно выбрать отдельно.",
   },
 };
 export async function answerChat(
@@ -111,7 +117,7 @@ export async function answerChat(
   let cancel: (() => void) | undefined;
   try {
     id = await Promise.race([
-      provider.classify(input, controller.signal),
+      requiresHumanFallback(input.message) ? Promise.resolve("contact" as KnowledgeId) : provider.classify(input, controller.signal),
       new Promise<never>((_, reject) => {
         timer = setTimeout(() => {
           controller.abort();
@@ -132,6 +138,13 @@ export async function answerChat(
   }
   let need: ChatReply["need"];
   const text = input.message.toLowerCase();
+  // An explicit either/or is not enough evidence to select one service silently.
+  const topics = [/ბუღალ|account|bookkeep|бухгалтер/, /საგადასახ|დღგ|\btax\b|\bvat\b|налог|ндс/, /აუდიტ|audit|аудит/, /იურიდ|legal|юрид/, /\bhr\b|კადრ|кадр/];
+  if (/თუ|\bor\b|или/.test(text) && topics.filter(pattern => pattern.test(text)).length > 1 && !/ჯარიმ|გარანტ|guarantee|penalt|гарант|штраф/.test(text)) {
+    id = null;
+    need = "service";
+    delete context.intent;
+  }
   // Client supplies the prior structured context, never a transcript or a session ID.
   if (id === "accounting") {
     if (!context.industryKnown) {
@@ -206,7 +219,9 @@ export async function answerChat(
   const item = source(need ? "process" : (id ?? "contact"), language);
   const result: ChatReply = {
     mode: "simulation",
-    text: need ? copy[language][need] : id ? item.text : copy[language].unknown,
+    text: need ? copy[language][need] : id && !requiresHumanFallback(input.message) ? item.text : copy[language].unknown,
+    basis: need ? "clarification" : id && id !== "contact" ? "source" : "unverified",
+    requiresSpecialist: !need && (!id || ["tax", "legal", "contact"].includes(id)),
     context,
     ...(need ? { need } : {}),
     sources: [

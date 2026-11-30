@@ -7,10 +7,12 @@ const origin = process.argv[2],
 assert.equal(new URL(origin).hostname, "127.0.0.1");
 assert.match(label, /^[a-z0-9-]+$/);
 const cli = path.resolve("node_modules/@lhci/cli/src/cli.js"),
-  all = [];
+  all = [], failures = [];
 for (const mode of ["mobile", "desktop"]) {
   const dir = path.resolve(".artifacts", `platform-${label}-${mode}`);
   await mkdir(dir, { recursive: true });
+  const existing=await readdir(path.join(dir,'.lighthouseci')).catch(()=>[]);
+  assert.ok(!existing.some(f=>/^lhr-.*\.json$/.test(f)), 'Use a fresh label; do not mix runs from different builds');
   const collect = spawnSync(
     process.execPath,
     [
@@ -52,6 +54,7 @@ for (const mode of ["mobile", "desktop"]) {
       accessibility: r.categories.accessibility.score,
     });
   }
+  assert.equal(rows.length,3,'Exactly three comparable runs are required');
   const median = (k) => rows.map((r) => r[k]).sort((a, b) => a - b)[1];
   all.push({
     mode,
@@ -64,10 +67,8 @@ for (const mode of ["mobile", "desktop"]) {
       scriptTransferBytes: median("scriptTransferBytes"),
     },
   });
-  if (label === "after") {
-    assert.ok(median("performance") >= 0.9);
-    assert.ok(median("lcp") <= 2500);
-    assert.ok(median("cls") <= 0.1);
+  if (label === "after" || label.startsWith('next-after')) {
+    for(const [metric,passed] of [['performance',median('performance')>=.95],['tbt',median('tbt')<=200],['lcp',median('lcp')<=2500],['cls',median('cls')<=.1]]) if(!passed) failures.push(mode+':'+metric);
   }
 }
 await writeFile(
@@ -78,6 +79,8 @@ await writeFile(
       conditions:
         "local production build; Chrome; Lighthouse simulated mobile/desktop; median of3",
       fieldINP: null,
+      targets:{performance:.95,tbt:200,lcp:2500,cls:.1},
+      failures,
       results: all,
     },
     null,
@@ -85,3 +88,4 @@ await writeFile(
   ),
 );
 console.log(JSON.stringify(all.map((r) => ({ mode: r.mode, ...r.median }))));
+assert.deepEqual(failures,[],'Performance goals not met; measurements retained in the result JSON');

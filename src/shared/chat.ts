@@ -12,7 +12,9 @@ export type ChatReply = {
   mode: "simulation";
   text: string;
   context: ChatContext;
-  need?: "industry" | "task";
+  need?: "industry" | "task" | "service";
+  basis?: "source" | "clarification" | "unverified";
+  requiresSpecialist?: boolean;
   sources: {
     id: string;
     title: string;
@@ -49,7 +51,9 @@ export function checkedChatReply(value: unknown): ChatReply {
     typeof c.industryKnown !== "boolean" ||
     (c.task !== undefined &&
       !["monthly", "cleanup", "payroll"].includes(c.task)) ||
-    (v.need !== undefined && !["industry", "task"].includes(v.need)) ||
+    (v.need !== undefined && !["industry", "task", "service"].includes(v.need)) ||
+    (v.basis !== undefined && !["source", "clarification", "unverified"].includes(v.basis)) ||
+    (v.requiresSpecialist !== undefined && typeof v.requiresSpecialist !== "boolean") ||
     !Array.isArray(v.sources) ||
     v.sources.length < 1 ||
     v.sources.length > 3 ||

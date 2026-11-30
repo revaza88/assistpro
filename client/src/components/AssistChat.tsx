@@ -28,6 +28,7 @@ import "./assist-chat.css";
 import { readChatReply } from "@/lib/chat-stream";
 import { consultantCopy } from "@/lib/consultant-copy";
 import { pageSeo } from "@shared/seo";
+import { calculateDemoEstimate } from "@shared/pricing";
 
 export default function AssistChat({
   openRequest,
@@ -258,6 +259,7 @@ export default function AssistChat({
     context.selection,
   );
   const calculation = parseCalculatorQuery(search);
+  const estimate = calculation ? calculateDemoEstimate(calculation) : null;
   const contactHref = calculation
     ? calculatorHref("/contact", calculation, context.selection)
     : selectionHref("/contact", context.selection);
@@ -371,6 +373,8 @@ export default function AssistChat({
               )}
               {reply && (
                 <div className="assist-chat-result">
+                  {reply.basis && <p className="assist-chat-basis">{ui.basis[reply.basis]}</p>}
+                  {reply.requiresSpecialist && <p className="assist-chat-specialist">{ui.specialist} <a href="mailto:info@assist.ge">info@assist.ge</a></p>}
                   <ul className="assist-chat-sources">
                     {reply.sources.map((s) => (
                       <li key={s.id}>
@@ -409,6 +413,10 @@ export default function AssistChat({
                           </p>
                         </article>
                       ))}
+                  {reply.need === "service" && <fieldset><legend>{ui.choose}</legend>{["accounting","tax","audit","legal","business","hr"].map(topic => {
+                    const label=pageSeo('/services/'+topic,lang).label;
+                    return <button type="button" className="site-button site-button-outline" disabled={busy} key={topic} onClick={()=>void ask(undefined,context,label)}>{label}</button>;
+                  })}</fieldset>}
                   {reply.need === "industry" && (
                     <fieldset>
                       <legend>{c.industry}</legend>
@@ -467,6 +475,7 @@ export default function AssistChat({
                 <>
                   <p>{c.follow}</p>
                   <p>{c.demo}</p>
+                  {estimate && <aside className="assist-chat-estimate"><h3>{ui.lastEstimate}</h3><p>{estimate.kind==='range' ? `${estimate.low.toLocaleString(lang)}–${estimate.high.toLocaleString(lang)} GEL` : ui.individual}</p><small>{c.demo}</small></aside>}
                   <Link
                     className="site-button site-button-outline"
                     href={calc}

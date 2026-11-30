@@ -17,7 +17,7 @@ module.exports = {
       assertions: {
         "categories:performance": [
           "error",
-          { minScore: 0.9, aggregationMethod: "median" },
+          { minScore: 0.95, aggregationMethod: "median" },
         ],
         "largest-contentful-paint": [
           "error",
@@ -27,6 +27,7 @@ module.exports = {
           "error",
           { maxNumericValue: 0.1, aggregationMethod: "median" },
         ],
+        "total-blocking-time": ["error", { maxNumericValue: 200, aggregationMethod: "median" }],
         "categories:accessibility": [
           "error",
           { minScore: 0.95, aggregationMethod: "median" },

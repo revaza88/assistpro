@@ -28,7 +28,7 @@ const result = {
 };
 async function rendered(page) {
   await page.waitForFunction(
-    () => document.activeElement?.id === "main-content",
+    () => document.documentElement.dataset.appReady === "true",
     undefined,
     { timeout: 15000 },
   );
@@ -36,6 +36,15 @@ async function rendered(page) {
     await document.fonts.ready;
     await new Promise(requestAnimationFrame);
   });
+}
+async function revealHome(page) {
+  // Full-page capture alone does not reveal content-visibility:auto sections.
+  // Exercise natural scroll activation and capture actual content, not placeholders.
+  for(const selector of ['#services-overview','#process','.site-faq','#final-cta','.site-footer']) {
+    await page.locator(selector).scrollIntoViewIfNeeded();
+    await page.evaluate(async()=>{await document.fonts.ready; await new Promise(requestAnimationFrame)});
+  }
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
 }
 try {
   const ctx = await browser.newContext({
@@ -75,6 +84,7 @@ try {
         ),
         false,
       );
+      await revealHome(page);
       await page.screenshot({
         path: path.join(dir, `${lang}-home-${width}.png`),
         fullPage: true,

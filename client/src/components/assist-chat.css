@@ -28,3 +28,5 @@
 
 .assist-chat-intro,.assist-chat-availability{font-size:.875rem;color:var(--assist-muted)}
 #assist-chat-caution{font-size:.875rem;background:var(--assist-surface-alt);padding:.65rem;border-radius:var(--assist-radius-control)}
+.assist-chat-basis{font-weight:700;font-size:.875rem}.assist-chat-specialist{border-inline-start:3px solid var(--assist-action);padding-inline-start:.75rem;font-size:.875rem}
+.assist-chat-estimate{padding:1rem;border:1px solid var(--line);border-radius:var(--assist-radius-control)}.assist-chat-estimate h3,.assist-chat-estimate small{font-size:.875rem}.assist-chat-estimate p{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}

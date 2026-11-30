@@ -14,6 +14,9 @@ export const consultantCopy = {
     simulation: "ეტაპობრივი ჩვენება · გადამოწმებული ტექსტის სიმულაცია",
     next: "შემდეგი ნაბიჯი",
     choose: "სერვისების არჩევა",
+    basis: {source:"დადასტურებული მომსახურების ინფორმაცია",clarification:"საჭიროების დაზუსტება",unverified:"ინფორმაციას ვერ ვადასტურებ"},
+    specialist:"ეს პასუხი პერსონალურ საგადასახადო ან იურიდიულ დასკვნას არ წარმოადგენს. კონკრეტული გარემოებები ASSIST-ის სპეციალისტთან განიხილეთ.",
+    lastEstimate:"ბოლო კალკულატორის დემო შედეგი", individual:"ფარგლები სპეციალისტთან განიხილეთ",
   },
   en: {
     stop: "Stop answer",
@@ -30,6 +33,9 @@ export const consultantCopy = {
     simulation: "Progressive display · verified-text simulation",
     next: "Next step",
     choose: "Choose services",
+    basis: {source:"Verified service information",clarification:"Clarifying your needs",unverified:"Information not confirmed"},
+    specialist:"This is not a personal tax or legal determination. Discuss your specific circumstances with an ASSIST specialist.",
+    lastEstimate:"Last calculator demo result", individual:"Discuss the scope with a specialist",
   },
   ru: {
     stop: "Остановить ответ",
@@ -45,5 +51,8 @@ export const consultantCopy = {
     simulation: "Поэтапный показ · симуляция проверенного текста",
     next: "Следующий шаг",
     choose: "Выбрать услуги",
+    basis: {source:"Проверенная информация об услуге",clarification:"Уточнение задачи",unverified:"Информация не подтверждена"},
+    specialist:"Это не индивидуальное налоговое или юридическое заключение. Обсудите конкретные обстоятельства со специалистом ASSIST.",
+    lastEstimate:"Последний демо-результат калькулятора", individual:"Обсудите объём со специалистом",
   },
 } as const;

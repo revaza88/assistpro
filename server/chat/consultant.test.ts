@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import express from "express";
 import { registerChat } from "./routes";
-import { answerChat } from "./service";
+import { answerChat, chatRequest } from "./service";
 import { consultantAdapter } from "./adapters";
 import { runConsultantTool } from "./tools";
 import { ChatMetrics, chatMetrics } from "./telemetry";
@@ -18,6 +18,28 @@ const input = {
     industryKnown: true,
   },
 };
+test('ambiguous services require a choice; tax facts are not personalized conclusions in KA/EN/RU', async()=>{
+  for(const [language,message] of [['ka','ბუღალტერია თუ იურიდიული მომსახურება?'],['en','Accounting or legal help?'],['ru','Бухгалтерия или юридическая помощь?']] as const) {
+    const reply=await answerChat({...input,language,message});
+    assert.equal(reply.need,'service'); assert.equal(reply.basis,'clarification');
+    assert.equal(reply.sources[0].id,'process'); assert.deepEqual(reply.context.selection.services,[]);
+    const tax=await answerChat({...input,language,message:language==='ka'?'საგადასახადო დასკვნა':language==='en'?'Personal tax ruling':'Налоговое заключение'});
+    assert.equal(tax.basis,'source'); assert.equal(tax.requiresSpecialist,true); assert.equal(tax.sources[0].id,'tax');
+    const unknown=await answerChat({...input,language,message:'???'});
+    assert.equal(unknown.basis,'unverified'); assert.equal(unknown.requiresSpecialist,true); assert.ok(unknown.text.includes('info@assist.ge'));
+  }
+});
+test('private contact data and extra context cannot reach even the local model adapter', async()=>{
+  let calls=0;const provider={classify:async()=>{calls++;return null;}};
+  for(const message of ['პირადი ნომერი 00000000000','test@example.invalid','password: synthetic-only','GE00XX0000000000000000','телефон +995 555 00 00 00']) await assert.rejects(answerChat({...input,message},provider),/SENSITIVE_DATA/);
+  assert.equal(calls,0);
+  assert.equal(chatRequest.safeParse({...input,context:{...input.context,email:'qa@example.invalid'}}).success,false);
+});
+test('local adapters expose zero external budget and invalid runtime limits fail closed',()=>{
+  assert.equal(consultantAdapter().transport,'local'); assert.equal(consultantAdapter().externalCostCeilingUsd,0);
+  for(const maxCalls of [NaN,Infinity,-1,101]) assert.throws(()=>registerChat(express(),{mode:'simulation',maxCalls}),/CHAT_INVALID_LIMIT/);
+  for(const timeout of [0,1501,NaN]) assert.throws(()=>registerChat(express(),{mode:'simulation',timeout}),/CHAT_INVALID_LIMIT/);
+});
 test("lexical Georgian/EN/RU terminology retrieves dated approved records with a version", () => {
   for (const [q, lang, id] of [
     ["დღგ დეკლარაცია", "ka", "tax"],

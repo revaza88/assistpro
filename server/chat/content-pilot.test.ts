@@ -36,7 +36,7 @@ test("evaluation uses the same existing KA20/EN8/RU8 cases, bounded simulation, 
     a = approveCandidate(c, "reviewer@example.invalid");
   const report = await evaluateContent(c, a, evaluationCases);
   assert.equal(report.passed, true);
-  assert.equal(report.calls, 54);
+  assert.equal(report.calls, 72);
   assert.equal(report.externalCalls, 0);
   assert.equal(report.cost, 0);
   assert.equal(report.humanLanguageReview, "pending");

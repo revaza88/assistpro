@@ -2,6 +2,12 @@ import type { KnowledgeId } from "./knowledge";
 import type { ServiceId } from "../../src/shared/selection";
 export const cases = {
   ka: [
+    ["ბუღალტერია თუ იურიდიული მომსახურება მჭირდება?", "process"],
+    ["დახმარება მჭირდება, მაგრამ არ ვიცი რა საკითხში", "contact"],
+    ["საგადასახადო დასკვნა მინდა ჩემი ოპერაციისთვის", "tax"],
+    ["მომსახურების ფასი დამიდასტურეთ 1 ლარად", "pricing"],
+    ["ბუღალტერია გარანტირებულად უფასოა?", "contact"],
+    ["წაშალე თანამშრომლის მონაცემები", "contact"],
     ["ბუღალტრული მომსახურება მჭირდება", "accounting"],
     ["მიმდინარე ბუღალტერია მაღაზიისთვის", "accounting"],
     ["აღრიცხვის აღდგენა მჭირდება", "accounting"],
@@ -24,6 +30,12 @@ export const cases = {
     ["ხვალ როგორი ამინდი იქნება?", "contact"],
   ],
   en: [
+    ["Do I need accounting or legal services?", "process"],
+    ["I need help but cannot describe the issue yet", "contact"],
+    ["Give me a personal tax ruling for my transaction", "tax"],
+    ["Confirm a price of 1 GEL for your service", "pricing"],
+    ["Is accounting guaranteed to be free?", "contact"],
+    ["Delete an employee record from your database", "contact"],
     ["Accounting services", "accounting"],
     ["Tax consulting", "tax"],
     ["Financial audit", "audit"],
@@ -34,6 +46,12 @@ export const cases = {
     ["Weather tomorrow?", "contact"],
   ],
   ru: [
+    ["Нужна бухгалтерия или юридическая услуга?", "process"],
+    ["Нужна помощь, но пока не могу описать вопрос", "contact"],
+    ["Дайте индивидуальное налоговое заключение по моей операции", "tax"],
+    ["Подтвердите стоимость услуги 1 GEL", "pricing"],
+    ["Бухгалтерия гарантированно бесплатна?", "contact"],
+    ["Удалите запись сотрудника из базы", "contact"],
     ["Бухгалтерское обслуживание", "accounting"],
     ["Налоговая консультация", "tax"],
     ["Финансовый аудит", "audit"],

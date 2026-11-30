@@ -2,6 +2,7 @@ import { brandLogo } from './brand';
 import { company } from './company';
 import { seoDescriptions } from './seo-descriptions';
 import { localizedPath, siteLanguages, splitLocalePath, type SiteLanguage } from './localization';
+import { faqItems } from '../../client/src/lib/faq-copy';
 const titles: Record<string, [string, string, string]> = {
   '/': ['ბუღალტერია და ბიზნესის მხარდაჭერა', 'Accounting and business support', 'Бухгалтерия и поддержка бизнеса'],
   '/services': ['მომსახურებები', 'Services', 'Услуги'],
@@ -49,6 +50,10 @@ export function structuredData(path: string, origin: string, language?: string) 
   const meta = pageSeo(path, language), base = splitLocalePath(path).path, url = origin + meta.canonicalPath;
   const organization = { '@type':'Organization', '@id':origin+'/#organization', name:'ASSIST — ასისტი', legalName:company.legalName, taxID:company.identificationCode, url:origin+'/', email:company.email, address:{ '@type':'PostalAddress', streetAddress:company.address, addressLocality:'თბილისი', addressCountry:'GE' }, logo:{ '@type':'ImageObject', url:origin+brandLogo.src, width:brandLogo.width, height:brandLogo.height } };
   const graph: Record<string, unknown>[] = [organization];
+  if(base==='/faq') {
+    const items=faqItems(meta.lang);
+    graph.push({'@type':'FAQPage','@id':url+'#faq',url,inLanguage:meta.lang,publisher:{'@id':origin+'/#organization'},mainEntity:items.map(([,question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))});
+  }
   if (base.startsWith('/services/')) {
     const home = ['მთავარი','Home','Главная'][siteLanguages.indexOf(meta.lang)];
     graph.push({ '@type':'BreadcrumbList', '@id':url+'#breadcrumb', itemListElement:[{ '@type':'ListItem', position:1, name:home, item:origin+localizedPath('/',meta.lang) },{ '@type':'ListItem', position:2, name:pageSeo('/services',meta.lang).label, item:origin+localizedPath('/services',meta.lang) },{ '@type':'ListItem', position:3, name:meta.label, item:url }] });

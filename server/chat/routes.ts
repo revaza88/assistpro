@@ -19,6 +19,12 @@ export function registerChat(
     enabled = mode === "simulation";
   let calls = 0;
   const cap = options.maxCalls ?? 100;
+  const rateMax=options.rateMax ?? 12, timeout=options.timeout ?? 1500;
+  // Fail closed on invalid injected pilot configuration; NaN must never make a
+  // call cap silently unlimited. No real-model transport or money budget exists.
+  for(const [value,min,max] of [[cap,0,100],[rateMax,1,100],[timeout,1,1500]]) {
+    if(!Number.isInteger(value) || value<min || value>max) throw Error('CHAT_INVALID_LIMIT');
+  }
   app.get("/api/chat/config", (_req, res) =>
     res
       .set("Cache-Control", "no-store")
@@ -31,7 +37,7 @@ export function registerChat(
   );
   const limiter = rateLimit({
     windowMs: 60_000,
-    max: options.rateMax ?? 12,
+    max: rateMax,
     standardHeaders: true,
     legacyHeaders: false,
     handler: (_req, res) => {
@@ -80,10 +86,10 @@ export function registerChat(
         const reply = await answerChat(
           input.data,
           options.provider ?? consultantAdapter(),
-          options.timeout,
+          timeout,
           controller.signal,
         );
-        handoff = reply.sources.some((s) => s.id === "contact");
+        handoff = reply.requiresSpecialist === true || reply.sources.some((s) => s.id === "contact");
         if (req.get("accept")?.includes("application/x-ndjson")) {
           res.set({
             "Content-Type": "application/x-ndjson; charset=utf-8",

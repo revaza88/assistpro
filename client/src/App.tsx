@@ -1,5 +1,5 @@
 import { Switch, Route, useLocation } from "wouter";
-import { lazy, Suspense, useEffect, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
 import SeoHead from './components/SeoHead';
 import Home from "@/pages/home";
 import ChatHost from './components/ChatHost';
@@ -27,7 +27,12 @@ const HRServices = animatedPage(() => import('@/pages/services/hr'));
 
 function RouteFocus() {
   const [location] = useLocation();
+  const first = useRef(true);
   useEffect(() => {
+    document.documentElement.dataset.appReady = 'true';
+    // Native document navigation already puts users at the beginning. Do not
+    // steal initial focus or force a synchronous whole-page layout on hydration.
+    if (first.current) { first.current=false; return; }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.getElementById('main-content')?.focus({ preventScroll: true });
   }, [location]);

@@ -25,7 +25,11 @@ for (const [language, items] of Object.entries(cases))
       assert.ok(record.owner);
       assert.ok(record.reviewed);
       assert.ok(knowledgeVersion);
-      if (id !== "contact") assert.equal(result.text, record.text);
+      if (id !== "contact" && !result.need) assert.equal(result.text, record.text);
+      if (result.need) {
+        assert.equal(result.need,'service'); assert.equal(result.basis,'clarification');
+        assert.ok(result.text.includes('?')); assert.deepEqual(result.context.selection.services,[]);
+      }
       if (id === "pricing") assert.match(result.text, /დემო|demo|демонстрац/i);
       if (id === "contact") assert.match(result.text, /info@assist.ge/);
     });
