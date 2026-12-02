@@ -2843,5 +2843,59 @@
     "deployment": false,
     "public_intake_enabled": false,
     "main_merge": false
+  },
+  "client_intake_2026_12_02": {
+    "report": "docs/CLIENT_INTAKE_QA_2026_12_02.md",
+    "source_commit": "be7b8f71f0b59776f10c230418a920f1f6a43624",
+    "tree": "a0ca4ddd6c04dec8f75bb366b6c118cd44671448",
+    "dirty": false,
+    "unit_total": 209,
+    "unit_pass": 208,
+    "db_group_skip_without_url": 1,
+    "postgres_pass": 12,
+    "ai_fixture_evaluations": 72,
+    "client_journeys": 30,
+    "ui_journeys": 30,
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
+    "keyboard_stage_forms": 3,
+    "axe_scans": 3,
+    "axe_violations": 0,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "text_zoom": "200%",
+    "client_stage": "minimal field on existing staff_requests, not a second CRM",
+    "real_crm": false,
+    "real_model": false,
+    "new_human_acceptance": false,
+    "external_notifications": 0,
+    "public_initial_assets_unchanged": 11,
+    "local_mobile": {
+      "performance": 96,
+      "tbt_ms": 221.97945,
+      "lcp_ms": 925.0411,
+      "cls": 0,
+      "status": "FAIL TBT<=200; retained, no threshold change"
+    },
+    "local_desktop": {
+      "performance": 100,
+      "tbt_ms": 0,
+      "lcp_ms": 270.8899,
+      "cls": 0
+    },
+    "ci_application": {
+      "run": 46838230476,
+      "conclusion": "success",
+      "api_only": true,
+      "ui_journeys": 0
+    },
+    "production_changed": false
   }
 }
