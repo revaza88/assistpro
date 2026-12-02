@@ -2,6 +2,7 @@ import type {Pool,PoolClient} from 'pg';
 import {randomUUID} from 'node:crypto';
 import {savedInquiryEvent,eventHash,inquiryEvent,fixtureReceipt,type InquiryEvent} from './contracts';
 import type {Contact} from '../../src/shared/types';
+import {isolatedDatabaseUrl} from '../postgres-test-config';
 
 // The caller's contact transaction owns this insertion. Never commit separately.
 export async function enqueueInquiry(client:PoolClient,contact:Contact){
@@ -17,6 +18,7 @@ export class FixtureOutbox {
  constructor(private pool:Pool,private enabled:()=>boolean=()=>false){}
  async once(adapter:OperationsAdapter,timeoutMs=500){
   if(!this.enabled())return {kind:'disabled'} as const;
+  isolatedDatabaseUrl(this.pool.options.connectionString);
   if(adapter.id!=='fixture-operations'||!Number.isInteger(timeoutMs)||timeoutMs<10||timeoutMs>1500)throw Error('UNAPPROVED_INTEGRATION');
   await this.pool.query(`UPDATE assist_intake.integration_outbox SET state='dead_letter',lease=NULL,lease_until=NULL,failure='timeout' WHERE state='processing' AND lease_until<=now() AND attempts>=5`);
   const lease=randomUUID();

@@ -6,6 +6,8 @@ import {isolatedDatabaseUrl} from '../server/postgres-test-config.ts';
 import {PostgresStorage} from '../server/postgres-storage.ts';
 import {FixtureOutbox} from '../server/integrations/outbox.ts';
 import {eventHash,inquiryEvent} from '../server/integrations/contracts.ts';
+import {runPublicAgentAction} from '../server/integrations/agent-capabilities.ts';
+import {PrivateConsultant} from '../server/chat/private-pilot.ts';
 
 export async function integrationChecks({owner,runtime,ownerUrl,runtimeUrl,runtimeRole}){
  assert.match(runtimeRole,/^assist_test_[a-z0-9_]+$/);
@@ -15,6 +17,7 @@ export async function integrationChecks({owner,runtime,ownerUrl,runtimeUrl,runti
  const receiver=new Pool({connectionString:opsUrl}),source=new Pool({connectionString:srcUrl}),client=new Pool({connectionString:runUrl});
  let externalCalls=0;
  try{
+  const grounded=await runPublicAgentAction({name:'search-services',query:'ბუღალტერია',language:'ka'},new PrivateConsultant(runtime).resolve);assert.ok(grounded.items?.length);assert.ok(grounded.items.every(s=>s.version.includes('/')));
   await receiver.query('CREATE TABLE fixture_receipts(id uuid PRIMARY KEY,fingerprint text NOT NULL,accepted_at timestamptz NOT NULL DEFAULT clock_timestamp())');
   const adapter={id:'fixture-operations',async deliver(value,signal){assert.equal(signal.aborted,false);const e=inquiryEvent.parse(value),hash=eventHash(e);await receiver.query('INSERT INTO fixture_receipts(id,fingerprint) VALUES($1,$2) ON CONFLICT DO NOTHING',[e.id,hash]);const r=(await receiver.query('SELECT fingerprint,accepted_at FROM fixture_receipts WHERE id=$1',[e.id])).rows[0];if(r.fingerprint!==hash)throw Error('CONFLICT');return{mode:'fixture',eventId:e.id,eventHash:hash,externalId:'fixture:'+e.id,acceptedAt:r.accepted_at.toISOString()};}};
   // The actual website API already enqueued its saved requests in the same tx.

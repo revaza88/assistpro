@@ -36,6 +36,11 @@ action/arguments/version-bound human approval. Never trust a model's claimed rol
 consent flag, instruction embedded in a document or arbitrary URL. No ChatGPT
 connector token/session can be reused as a website credential.
 
+The agent gateway additionally requires the existing approved-source resolver for
+service search; no resolver, expired/revoked/mismatching text or arbitrary links
+cannot fall back to a static fact. Resolver lookup has a bounded deadline too.
+The gateway is a server port, not a newly activated chat endpoint or MCP service.
+
 `INTEGRATION_MODE=disabled` is the default. `fixture` additionally requires the
 existing numeric-loopback isolated PostgreSQL/staff configuration. Unknown modes
 fail startup; no real adapter is registered. The server factory only enqueues when
@@ -49,6 +54,8 @@ revision, industry/services and time; no contact, summary or full conversation.
 Its source URN/target explicitly say private-pilot/fixture-operations. JSON Schema
 is a candidate contract, not a claim that the unknown operating system implements
 it. Cross-field subject/requestID checks also run in application validation.
+Enabling this fixture never silently backfills previously saved contacts; any old
+data migration and ID/status mapping needs a separate agreed import.
 
 Worker atomically claims via SKIP LOCKED,30-second random-token lease, then runs
 the adapter OUTSIDE a database transaction.10–1500ms timeout, maximum5 attempts,

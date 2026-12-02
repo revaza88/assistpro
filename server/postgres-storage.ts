@@ -4,6 +4,7 @@ import type { Contact, InsertContact, InsertJobApplication, JobApplication } fro
 import { contactFieldsSchema, insertContactSchema, insertJobApplicationSchema, jobApplicationFieldsSchema } from '../src/shared/schemas';
 import { calculateDemoEstimate, demoEstimateSchema } from '../src/shared/pricing';
 import {enqueueInquiry} from './integrations/outbox';
+import {isolatedDatabaseUrl} from './postgres-test-config';
 import { ContactReplayConflict } from './file-storage';
 import type { SubmissionStorage, TestAcceptance } from './submission-storage';
 
@@ -19,6 +20,7 @@ function job(row: QueryResultRow): JobApplication {
 export class PostgresStorage implements SubmissionStorage {
   readonly pool: Pool;
   constructor(pool: Pool, private staffAssignee?: string,private integrationOutbox=false) {
+    if(integrationOutbox)isolatedDatabaseUrl(pool.options.connectionString);
     this.pool = pool;
     // A DB restart must not cause an unhandled idle-client error or leak SQL/PII.
     pool.on('error', () => console.error('PostgreSQL idle connection unavailable'));

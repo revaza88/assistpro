@@ -80,7 +80,8 @@
               "business",
               "hr"
             ]
-          }
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -102,5 +103,7 @@
     "datacontenttype",
     "data"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$id": "urn:assist:contracts:inquiry-saved:v1",
+  "$comment": "Candidate fixture contract. Runtime additionally binds subject to data.requestId and event attribution; not a live receiver API."
 }
