@@ -92,7 +92,15 @@ export async function clientJourneyChecks({adminUrl,runtimeUrl,runtimeRole,grant
    const count=(await owner.query('SELECT count(*)::int n FROM assist_intake.staff_events WHERE request_id=$1',[id])).rows[0].n;
    for(const replay of await Promise.all([operator.call('/staff/requests/'+id+'/action',form),operator.call('/staff/requests/'+id+'/action',form)]))assert.equal(replay.status,303);assert.equal((await owner.query('SELECT count(*)::int n FROM assist_intake.staff_events WHERE request_id=$1',[id])).rows[0].n,count);
    await action(reader,id,'qualify',{stage:'consultation'},403);
-   await action(operator,id,'qualify',{stage:'consultation'});await action(operator,id,'qualify',{stage:'proposal'});await action(operator,id,'qualify',{stage:c.outcome});
+   if(browser&&n%10===0){
+    ctx=await browser.newContext({viewport:{width:320,height:900},reducedMotion:'reduce'});await ctx.route('**/*',r=>new URL(r.request().url()).origin===app.origin?r.continue():r.abort());
+    await ctx.addCookies([...operator.jar].map(([name,value])=>({name,value,url:app.origin+'/staff',httpOnly:true,sameSite:'Strict'})));const page=await ctx.newPage();await page.goto(app.origin+'/staff/requests/'+id);await page.evaluate(()=>document.fonts.ready);
+    await page.addStyleTag({content:'html{font-size:200%!important}'});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    const select=page.getByLabel('შემდეგი ეტაპი',{exact:true});await select.focus();await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowUp');assert.equal(await select.inputValue(),'consultation');
+    await page.keyboard.press('Tab');const button=page.getByRole('button',{name:'ეტაპის დაფიქსირება',exact:true});assert.equal(await button.evaluate(e=>e===document.activeElement),true);assert.equal(await button.evaluate(e=>parseFloat(getComputedStyle(e).outlineWidth)>0),true);
+    await page.screenshot({path:path.join(dir,c.key+'-stage-keyboard-320.png'),fullPage:true});const response=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/action'));await page.keyboard.press('Enter');assert.equal((await response).status(),303);await page.waitForLoadState('networkidle');assert.equal((await work.detail(assigned,id)).client_stage,'consultation');await ctx.close();ctx=undefined;
+   }else await action(operator,id,'qualify',{stage:'consultation'});
+   await action(operator,id,'qualify',{stage:'proposal'});await action(operator,id,'qualify',{stage:c.outcome});
    await action(operator,id,'qualify',{stage:'review'},409);
    if(browser&&n%10===0){
     const axe=createRequire(import.meta.url)('axe-core');ctx=await browser.newContext({viewport:{width:390,height:900},reducedMotion:'reduce'});await ctx.route('**/*',r=>new URL(r.request().url()).origin===app.origin?r.continue():r.abort());
@@ -118,7 +126,7 @@ export async function clientJourneyChecks({adminUrl,runtimeUrl,runtimeRole,grant
   docker(['exec',name,'createdb','-U','postgres','assist_test_journeys_restore']);docker(['cp',backup,name+':/tmp/journeys.dump']);docker(['exec',name,'pg_restore','-U','postgres','--exit-on-error','--no-owner','--no-acl','-d','assist_test_journeys_restore','/tmp/journeys.dump']);
   const restored=new Pool({connectionString:db(adminUrl,'assist_test_journeys_restore')});
   try{for(const [table,order]of [['contacts','id'],['staff_requests','request_id'],['staff_events','id'],['integration_outbox','id']]){const sql='SELECT to_jsonb(t) row FROM(SELECT * FROM assist_intake.'+table+' ORDER BY '+order+') t';assert.deepEqual((await restored.query(sql)).rows,(await owner.query(sql)).rows);}}finally{await restored.end();}
-  const report={passed:true,populatedJourneyRestore:true,mode:'fixture',realModel:false,realCRM:false,realEmployee:false,externalNotifications:0,externalRequests,cases:results,completedJourneys:30,additionalIntent:1,restarts,axeScans,viewportWidths:[320,390,768,1440],browser:browser?await browser.version():null,uiJourneys:browser?30:0,decisionAnalytics:{won:stats.won,lost:stats.lost,percent:stats.decision_conversion},existingOutboxFailureSuite:'integrationChecks runs separately in the same harness; not repeated or relabelled as CRM delivery'};
+  const report={passed:true,populatedJourneyRestore:true,mode:'fixture',realModel:false,realCRM:false,realEmployee:false,externalNotifications:0,externalRequests,cases:results,completedJourneys:30,additionalIntent:1,restarts,axeScans,viewportWidths:[320,390,768,1440],browser:browser?await browser.version():null,uiJourneys:browser?30:0,keyboardStageForms:browser?3:0,decisionAnalytics:{won:stats.won,lost:stats.lost,percent:stats.decision_conversion},existingOutboxFailureSuite:'integrationChecks runs separately in the same harness; not repeated or relabelled as CRM delivery'};
   await writeFile(path.join(dir,'client-journeys.json'),JSON.stringify(report,null,2)+'\n');return report;
  }finally{await ctx?.close();await app?.stop();await Promise.all([owner.end(),runtime.end(),receiver.end()]);}
 }
