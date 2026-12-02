@@ -1,4 +1,38 @@
 {
+  "integration_2026_12_02": {
+    "report": "docs/INTEGRATION_QA_2026_12_02.md",
+    "source_commit": "f099b6d0757f4aaae2f14aed1165a2e86fb6b4ae",
+    "tree": "1717429d335b52f9193b323feb3aeb00f2d05229",
+    "dirty": false,
+    "unit_total": 208,
+    "unit_pass": 207,
+    "unit_db_skip_without_url": 1,
+    "postgres_pass": 12,
+    "evaluations_retained": 72,
+    "restore_tables": 13,
+    "migration": "006-integration-outbox.sql",
+    "source_public_assets_unchanged": 11,
+    "primary_request_id": 1,
+    "primary_event_id": "a994f64e-00f4-493b-9742-3c837e817774",
+    "receiver": "separate isolated PostgreSQL fixture only",
+    "real_operations_connection": false,
+    "new_human_acceptance": false,
+    "external_integration_calls": 0,
+    "real_ai_calls": 0,
+    "real_notifications": 0,
+    "public_readonly": {
+      "chat": false,
+      "intake": "disabled",
+      "robots": "noindex,follow",
+      "posts": 0
+    },
+    "brand_changed": false,
+    "public_ui_changed": false,
+    "new_lighthouse_or_physical_phone_claim": false,
+    "main_merged": false,
+    "live_changed": false,
+    "pending": "Actual operating-system/API/sandbox/service identity and record ownership mapping; no website credential inferred from ChatGPT office connector"
+  },
   "real_pilot_readiness_2026_11_30": {
     "report": "docs/REAL_PILOT_READINESS_QA_2026_11_30.md",
     "application_commit": "85add33cecc57669d63f0a9a4daf9284decca7c9",

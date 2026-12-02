@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-02T04:45:30.562Z",
+  "readOnly": true,
+  "posts": 0,
+  "results": [
+    {
+      "path": "/api/chat/config",
+      "status": 200,
+      "chatEnabled": false,
+      "robots": null
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "intakeMode": "disabled",
+      "robots": "noindex,follow"
+    }
+  ]
+}

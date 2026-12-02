@@ -1,0 +1,80 @@
+{
+  "head": "f099b6d0757f4aaae2f14aed1165a2e86fb6b4ae",
+  "run": 46813171199,
+  "conclusion": "success",
+  "staging": {
+    "sourceCommit": "2da7db55f5d2fd7866042db892ad5e31c0aba33d",
+    "sourceTree": "1717429d335b52f9193b323feb3aeb00f2d05229",
+    "clean": true,
+    "node": "v24.23.0",
+    "release": {
+      "origin": "http://127.0.0.1:42373",
+      "commit": "2da7db55f5d2fd7866042db892ad5e31c0aba33d",
+      "tree": "1717429d335b52f9193b323feb3aeb00f2d05229",
+      "verified_assets": 11
+    },
+    "wrongCommitRejected": true,
+    "chatEnabled": false,
+    "indexing": false,
+    "intakeEnabled": false,
+    "privateStaffEnabled": false,
+    "externalMessages": 0,
+    "productionTouched": false,
+    "pass": true,
+    "evidenceDirectory": "/home/runner/work/assistpro/assistpro/.artifacts/private-staging/run-T5UAAh"
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run check",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm test",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run qa:content",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run build",
+      "conclusion": "success"
+    },
+    {
+      "name": "Mobile Lighthouse median performance budgets (private loopback only)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Isolated PostgreSQL 17 integration and populated backup restore",
+      "conclusion": "success"
+    },
+    {
+      "name": "Interactive demo timeout and cleanup smoke",
+      "conclusion": "success"
+    },
+    {
+      "name": "Isolated Node24 staging image and strict HTTP identity",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify clean build identity",
+      "conclusion": "success"
+    }
+  ]
+}

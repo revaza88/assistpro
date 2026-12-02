@@ -1,5 +1,12 @@
 # ერთიანი მიგრაციისა და გამოშვების ჩეკლისტი — 2026-11-30
 
+2026-12-02 ინტეგრაციის დამატება:
+[INTEGRATION_QA_2026_12_02.md](INTEGRATION_QA_2026_12_02.md),
+[INTEGRATION_ARCHITECTURE.md](INTEGRATION_ARCHITECTURE.md).
+მხოლოდ isolated006 outbox/fixture; ახალი populated restore13 ცხრილს ადარებს.
+ძველი12-table ანგარიშები ისტორიულია. INTEGRATION_MODE defaultdisabled;
+რეალური საოპერაციო target/API/Auth/მიღება ჯერ არ დადასტურებულა.
+
 უახლესი ეტაპი: [რეალური პილოტისთვის მომზადება](REAL_PILOT_READINESS_QA_2026_11_30.md).
 [ერთგვერდიანი გადაწყვეტილებები](REAL_PILOT_GATES_GE.md),
 [ხუთი სცენარი/მიღების ფორმა](PILOT_HUMAN_ACCEPTANCE_GE.md),
