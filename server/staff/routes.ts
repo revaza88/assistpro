@@ -352,11 +352,12 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
         data = z
           .object({
             _csrf: z.string(),
-            action: z.enum(["assign", "accept", "process", "complete","plan"]),
+            action: z.enum(["assign", "accept", "process", "complete","plan","qualify"]),
             version: z.coerce.number().int().positive(),
             assignee: z.string().uuid().optional(),
             priority:z.enum(['normal','high','urgent']).optional(),
             dueDate:z.string().max(10).optional(),
+            stage:z.enum(['new','review','consultation','proposal','won','lost']).optional(),
             reason:z.enum(['resolved','referred','withdrawn','out_of_scope']).optional(),
           })
           .strict()
@@ -372,7 +373,7 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
           data.data.action,
           data.data.version,
           data.data.assignee,
-          {priority:data.data.priority,dueDate:data.data.dueDate,reason:data.data.reason},
+          {stage:data.data.stage,priority:data.data.priority,dueDate:data.data.dueDate,reason:data.data.reason},
         );
         res.redirect(303, "/staff/requests/" + id.data);
       } catch (error) {

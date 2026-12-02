@@ -7,6 +7,7 @@ import { Pool } from "pg";
 import { migratePostgresTest } from "./migrate-postgres-test.ts";
 import { seedSyntheticStaff, grantStaffTest } from "./seed-staff-test.ts";
 import {operationalChecks} from './operational-checks.mjs';
+import {clientJourneyChecks} from './client-journey-checks.mjs';
 import {integrationChecks} from './integration-checks.mjs';
 import { interactiveDemo } from "./staff-demo-session.mjs";
 import {preparePrivatePilot} from './private-pilot-checks.mjs';
@@ -765,6 +766,7 @@ export async function staffScenario({
       "Populated staff backup/restore exact six-table match; disabled panel404/intake503",
       "No passwords, session secrets, cookies or submitted contact/summary in app logs",
     ];
+    if(process.argv.includes('--integrations')&&privatePilot)evidence.clientJourneys=await clientJourneyChecks({adminUrl,runtimeUrl,runtimeRole,grant,startApp,docker,name,dir,browser,users});
     evidence.passed = true;
     return evidence;
   } finally {

@@ -50,7 +50,7 @@ export async function grantStaffTest(url: string, role: string) {
  GRANT SELECT ON assist_intake.staff_users,assist_intake.staff_sessions,assist_intake.staff_requests,assist_intake.staff_events TO ${role};
  GRANT INSERT(token_hash,user_id,expires_at),DELETE ON assist_intake.staff_sessions TO ${role};
  GRANT INSERT(request_id,assignee) ON assist_intake.staff_requests TO ${role};
- GRANT UPDATE(assignee,status,version,accepted_at,updated_at,priority,due_date,completion_reason) ON assist_intake.staff_requests TO ${role};
+ GRANT UPDATE(assignee,status,version,accepted_at,updated_at,priority,due_date,completion_reason,client_stage) ON assist_intake.staff_requests TO ${role};
  GRANT INSERT(request_id,version,actor,action,from_status,to_status,assignee,at,details) ON assist_intake.staff_events TO ${role};
  GRANT SELECT ON assist_intake.content_revisions,assist_intake.content_events,assist_intake.ai_policy,assist_intake.ai_policy_events,assist_intake.ai_periods,assist_intake.ai_runs TO ${role};
  GRANT INSERT(id,content_key,language,text,source_hash,owner,parent,review_due) ON assist_intake.content_revisions TO ${role};
