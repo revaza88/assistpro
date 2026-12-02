@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import {StaffWork} from '../server/staff/service.ts';
 import path from 'node:path';
+import {industryIds} from '../src/shared/selection.ts';
+import {requestCopy} from '../client/src/lib/request-copy.ts';
 export async function operationalChecks({owner,runtime,users,call,session,primaryId,browser,origin,dir}){
  const work=new StaffWork(runtime),supervisor=users[2],operator=users[1],rows=(await owner.query('SELECT c.id,c.created_at::text,q.accepted_at::text,q.updated_at::text,q.priority,q.due_date::text FROM assist_intake.contacts c JOIN assist_intake.staff_requests q ON q.request_id=c.id ORDER BY c.id')).rows;
  assert.equal(rows.length,2);const second=rows.find(r=>r.id!==primaryId);
- const detail=await(await call(session,'/staff/requests/'+primaryId)).text();assert.match(detail,/საქმიანობის სფერო/);assert.match(detail,/საცალო ვაჭრობა/);
+ const detail=await(await call(session,'/staff/requests/'+primaryId)).text();
+ const stored=(await owner.query("SELECT payload->>'industry' industry FROM assist_intake.contacts WHERE id=$1",[primaryId])).rows[0].industry;
+ const label=requestCopy('ka').industryLabels[industryIds.indexOf(stored)];assert.ok(label&&detail.includes('საქმიანობის სფერო')&&detail.includes(label),'Protected detail must show the actually stored industry, including a visitor correction');
  try{
   // Artificial times in this isolated fixture only; restore exact original values.
   await owner.query("UPDATE assist_intake.contacts SET created_at=CASE WHEN id=$1 THEN now()-interval '3 hours' ELSE now()-interval '48 hours' END",[primaryId]);
