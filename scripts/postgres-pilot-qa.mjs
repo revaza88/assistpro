@@ -43,7 +43,7 @@ async function startApp(databaseUrl,disabled=false,staffOptions={}){
  const socket=createServer().listen(0,'127.0.0.1');await once(socket,'listening');const port=socket.address().port;await new Promise(r=>socket.close(r));
  const origin='http://127.0.0.1:'+port;
  const env={...process.env,NODE_ENV:'production',HOST:'127.0.0.1',PORT:String(port),CORS_ORIGIN:origin,INTAKE_MODE:disabled?'disabled':'local',SUBMISSION_STORAGE:disabled?'file':'postgres-test',POSTGRES_TEST_DATABASE_URL:databaseUrl,INDEXING_ENABLED:'false',CHAT_MODE:disabled?'disabled':'simulation',TEST_STAFF_MODE:disabled?'disabled':'local',TEST_STAFF_TOKEN:token,TEST_OTHER_STAFF_TOKEN:other,TEST_NOTIFICATION_RESULT:'fail',DATA_FILE:path.join(dir,'disabled-file.json'),LOG_TO_FILE:'false'};
- Object.assign(env,staffOptions,{STAFF_PILOT_MODE:disabled?'disabled':staffOptions.STAFF_PILOT_MODE??'disabled',AI_PILOT_MODE:disabled?'disabled':staffOptions.AI_PILOT_MODE??'disabled'});
+ Object.assign(env,staffOptions,{STAFF_PILOT_MODE:disabled?'disabled':staffOptions.STAFF_PILOT_MODE??'disabled',AI_PILOT_MODE:disabled?'disabled':staffOptions.AI_PILOT_MODE??'disabled',INTEGRATION_MODE:disabled?'disabled':staffOptions.INTEGRATION_MODE??'disabled'});
  const child=spawn(process.execPath,['dist/index.js'],{env,stdio:['ignore','pipe','pipe']});child.stdout.on('data',b=>logs+=b);child.stderr.on('data',b=>logs+=b);
  const stop=async()=>{if(child.exitCode!==null)return;const closed=once(child,'close');child.kill();await closed;};
  try{for(let n=0;n<100;n++){try{if((await fetch(origin+'/health')).ok)return{origin,stop};}catch{}if(child.exitCode!==null)break;await delay(100);}throw Error('Local app failed to start');}catch(e){await stop();throw e;}
@@ -74,7 +74,7 @@ try{
  assert.deepEqual((await runtime.query('SELECT rolsuper,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user')).rows[0],{rolsuper:false,rolcreatedb:false,rolcreaterole:false});
  const tests=spawnSync(process.execPath,['--import','tsx','--test','server/postgres-storage.test.ts'],{env:{...process.env,ASSIST_PG_TEST_URL:runtimeUrl,ASSIST_PG_ADMIN_URL:adminUrl},encoding:'utf8'});
  await writeFile(path.join(dir,'postgres-tests.txt'),tests.stdout+tests.stderr);assert.equal(tests.status,0,'PostgreSQL regression suite failed (see local log)');result.postgresTestsPassed=true;
- await admin.query('TRUNCATE assist_intake.staff_events,assist_intake.staff_requests,assist_intake.test_staff_receipts,assist_intake.contacts,assist_intake.job_applications,assist_intake.file_imports RESTART IDENTITY');
+ await admin.query('TRUNCATE assist_intake.integration_outbox,assist_intake.staff_events,assist_intake.staff_requests,assist_intake.test_staff_receipts,assist_intake.contacts,assist_intake.job_applications,assist_intake.file_imports RESTART IDENTITY');
  app=await startApp(runtimeUrl);
  let payload,key,id;
  if(!apiOnly){

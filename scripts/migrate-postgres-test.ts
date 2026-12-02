@@ -6,7 +6,7 @@ import { isolatedDatabaseUrl } from '../server/postgres-test-config';
 
 export async function migratePostgresTest(connectionString: string) {
   const pool = new Pool({connectionString:isolatedDatabaseUrl(connectionString),connectionTimeoutMillis:3000});
-  const files = ['001-intake.sql','002-file-import-journal.sql','003-test-staff-acceptance.sql','004-staff-pilot.sql','005-private-pilot.sql'];
+  const files = ['001-intake.sql','002-file-import-journal.sql','003-test-staff-acceptance.sql','004-staff-pilot.sql','005-private-pilot.sql','006-integration-outbox.sql'];
   const migrations = await Promise.all(files.map(async (file,index) => {
     // Git checkouts may use CRLF on Windows and LF on Linux/Dokploy.
     const sql=(await readFile(new URL('../migrations/'+file,import.meta.url),'utf8')).replaceAll('\r\n','\n');

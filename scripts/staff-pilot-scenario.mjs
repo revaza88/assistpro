@@ -7,6 +7,7 @@ import { Pool } from "pg";
 import { migratePostgresTest } from "./migrate-postgres-test.ts";
 import { seedSyntheticStaff, grantStaffTest } from "./seed-staff-test.ts";
 import {operationalChecks} from './operational-checks.mjs';
+import {integrationChecks} from './integration-checks.mjs';
 import { interactiveDemo } from "./staff-demo-session.mjs";
 import {preparePrivatePilot} from './private-pilot-checks.mjs';
 import {privatePilotHttp} from './private-pilot-http.mjs';
@@ -56,6 +57,7 @@ export async function staffScenario({
     STAFF_SESSION_SECRET: randomBytes(32).toString("hex"),
     STAFF_DEFAULT_ASSIGNEE: a.id,
     AI_PILOT_MODE:privatePilot?'local':'disabled',
+    INTEGRATION_MODE:process.argv.includes('--integrations')?'fixture':'disabled',
   };
   let app, context;
   const evidence = {
@@ -590,6 +592,7 @@ export async function staffScenario({
     assert.equal(second.status, 201);
     assert.notEqual((await second.json()).id, id);
     evidence.operations=await operationalChecks({owner,runtime,users,call,session:js,primaryId:id,browser,origin:app.origin,dir});
+    if(process.argv.includes('--integrations'))evidence.integrations=await integrationChecks({owner,runtime,ownerUrl,runtimeUrl:url,runtimeRole});
     assert.equal(
       (await owner.query("SELECT count(*)::int n FROM assist_intake.contacts"))
         .rows[0].n,
@@ -695,7 +698,7 @@ export async function staffScenario({
         ["staff_requests", "request_id"],
         ["staff_events", "id"],
         ["migrations", "version"],
-        ['content_revisions','id'],['content_events','id'],['ai_policy','id'],['ai_policy_events','id'],['ai_periods','kind,period'],['ai_runs','id'],
+        ['content_revisions','id'],['content_events','id'],['ai_policy','id'],['ai_policy_events','id'],['ai_periods','kind,period'],['ai_runs','id'],['integration_outbox','id'],
       ]) {
         // Preserve timestamp microseconds too: do not compare JS Date truncations.
         const sql = `SELECT to_jsonb(t) AS row FROM (SELECT * FROM assist_intake.${table} ORDER BY ${order}) t`;
@@ -710,7 +713,7 @@ export async function staffScenario({
         assert.deepEqual(await ledger.summary(),evidence.ledgerBeforeRestore);
         const run=(await restored.query("SELECT id,language FROM assist_intake.ai_runs WHERE model=$1 AND status='settled' ORDER BY created_at DESC LIMIT 1",[policy.model])).rows[0];
         const before=await ledger.summary();assert.equal((await ledger.reserve(run)).replayed,true);assert.deepEqual(await ledger.summary(),before);
-        evidence.ledgerRestore={policyAndPeriodsAndRunCountsMatch:true,sameRunReplayWithoutNewCharge:true,sequencesMatch:true,comparedTables:12};
+        evidence.ledgerRestore={policyAndPeriodsAndRunCountsMatch:true,sameRunReplayWithoutNewCharge:true,sequencesMatch:true,comparedTables:13};
       }
     } finally {
       await restored.end();

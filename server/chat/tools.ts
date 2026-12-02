@@ -39,6 +39,7 @@ const tools = z.discriminatedUnion("name", [
     })
     .strict(),
 ]);
+export {tools as consultantToolSchema};
 // Pure read/compute tools. No DB, contacts, user lookup, files or transport.
 export function runConsultantTool(value: unknown) {
   const tool = tools.parse(value);

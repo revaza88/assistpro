@@ -25,6 +25,7 @@ services:
       INDEXING_ENABLED: 'false'
       CHAT_MODE: disabled
       AI_PILOT_MODE: disabled
+      INTEGRATION_MODE: disabled
       STAFF_PILOT_MODE: disabled
       TEST_STAFF_MODE: disabled
       SUBMISSION_STORAGE: file

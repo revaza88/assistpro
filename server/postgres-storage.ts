@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import type { Contact, InsertContact, InsertJobApplication, JobApplication } from '../src/shared/types';
 import { contactFieldsSchema, insertContactSchema, insertJobApplicationSchema, jobApplicationFieldsSchema } from '../src/shared/schemas';
 import { calculateDemoEstimate, demoEstimateSchema } from '../src/shared/pricing';
+import {enqueueInquiry} from './integrations/outbox';
 import { ContactReplayConflict } from './file-storage';
 import type { SubmissionStorage, TestAcceptance } from './submission-storage';
 
@@ -17,7 +18,7 @@ function job(row: QueryResultRow): JobApplication {
 }
 export class PostgresStorage implements SubmissionStorage {
   readonly pool: Pool;
-  constructor(pool: Pool, private staffAssignee?: string) {
+  constructor(pool: Pool, private staffAssignee?: string,private integrationOutbox=false) {
     this.pool = pool;
     // A DB restart must not cause an unhandled idle-client error or leak SQL/PII.
     pool.on('error', () => console.error('PostgreSQL idle connection unavailable'));
@@ -50,6 +51,7 @@ export class PostgresStorage implements SubmissionStorage {
           SELECT request_id,version,'created',status,assignee,updated_at FROM assist_intake.staff_requests WHERE request_id=$1`,[row.id]);
       }
       const result = contact(row);
+      if(inserted.rowCount && this.integrationOutbox)await enqueueInquiry(client,result);
       await client.query('COMMIT');
       return result;
     } catch (error) { await client.query('ROLLBACK'); throw error; }
