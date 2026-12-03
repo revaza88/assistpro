@@ -62,6 +62,25 @@ jobs:
           node node_modules/@lhci/cli/src/cli.js assert --config=lighthouserc.cjs
       - name: Isolated PostgreSQL 17 integration and populated backup restore
         run: npm run qa:postgres -- --api-only --staff --private-pilot --integrations
+      - name: Install isolated browser QA driver (not an application dependency)
+        run: npm install --prefix .artifacts/browser-runtime --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.62.1
+      - name: Full private browser pilot and document import
+        run: |
+          export NODE_PATH="$PWD/.artifacts/browser-runtime/node_modules"
+          export BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          npm run qa:postgres -- --staff --private-pilot --integrations
+      - name: Preserve synthetic screenshots and verification reports only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: private-pilot-evidence
+          retention-days: 7
+          path: |
+            .artifacts/postgres-pilot/*/*.png
+            .artifacts/postgres-pilot/*/result.json
+            .artifacts/postgres-pilot/*/client-journeys.json
+            .lighthouseci/lhr-*.json
+          if-no-files-found: error
       - name: Interactive demo timeout and cleanup smoke
         run: npm run demo:staff -- --demo-seconds=2
       - name: Isolated Node24 staging image and strict HTTP identity

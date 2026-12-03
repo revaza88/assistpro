@@ -63,6 +63,7 @@ export async function clientJourneyChecks({adminUrl,runtimeUrl,runtimeRole,grant
     await ctx.route('**/*',r=>{if(new URL(r.request().url()).origin!==app.origin){externalRequests++;return r.abort();}return r.continue();});
     const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
     const prefix=c.language==='ka'?'':'/'+c.language;
+    if(n<2){await page.goto(app.origin+prefix);await page.waitForLoadState('networkidle');await page.screenshot({path:path.join(dir,'unified-home-'+(n%2?1440:390)+'.png'),fullPage:true});if(n===0){await page.getByRole('button',{name:'ჰკითხე ასისტს',exact:true}).click();await page.getByRole('dialog').waitFor();await page.screenshot({path:path.join(dir,'unified-chat-390.png')});await page.keyboard.press('Escape');}}
     await page.goto(app.origin+prefix+'/services/accounting');await page.waitForLoadState('networkidle');
     const href=calculatorHref('/calculator',c.calculator,selection);await page.goto(app.origin+prefix+href);await page.waitForLoadState('networkidle');assert.equal(await page.locator('html').getAttribute('lang'),c.language);
     await page.goto(app.origin+prefix+calculatorHref('/contact',c.calculator,selection));await page.locator('#name').fill('Synthetic '+c.key);await page.locator('#contact').fill(c.key+'@example.invalid');await page.locator('#message').fill(corrected);
