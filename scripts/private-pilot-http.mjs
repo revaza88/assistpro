@@ -46,7 +46,7 @@ export async function privatePilotHttp({owner,app,call,js,jb,jr,reviewer,login,b
   const document=(await owner.query("SELECT id,state,text FROM assist_intake.content_documents WHERE title='Synthetic browser source'")).rows[0];assert.ok(document);assert.equal(document.state,'draft');
   assert.equal((await call(jb,'/staff/content/documents',{_csrf:form._csrf,action:'approve',id:document.id})).status,403);
   assert.equal((await call(reviewJar,'/staff/content/documents',{_csrf:await token(reviewJar),action:'approve',id:document.id})).status,303);
-  await page.goto(app.origin+'/staff/content');await page.locator('#document-heading').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'document-upload-390.png')});
+  await page.goto(app.origin+'/staff/content');await page.locator('#document-heading').evaluate(e=>e.scrollIntoView({block:'start'}));await page.screenshot({path:path.join(dir,'document-upload-390.png')});
   await page.setViewportSize({width:390,height:900});await page.goto(app.origin+'/staff/requests/'+id);await page.getByLabel('პრიორიტეტი',{exact:true}).selectOption('high');await page.getByLabel('ვადა — თბილისის კალენდარული თარიღი',{exact:true}).fill('2026-11-01');
   await page.getByRole('button',{name:'გეგმის შენახვა',exact:true}).click();await page.waitForURL('**/staff/requests/'+id);
   await page.screenshot({path:path.join(dir,'private-plan-390.png'),fullPage:true});

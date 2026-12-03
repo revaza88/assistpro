@@ -213,7 +213,7 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
   app.get('/staff/content',wrap(async(req,res)=>{
     const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role==='operator'){res.sendStatus(403);return;}
     const query=z.object({entry:z.string().max(110).optional(),revision:z.string().uuid().optional(),review:z.enum(['renewal','draft']).optional()}).strict().safeParse(req.query);if(!query.success){res.sendStatus(400);return;}
-    res.type('html').send(page('კონტენტის სამუშაო პროცესი',contentView(await pilot.content.list(query.data.review),who.user,csrf(settings.secret,'session',who.token),query.data.entry,query.data.revision)+documentView(await documents.list(),who.user,csrf(settings.secret,'session',who.token),res.locals.scriptNonce),css,who.user,csrf(settings.secret,'session',who.token)));
+    res.type('html').send(page('კონტენტის სამუშაო პროცესი',documentView(await documents.list(),who.user,csrf(settings.secret,'session',who.token),res.locals.scriptNonce)+contentView(await pilot.content.list(query.data.review),who.user,csrf(settings.secret,'session',who.token),query.data.entry,query.data.revision),css,who.user,csrf(settings.secret,'session',who.token)));
   }));
   app.get('/staff/content-import.js',wrap(async(req,res)=>{const who=await identity(req,res);if(!who)return;if(!pilot||who.user.role!=='supervisor'){res.sendStatus(403);return;}res.type('js').send(documentImportScript);}));
   app.post('/staff/content/documents',wrap(async(req,res)=>{
