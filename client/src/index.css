@@ -428,3 +428,6 @@ main:focus-visible { outline:none; }
 .hero-consultant{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--assist-rule);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .hero-consultant>div{flex:1 1 15rem}.hero-consultant h2{font-size:1rem;font-weight:700;line-height:1.6}.hero-consultant p{font-size:.875rem;line-height:1.7;color:var(--assist-muted);margin-top:.3rem;max-width:44ch}
 .hero-consultant-link{color:var(--assist-link);font-weight:700;min-height:3rem;display:inline-flex;gap:.75rem;align-items:center;text-decoration:underline;text-underline-offset:.25em}.hero-consultant-link:focus-visible{outline:3px solid var(--assist-focus);outline-offset:3px}
+/* Repeated card headings use natural line wrapping. Keep balancing for the
+   primary hero headline without repeating the balancing pass across the page. */
+.site-home h2,.site-home h3 { text-wrap: wrap; }

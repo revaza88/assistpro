@@ -10,6 +10,8 @@ import { chatMetrics } from "../chat/telemetry";
 import { StaffAuth, csrf, equal, nonce, type StaffUser } from "./auth";
 import { StaffWork, StaffFault,priorities,completionReasons } from "./service";
 import type {PrivateConsultant} from '../chat/private-pilot';
+import {ContentDocuments} from '../chat/content-documents';
+import {documentView,documentImportScript} from './document-view';
 import {contentView,aiView} from './pilot-view';
 import {
   page,
@@ -38,7 +40,7 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
     throw Error("Staff panel requires PostgreSQL");
   app.locals.testIntakeEnabled = true; // same existing review/form, isolated loopback only
   const auth = new StaffAuth(storage.pool),
-    work = new StaffWork(storage.pool);
+    work = new StaffWork(storage.pool),documents=new ContentDocuments(storage.pool);
   const manifest = JSON.parse(readFileSync("dist/release.json", "utf8"));
   const css = manifest.assets.find((a: { path: string }) =>
     /^\/assets\/index-[A-Za-z0-9_-]+\.css$/.test(a.path),
@@ -211,7 +213,15 @@ export function registerStaffPilot(app: Express, storage: SubmissionStorage,pilo
   app.get('/staff/content',wrap(async(req,res)=>{
     const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role==='operator'){res.sendStatus(403);return;}
     const query=z.object({entry:z.string().max(110).optional(),revision:z.string().uuid().optional(),review:z.enum(['renewal','draft']).optional()}).strict().safeParse(req.query);if(!query.success){res.sendStatus(400);return;}
-    res.type('html').send(page('კონტენტის სამუშაო პროცესი',contentView(await pilot.content.list(query.data.review),who.user,csrf(settings.secret,'session',who.token),query.data.entry,query.data.revision),css,who.user,csrf(settings.secret,'session',who.token)));
+    res.type('html').send(page('კონტენტის სამუშაო პროცესი',contentView(await pilot.content.list(query.data.review),who.user,csrf(settings.secret,'session',who.token),query.data.entry,query.data.revision)+documentView(await documents.list(),who.user,csrf(settings.secret,'session',who.token)),css,who.user,csrf(settings.secret,'session',who.token)));
+  }));
+  app.get('/staff/content-import.js',wrap(async(req,res)=>{const who=await identity(req,res);if(!who)return;if(!pilot||who.user.role!=='supervisor'){res.sendStatus(403);return;}res.type('js').send(documentImportScript);}));
+  app.post('/staff/content/documents',wrap(async(req,res)=>{
+    const who=await identity(req,res);if(!who)return;if(!pilot||who.user.role!=='supervisor'||!stateToken(req,who.token)){res.sendStatus(403);return;}
+    const schema=z.object({_csrf:z.string(),action:z.enum(['create','approve','reject','revoke']),id:z.string().uuid(),title:z.string().max(160).optional(),language:z.enum(['ka','en','ru']).optional(),sourceUrl:z.string().max(1000).optional(),text:z.string().max(16000).optional(),reviewDue:z.string().max(10).optional(),parent:z.string().max(36).optional()}).strict().safeParse(req.body);
+    if(!schema.success){res.sendStatus(400);return;}const {action,id,title,language,sourceUrl,text,reviewDue,parent}=schema.data;
+    if(action==='create'){try{await documents.create(who.user,{id,title,language,sourceUrl,text,reviewDue,...(parent?{parent}:{})});}catch(e){if(e instanceof z.ZodError){res.sendStatus(400);return;}throw e;}}else await documents.act(who.user,id,action);
+    res.redirect(303,'/staff/content');
   }));
   app.post('/staff/content',wrap(async(req,res)=>{
     const who=await identity(req,res);if(!who)return;if(!pilot){res.sendStatus(404);return;}if(who.user.role!=='supervisor'||!stateToken(req,who.token)){res.sendStatus(403);return;}

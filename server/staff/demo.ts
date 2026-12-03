@@ -1,6 +1,7 @@
 export function demoGuide(role: string, id: number) {
+  const navigation='<nav class="staff-links" aria-label="ერთიანი სატესტო გარემო"><a href="/">სატესტო საიტი და AI კონსულტანტი</a><a href="/industries">სფერო და მომსახურებები</a><a href="/calculator">დემო კალკულატორი</a><a href="/contact">სატესტო განაცხადი</a><a href="/staff/requests">სამუშაო რიგი</a>'+ (role==='supervisor'?'<a href="/staff/content">წყაროები და დოკუმენტები</a><a href="/staff/ai">AI-ის სატესტო მართვა</a>':'')+'</nav>';
   if (role === "auditor")
-    return '<p>თქვენი ანგარიში მხოლოდ წაკითხვისთვისაა. განაცხადები და ისტორია იხილეთ <a href="/staff/requests">სამუშაო რიგში</a>; მიღება და დამუშავება ოპერატორს ეკუთვნის.</p>';
+    return navigation+'<p>თქვენი ანგარიში მხოლოდ წაკითხვისთვისაა. განაცხადები და ისტორია იხილეთ <a href="/staff/requests">სამუშაო რიგში</a>; მიღება და დამუშავება ოპერატორს ეკუთვნის.</p>';
   const steps =
     role === "supervisor"
       ? [
@@ -17,5 +18,5 @@ export function demoGuide(role: string, id: number) {
           "აირჩიეთ „დამუშავების დაწყება“, შემდეგ „დასრულება“. ნომერი იგივე უნდა დარჩეს.",
           "შეფასება ჩაწერეთ human-review.json-ში. გასვლა აუქმებს ამ სესიას; შეტყობინება არ იგზავნება.",
         ];
-  return `<p>5–10 წუთიანი დამოუკიდებელი სავარჯიშო. მხოლოდ გამოგონილი ანგარიშები.</p><ol class="staff-history staff-guide">${steps.map((text) => `<li>${text}</li>`).join("")}</ol><p><a class="staff-button" href="/staff/requests/${id}">განაცხადი #${id}</a> <a class="staff-button secondary" href="/staff/requests">სამუშაო რიგი</a></p><p>როლებისთვის გამოიყენეთ განცალკევებული ბრაუზერის პროფილები ან ჩვეულებრივი/ინკოგნიტო ფანჯრები. პაროლები მხოლოდ გენერატორის ლოკალურ private ფაილშია.</p>`;
+  return `${navigation}<p>5–10 წუთიანი დამოუკიდებელი სავარჯიშო. მხოლოდ გამოგონილი ანგარიშები.</p><ol class="staff-history staff-guide">${steps.map((text) => `<li>${text}</li>`).join("")}</ol><p><a class="staff-button" href="/staff/requests/${id}">განაცხადი #${id}</a> <a class="staff-button secondary" href="/staff/requests">სამუშაო რიგი</a></p><p>როლებისთვის გამოიყენეთ განცალკევებული ბრაუზერის პროფილები ან ჩვეულებრივი/ინკოგნიტო ფანჯრები. პაროლები მხოლოდ გენერატორის ლოკალურ private ფაილშია.</p>`;
 }

@@ -44,6 +44,11 @@ export async function grantStaffTest(url: string, role: string) {
   const pool = new Pool({ connectionString: isolatedDatabaseUrl(url) });
   try {
     await pool.query(`GRANT USAGE ON SCHEMA assist_intake TO ${role};
+ GRANT SELECT ON assist_intake.content_documents,assist_intake.content_document_events TO ${role};
+ GRANT INSERT(id,language,title,text,source_url,fingerprint,owner,parent,review_due) ON assist_intake.content_documents TO ${role};
+ GRANT UPDATE(state,reviewer,reviewed_at) ON assist_intake.content_documents TO ${role};
+ GRANT INSERT(document,actor,action) ON assist_intake.content_document_events TO ${role};
+ GRANT USAGE,SELECT ON SEQUENCE assist_intake.content_document_events_id_seq TO ${role};
  GRANT SELECT ON assist_intake.integration_outbox TO ${role};
  GRANT INSERT(id,request_id,event_type,target,event,fingerprint) ON assist_intake.integration_outbox TO ${role};
  GRANT UPDATE(state,attempts,next_attempt,lease,lease_until,receipt,failure) ON assist_intake.integration_outbox TO ${role};

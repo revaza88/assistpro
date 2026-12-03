@@ -699,7 +699,7 @@ export async function staffScenario({
         ["staff_requests", "request_id"],
         ["staff_events", "id"],
         ["migrations", "version"],
-        ['content_revisions','id'],['content_events','id'],['ai_policy','id'],['ai_policy_events','id'],['ai_periods','kind,period'],['ai_runs','id'],['integration_outbox','id'],
+        ['content_revisions','id'],['content_events','id'],['ai_policy','id'],['ai_policy_events','id'],['ai_periods','kind,period'],['ai_runs','id'],['integration_outbox','id'],['content_documents','id'],['content_document_events','id'],
       ]) {
         // Preserve timestamp microseconds too: do not compare JS Date truncations.
         const sql = `SELECT to_jsonb(t) AS row FROM (SELECT * FROM assist_intake.${table} ORDER BY ${order}) t`;
@@ -709,12 +709,12 @@ export async function staffScenario({
         );
       }
       if(privatePilot){
-        for(const seq of ['contacts_id_seq','staff_events_id_seq','content_events_id_seq','ai_policy_events_id_seq'])assert.deepEqual((await restored.query(`SELECT last_value,is_called FROM assist_intake.${seq}`)).rows,(await owner.query(`SELECT last_value,is_called FROM assist_intake.${seq}`)).rows);
+        for(const seq of ['contacts_id_seq','staff_events_id_seq','content_events_id_seq','ai_policy_events_id_seq','content_document_events_id_seq'])assert.deepEqual((await restored.query(`SELECT last_value,is_called FROM assist_intake.${seq}`)).rows,(await owner.query(`SELECT last_value,is_called FROM assist_intake.${seq}`)).rows);
         const ledger=new PilotLedger(restored),policy=await ledger.policy();
         assert.deepEqual(await ledger.summary(),evidence.ledgerBeforeRestore);
         const run=(await restored.query("SELECT id,language FROM assist_intake.ai_runs WHERE model=$1 AND status='settled' ORDER BY created_at DESC LIMIT 1",[policy.model])).rows[0];
         const before=await ledger.summary();assert.equal((await ledger.reserve(run)).replayed,true);assert.deepEqual(await ledger.summary(),before);
-        evidence.ledgerRestore={policyAndPeriodsAndRunCountsMatch:true,sameRunReplayWithoutNewCharge:true,sequencesMatch:true,comparedTables:13};
+        evidence.ledgerRestore={policyAndPeriodsAndRunCountsMatch:true,sameRunReplayWithoutNewCharge:true,sequencesMatch:true,comparedTables:15};
       }
     } finally {
       await restored.end();

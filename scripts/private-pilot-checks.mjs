@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {Pool} from 'pg';
+import {ContentDocuments} from '../server/chat/content-documents.ts';
 import {ContentWork,contentCatalog} from '../server/chat/content-work.ts';
 import {PilotLedger,fixtureReservation} from '../server/chat/pilot-ledger.ts';
 import {PrivateConsultant} from '../server/chat/private-pilot.ts';
@@ -44,6 +45,16 @@ export async function preparePrivatePilot({owner,runtime,url,users}) {
   await owner.query('UPDATE assist_intake.staff_users SET active=false WHERE id=$1',[reviewer.id]);await assert.rejects(content.released('accounting','ka'),/CONTENT_NOT_APPROVED/);await owner.query('UPDATE assist_intake.staff_users SET active=true WHERE id=$1',[reviewer.id]);
   await content.act(editor,d.id,'revoke');await assert.rejects(content.released('accounting','ka'),/CONTENT_NOT_APPROVED/);
   const replacement=draft();await content.create(editor,replacement);await content.act(reviewer,replacement.id,'approve');
+ });
+ await check('Document evidence is immutable, separately reviewed, idempotent and never implicitly published to AI',async()=>{
+  const docs=new ContentDocuments(runtime),d={id:randomUUID(),language:'ka',title:'Synthetic public evidence',text:'სატესტო დოკუმენტი. მომსახურების ფარგლები თანხმდება ინდივიდუალურად.',sourceUrl:'https://assist.ge/services/accounting',reviewDue:due};
+  await assert.rejects(docs.create(operator,d),e=>e.status===403);await assert.rejects(docs.create({...operator,role:'supervisor'},d),e=>e.status===403);
+  const before=await content.released('accounting','ka');await docs.create(editor,d);await docs.create(editor,d);await assert.rejects(docs.create(editor,{...d,text:'Changed'}),e=>e.status===409);
+  await assert.rejects(docs.act(editor,d.id,'approve'),e=>e.status===403);await docs.act(reviewer,d.id,'approve');await docs.act(reviewer,d.id,'approve');assert.deepEqual(await content.released('accounting','ka'),before);
+  assert.equal((await runtime.query("SELECT count(*)::int n FROM assist_intake.content_document_events WHERE document=$1",[d.id])).rows[0].n,2);
+  await docs.act(reviewer,d.id,'revoke');await assert.rejects(docs.act(reviewer,d.id,'approve'),e=>e.status===409);
+  const expired={...d,id:randomUUID(),reviewDue:'2020-01-01',parent:d.id};await docs.create(editor,expired);await assert.rejects(docs.act(reviewer,expired.id,'approve'),e=>e.status===409);
+  for(const sql of ["UPDATE assist_intake.content_documents SET text='changed'","DELETE FROM assist_intake.content_documents","DELETE FROM assist_intake.content_document_events"])await assert.rejects(runtime.query(sql));
  });
  const policy={enabled:true,model:'fixture-v1',dailyMicros:fixtureReservation,monthlyMicros:100000,maxCalls:100};
  await ledger.configure(editor,policy);

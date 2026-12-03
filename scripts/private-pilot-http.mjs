@@ -38,6 +38,15 @@ export async function privatePilotHttp({owner,app,call,js,jb,jr,reviewer,login,b
    await page.goto(app.origin+'/staff/'+route);await page.evaluate(()=>document.fonts.ready);
    for(const width of [1440,768,390,320]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,route+' '+width);if(width===390){await page.evaluate(axe.source);const result=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}));assert.deepEqual(result.violations.map(v=>v.id),[],route+' axe');scans++;}await page.screenshot({path:path.join(dir,`private-${route}-${width}.png`),fullPage:false});}
   }
+  await page.setViewportSize({width:390,height:900});await page.goto(app.origin+'/staff/content');
+  await page.locator('#document-file').setInputFiles({name:'synthetic-public.md',mimeType:'text/markdown',buffer:Buffer.from('სატესტო დოკუმენტი: თანამშრომლობა იწყება საჭიროებების დაზუსტებით.')});
+  await page.waitForFunction(()=>document.getElementById('document-text').value.includes('სატესტო დოკუმენტი'));
+  await page.locator('#document-title').fill('Synthetic browser source');await page.locator('#document-source').fill('https://assist.ge/faq');
+  await page.getByRole('button',{name:'დოკუმენტის განხილვაზე დამატება',exact:true}).click();await page.waitForLoadState('networkidle');
+  const document=(await owner.query("SELECT id,state,text FROM assist_intake.content_documents WHERE title='Synthetic browser source'")).rows[0];assert.ok(document);assert.equal(document.state,'draft');
+  assert.equal((await call(jb,'/staff/content/documents',{_csrf:form._csrf,action:'approve',id:document.id})).status,403);
+  assert.equal((await call(reviewJar,'/staff/content/documents',{_csrf:await token(reviewJar),action:'approve',id:document.id})).status,303);
+  await page.goto(app.origin+'/staff/content');await page.locator('#document-heading').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(dir,'document-upload-390.png')});
   await page.setViewportSize({width:390,height:900});await page.goto(app.origin+'/staff/requests/'+id);await page.getByLabel('პრიორიტეტი',{exact:true}).selectOption('high');await page.getByLabel('ვადა — თბილისის კალენდარული თარიღი',{exact:true}).fill('2026-11-01');
   await page.getByRole('button',{name:'გეგმის შენახვა',exact:true}).click();await page.waitForURL('**/staff/requests/'+id);
   await page.screenshot({path:path.join(dir,'private-plan-390.png'),fullPage:true});
