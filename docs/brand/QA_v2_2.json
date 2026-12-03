@@ -2897,5 +2897,34 @@
       "ui_journeys": 0
     },
     "production_changed": false
+  },
+  "unified_2026_12_03": {
+    "report": "docs/UNIFIED_PILOT_2026_12_03.md",
+    "application_commit": "2d03e71c441b30f938077424029b0a0318a572c7",
+    "application_tree": "7520a08b047dd9b9305d34d389cf9de13c8a2a88",
+    "ci_head": "4813fb56536ed1be5a70a58d7d80a7766dcdda4a",
+    "ci_merge_ref": "8d72096e2eae8433e19c371ab3c649cfc67a8439",
+    "ci_run": 47188667017,
+    "ci_success": true,
+    "unit_total": 211,
+    "unit_pass": 210,
+    "unit_db_group_skip": 1,
+    "pg_pass": 12,
+    "fixture_evaluations": 72,
+    "ui_journeys": 30,
+    "restore_tables": 15,
+    "document_import": "UTF-8 TXT/Markdown only, bounded, independently reviewed, not auto-published to AI",
+    "windows_after": "blocked by observed10–15MB available RAM; not measured",
+    "windows_baseline": {
+      "performance": 76,
+      "tbt_ms": 543,
+      "lcp_ms": 1398.2602,
+      "cls": 0,
+      "status": "FAIL"
+    },
+    "real_provider": false,
+    "real_crm": false,
+    "new_human_acceptance": false,
+    "production_changed": false
   }
 }

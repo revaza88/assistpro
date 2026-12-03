@@ -75,6 +75,7 @@ jobs:
         with:
           name: private-pilot-evidence
           retention-days: 7
+          include-hidden-files: true
           path: |
             .artifacts/postgres-pilot/*/*.png
             .artifacts/postgres-pilot/*/result.json
