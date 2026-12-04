@@ -34,7 +34,9 @@ export class ContentDocuments {
    const state={approve:'approved',reject:'rejected',revoke:'revoked'}[action];
    if(d.state===state){await c.query('COMMIT');return;}
    if((action==='revoke'?d.state!=='approved':d.state!=='draft')||(action==='approve'&&!d.current))throw new StaffFault(409,'მოქმედება ან ვადა არ შეესაბამება დოკუმენტს');
-   await c.query('UPDATE assist_intake.content_documents SET state=$2,reviewer=$3,reviewed_at=clock_timestamp() WHERE id=$1',[id,state,user.id]);await c.query('INSERT INTO assist_intake.content_document_events(document,actor,action) VALUES($1,$2,$3)',[id,user.id,action]);await c.query('COMMIT');
+   // Revocation records its actor in the event; preserve who independently
+   // approved/rejected the evidence and when that original decision occurred.
+   await c.query("UPDATE assist_intake.content_documents SET state=$2,reviewer=CASE WHEN $4='revoke' THEN reviewer ELSE $3 END,reviewed_at=CASE WHEN $4='revoke' THEN reviewed_at ELSE clock_timestamp() END WHERE id=$1",[id,state,user.id,action]);await c.query('INSERT INTO assist_intake.content_document_events(document,actor,action) VALUES($1,$2,$3)',[id,user.id,action]);await c.query('COMMIT');
   }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
  }
 }
