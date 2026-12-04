@@ -2926,5 +2926,21 @@
     "real_crm": false,
     "new_human_acceptance": false,
     "production_changed": false
+  },
+  "final_candidate_2026_12_04": {
+    "summary": "docs/FINAL_CANDIDATE.md",
+    "tested_head": "922bcb65a8ee45cd6661fa87914796443dc6b9a2",
+    "ci": 47190318301,
+    "ci_conclusion": "success",
+    "mobile": {
+      "runs": 3,
+      "performance": 100,
+      "tbt_ms": 0,
+      "lcp_median_ms": 1007.0023,
+      "cls": 0
+    },
+    "local_windows_after": "blocked; retained earlier failures",
+    "production_changed": false,
+    "change_scope": "documentation consolidation only"
   }
 }
