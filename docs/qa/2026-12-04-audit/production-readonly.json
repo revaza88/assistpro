@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-04T03:06:47.226Z",
+  "method": "GET only",
+  "posts": 0,
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "detail": {
+        "robots": "noindex,follow",
+        "intake": "disabled"
+      }
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "detail": {
+        "robots": "noindex,follow",
+        "intake": "disabled"
+      }
+    },
+    {
+      "path": "/api/chat/config",
+      "status": 200,
+      "detail": {
+        "enabled": false,
+        "mode": "disabled"
+      }
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "detail": {
+        "robots": null,
+        "intake": null
+      }
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 503,
+      "detail": {
+        "robots": "noindex",
+        "intake": null
+      }
+    },
+    {
+      "path": "/release.json",
+      "status": 200,
+      "detail": {
+        "commit": null,
+        "tree": null,
+        "dirty": null
+      }
+    }
+  ]
+}

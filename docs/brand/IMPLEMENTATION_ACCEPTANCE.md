@@ -471,3 +471,8 @@ PR #10-ში დამატებულია იმავე staff_requests-�
 ## 2026-12-03 — ერთიანი კერძო preview და დოკუმენტების განხილვა
 
 საჯარო MasterPNG/პალიტრა/სლოგანი/header უცვლელია. დამატებულია დაცული TXT/Markdown evidence queue, დამოუკიდებელი განხილვა/ვადა/ისტორია და preview გზამკვლევი. Home-ის მეორეული სათაურები ბუნებრივად გადაიტანება; hero balancing შენარჩუნებულია. Node24/Linux/Chrome158 CI47188667017:211 tests/72 fixture eval/30 UI journeys/15-table restore/დოკუმენტის რეალური file import/axe/keyboard PASS. Screenshot-ები ახალი რეალური CI browser-იდანაა;Windows-ზე საბოლოო სრული browser/performance გაშვება მეხსიერების უკმარისობამ დაბლოკა და CI-ით არ ჩანაცვლებულა მისი სტატუსი. Windows baseline76/TBT543 FAIL შენარჩუნებულია. სრული მტკიცებულება,მომხმარებლის preview და გაშვების ბარიერები: [UNIFIED_PILOT_2026_12_03.md](../UNIFIED_PILOT_2026_12_03.md).
+
+
+## 2026-12-04 — კოდის/უსაფრთხოების და სრული საჯარო მატრიცის აუდიტი
+
+MasterPNG/სლოგანი/პალიტრა/header უცვლელია. განახლდა2 მოწყვლადი დამოკიდებულება;გამკაცრდა document URL privacy,ფაილის read race,credential-change race,owner revoke და approval attribution/expiry.214 tests(213pass,ერთი DB skip),ცალკეPG12/12,72fixture,30UIjourney,15-table restore,45საჯარო გვერდი×4სიგანე/45axe scan/Notoფაქტობრივიfont/0JSerror,SEO45/84,Node24actualstaging/strictidentity PASS. Head3859847-ის CI47258205053 წარმატებულია;სამივეmobile100/TBT0/CLS0,LCPმედიანა956.6214ms. Windows-after/ფიზიკური მოწყობილობა/ადამიანისახალიUAT/რეალურიCRM/IdP/ჰოსტინგისprovenanceღიაა. სრული რეესტრი და მტკიცებულება: [AUDIT_2026_12_04.md](../AUDIT_2026_12_04.md). საჯარო ცვლილება არ შესრულებულა.

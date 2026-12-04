@@ -1,0 +1,33 @@
+{
+  "ci": 47258205053,
+  "head": "3859847d15be924f0ae66041501b79d5c7dc10e7",
+  "runs": [
+    {
+      "performance": 100,
+      "tbt": 0,
+      "lcp": 971.8087,
+      "cls": 0,
+      "lighthouse": "13.6.0"
+    },
+    {
+      "performance": 100,
+      "tbt": 0,
+      "lcp": 956.6214,
+      "cls": 0,
+      "lighthouse": "13.6.0"
+    },
+    {
+      "performance": 100,
+      "tbt": 0,
+      "lcp": 910.1016,
+      "cls": 0,
+      "lighthouse": "13.6.0"
+    }
+  ],
+  "median": {
+    "performance": 100,
+    "tbt": 0,
+    "lcp": 956.6214,
+    "cls": 0
+  }
+}

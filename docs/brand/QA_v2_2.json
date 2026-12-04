@@ -2942,5 +2942,46 @@
     "local_windows_after": "blocked; retained earlier failures",
     "production_changed": false,
     "change_scope": "documentation consolidation only"
+  },
+  "audit_2026_12_04": {
+    "report": "docs/AUDIT_2026_12_04.md",
+    "head": "3859847d15be924f0ae66041501b79d5c7dc10e7",
+    "runtime": "9c770c2f1ee44c8f69455c8798b5bcf5e4b2e69f",
+    "ci": 47258205053,
+    "ci_conclusion": "success",
+    "unit_total": 214,
+    "unit_pass": 213,
+    "unit_db_group_skip": 1,
+    "postgres_core_pass": 12,
+    "fixture_evaluations": 72,
+    "full_ui_journeys": 30,
+    "public_routes": 45,
+    "layout_checks": 180,
+    "public_axe_scans": 45,
+    "public_axe_violations": 0,
+    "js_console_errors": 0,
+    "external_browser_requests": 0,
+    "restore_tables": 15,
+    "dependency_advisories_before": {
+      "critical": 1,
+      "moderate": 1,
+      "packages": 2
+    },
+    "dependency_advisories_after": 0,
+    "mobile": {
+      "performance": 100,
+      "tbt_ms": 0,
+      "lcp_median_ms": 956.6214,
+      "cls": 0,
+      "runs": 3
+    },
+    "production_get_only": true,
+    "production_posts": 0,
+    "production_release_provenance": "null fields; open",
+    "windows_after": "not closed",
+    "new_human_uat": false,
+    "real_model": false,
+    "real_crm": false,
+    "production_changed": false
   }
 }
