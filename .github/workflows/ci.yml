@@ -73,6 +73,29 @@ jobs:
           export NODE_PATH="$PWD/.artifacts/browser-runtime/node_modules"
           export BROWSER_EXECUTABLE="$(command -v google-chrome)"
           npm run qa:postgres -- --staff --private-pilot --integrations
+      - name: Audit all public routes, fonts, responsive layout, accessibility and SEO
+        env:
+          NODE_ENV: production
+          HOST: 127.0.0.1
+          PORT: '5393'
+          CORS_ORIGIN: http://127.0.0.1:5393
+          SITE_URL: https://assist.ge
+          STAFF_PILOT_MODE: disabled
+          AI_PILOT_MODE: disabled
+          INTEGRATION_MODE: disabled
+          SUBMISSION_STORAGE: file
+        run: |
+          node dist/index.js > .artifacts/public-audit-server.log 2>&1 &
+          audit_pid=$!
+          trap 'kill "$audit_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5393/health >/dev/null; then break; fi
+            sleep 0.25
+          done
+          export NODE_PATH="$PWD/.artifacts/browser-runtime/node_modules"
+          export BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          node --import tsx scripts/public-route-audit.mjs http://127.0.0.1:5393
+          npm run audit:seo -- http://127.0.0.1:5393 https://assist.ge --output=.artifacts/public-route-audit/seo.json
       - name: Preserve synthetic screenshots and verification reports only
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -86,6 +109,8 @@ jobs:
             .artifacts/postgres-pilot/*/client-journeys.json
             .lighthouseci/lhr-*.json
             .artifacts/dependency-audit.json
+            .artifacts/public-route-audit/*.json
+            .artifacts/public-route-audit/*.png
           if-no-files-found: error
       - name: Interactive demo timeout and cleanup smoke
         run: npm run demo:staff -- --demo-seconds=2
