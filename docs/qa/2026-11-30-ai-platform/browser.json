@@ -1,0 +1,1385 @@
+{
+  "label": "after",
+  "sourceRelease": {
+    "schema_version": 1,
+    "commit": "c342e1bb57ec042d650386143e2bf8b05b700713",
+    "tree": "21973706bb1326c50fc7c6972da775724935e3ff",
+    "dirty": false,
+    "built_at": "2026-11-30T03:58:36.722Z",
+    "assets": [
+      {
+        "path": "/assets/calculator-context-BwH5ppIJ.js",
+        "sha256": "bae08c0088b96bb3d4031f5241e91c8036a2297f9c034fc3eecf551f7bd83cf1",
+        "bytes": 26479
+      },
+      {
+        "path": "/assets/createLucideIcon-CxNr_4aI.js",
+        "sha256": "f490bae87a094c0b428d03f7804245bb6da13b6162ead7e937b5465d1e6d9fd8",
+        "bytes": 886
+      },
+      {
+        "path": "/assets/footer-Bv24I_JC.js",
+        "sha256": "0f531ed032244414a1f039dc8922e954760fc690c2fc8f2c8a4d08f14c6c5618",
+        "bytes": 32548
+      },
+      {
+        "path": "/assets/index-CtWse_lo.js",
+        "sha256": "beec46da490a52c83ca0653a7c1b9293e7bcf1917e915b10e9e5ca8a92343fd6",
+        "bytes": 276485
+      },
+      {
+        "path": "/assets/index-PzOofu6U.css",
+        "sha256": "c3bad916971ebdd18831bd0f676c760a5d81a7af19944367db47a461ffd66f0f",
+        "bytes": 52747
+      },
+      {
+        "path": "/assets/jsx-runtime-Dn_YclF2.js",
+        "sha256": "69d8d9b5752d3eea0762c1d71123a64791e4fb7196449a9d772feae1eb0a43b4",
+        "bytes": 7968
+      },
+      {
+        "path": "/assets/seo-DUcQb6jB.js",
+        "sha256": "225b6f42b6adca2bca58326f4dbe5c61d34d038ebf1452cf0307534b815639e4",
+        "bytes": 16448
+      },
+      {
+        "path": "/assets/users-round-9pUGr_--.js",
+        "sha256": "230b38c9e118de7370712d0dade37f2cd8f95c4d620ea24fdd83852addb6c7cd",
+        "bytes": 1929
+      },
+      {
+        "path": "/theme-init.js",
+        "sha256": "6e510fb292b20ad381aa74cfb032118c5efe1f785e4812721a8bd0f5c8400b41",
+        "bytes": 390
+      }
+    ]
+  },
+  "browser": "158.0.8127.88",
+  "physicalDevice": false,
+  "externalRequests": 0,
+  "pages": [
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/",
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/services",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/services",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/services",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/services",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/services/accounting",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/services/accounting",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/services/accounting",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/services/accounting",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/services/tax",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/services/tax",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/services/tax",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/services/tax",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/services/audit",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/services/audit",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/services/audit",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/services/audit",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/services/legal",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/services/legal",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/services/legal",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/services/legal",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/services/business",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/services/business",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/services/business",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/services/business",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/services/hr",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/services/hr",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/services/hr",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/services/hr",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/faq",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/faq",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/faq",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/faq",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/calculator",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/calculator",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/calculator",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/calculator",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/contact",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/contact",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/contact",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/contact",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/about",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/about",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/about",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/about",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/team",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/team",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/team",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/team",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/career",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/career",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/career",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/career",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 320,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "path": "/industries",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "path": "/industries",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "path": "/industries",
+      "axeRun": true,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "path": "/industries",
+      "axeRun": false,
+      "violations": []
+    }
+  ],
+  "chat": [
+    {
+      "lang": "ka",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "lang": "ka",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "scriptsBeforeChat": [
+    "theme-init.js",
+    "seo-DUcQb6jB.js",
+    "jsx-runtime-Dn_YclF2.js",
+    "calculator-context-BwH5ppIJ.js",
+    "createLucideIcon-CxNr_4aI.js",
+    "users-round-9pUGr_--.js",
+    "footer-Bv24I_JC.js",
+    "index-CtWse_lo.js",
+    "en-C9K68unw.js",
+    "ru-Duxy22p9.js"
+  ],
+  "passed": true
+}

@@ -1,0 +1,5 @@
+
+> assistpro@1.0.0 qa:content
+> node --import tsx scripts/content-workbench-qa.ts
+
+{"passed":true,"cases":72,"externalCalls":0,"cost":0,"humanLanguageReview":"pending","evidenceDirectory":"D:\\Assist\\assist-release-main-20261121\\.artifacts\\content-workbench\\run-FxMlPd","publicPublication":false}

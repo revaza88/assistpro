@@ -1,3 +1,12 @@
+# Final private acceptance — 2026-12-04
+
+Frozen runtime `5d6e6dfd72493c4cd5bbf264314a49034a706196`; CI47262313454 succeeded.
+The exact checked `dist/` artifact is retained for 30 days and served locally with Node24.
+See [current acceptance/release/rollback/env checklist](ACCEPTANCE_RELEASE_2026_12_04.md).
+Read-only production verification still shows Node20.19.5 and null commit/tree/dirty;
+production provenance is NOT resolved. No merge, deployment or live setting change occurred.
+Historical records below remain separate from this candidate.
+
 # Current infrastructure — 2026-11-27
 
 The user authorized infrastructure provisioning on the existing Dokploy `assist.ge`

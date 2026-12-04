@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-11-29T08:57:34.836Z",
+  "sourceCommit": "6ec73ab318c2608567c833e8921e08b8781b7294",
+  "image": "postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+  "apiOnly": false,
+  "realModel": false,
+  "realEmployee": false,
+  "externalNotifications": 0,
+  "externalBrowserRequests": 0,
+  "productionTouched": false,
+  "checks": [
+    "Versioned migration applies once; second invocation preserves schema; mismatched checksum is rejected",
+    "KA mobile simulation → reviewed summary → existing form → PostgreSQL; lost 201, retry/double-click; no POST before consent; no contact data to AI; KA/EN/RU form and 320px/200% reflow",
+    "Assigned synthetic staff API 401/403 isolation; 409 conflict; real app restart and DB stop/start; populated dump restored with exact row/migration/sequence match; same-key replay after restore; disabled intake writes nothing"
+  ],
+  "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "postgresTestsPassed": true,
+  "browser": "158.0.8127.88",
+  "requestId": 1,
+  "countAfterRetry": 1,
+  "staffLookup": {
+    "id": 1,
+    "createdAt": "2026-11-29T08:57:43.754Z",
+    "services": [
+      "bookkeeping"
+    ],
+    "assignee": "qa-responsible",
+    "syntheticRoleOnly": true
+  },
+  "testAcceptance": {
+    "requestId": 1,
+    "actor": "qa-responsible",
+    "acceptedAt": "2026-11-29T08:57:48.345Z",
+    "syntheticRoleOnly": true
+  },
+  "appRestartPreserved": true,
+  "newIntentId": 6,
+  "outageRecovered": true,
+  "countBeforeBackup": 2,
+  "careerId": 1,
+  "backupSha256": "8b8787e4a4c252b23029b740ee69ca1ad76213aab5df7caa8d85114d9017e83a",
+  "restoredDataMatches": true,
+  "restoredReplayId": 1,
+  "disabledWrites": 0,
+  "releaseAudit": {
+    "origin": "http://127.0.0.1:63383",
+    "commit": "6ec73ab318c2608567c833e8921e08b8781b7294",
+    "tree": "d9826ad9a70b131c31304f2216dd3868e29ed1e0",
+    "verified_assets": 8
+  },
+  "passed": true
+}

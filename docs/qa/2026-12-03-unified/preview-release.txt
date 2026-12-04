@@ -1,0 +1,10 @@
+
+> assistpro@1.0.0 audit:release
+> node scripts/audit-release.mjs http://127.0.0.1:52811 2d03e71c441b30f938077424029b0a0318a572c7
+
+{
+  "origin": "http://127.0.0.1:52811",
+  "commit": "2d03e71c441b30f938077424029b0a0318a572c7",
+  "tree": "7520a08b047dd9b9305d34d389cf9de13c8a2a88",
+  "verified_assets": 11
+}

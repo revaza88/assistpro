@@ -1,0 +1,23 @@
+{
+  "source_commit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
+  "run_id": 46405704569,
+  "job_id": 141803362087,
+  "url": "https://github.com/revaza88/assistpro/actions/runs/46405704569",
+  "conclusion": "success",
+  "node": "24",
+  "temporary_pr_merge_ref": true,
+  "merged_main": false,
+  "exact_lighthouse_metrics": "not emitted; unchanged three-run median assertions passed",
+  "log_excerpt": [
+    "2026-11-30T11:03:31.6616881Z   node-version: 24",
+    "2026-11-30T11:03:58.3612552Z ℹ tests 167",
+    "2026-11-30T11:03:58.3613442Z ℹ pass 166",
+    "2026-11-30T11:03:58.3613932Z ℹ fail 0",
+    "2026-11-30T11:03:58.3614861Z ℹ skipped 1",
+    "2026-11-30T11:04:03.8747907Z Running Lighthouse 3 time(s) on http://127.0.0.1:5392/",
+    "2026-11-30T11:04:38.0519296Z Checking assertions against 1 URL(s), 3 total run(s)",
+    "2026-11-30T11:04:38.0521197Z All results processed!",
+    "2026-11-30T11:04:57.6937902Z       \"sourceRecords\": 27,",
+    "2026-11-30T11:04:57.6938449Z       \"catalogRecords\": 108,"
+  ]
+}

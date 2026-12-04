@@ -1,4 +1,14 @@
+# Closed staff-workspace continuation — 2026-11-29
+
+See [the individual synthetic staff pilot](STAFF_WORKSPACE_PILOT.md) and
+[new QA evidence](STAFF_WORKSPACE_QA_2026_11_29.md). Existing simulation and reviewed
+short-summary/form handoff are reused. New KA20/EN8/RU8 evaluations add explicit
+source/price/guarantee/refusal coverage; no real model, provider key, production
+staff account, notification or public intake has been activated.
+
 # „ჰკითხე ასისტს“ — დახურული პილოტი
+
+29 ნოემბერი 2026: [PostgreSQL-ის იზოლირებული ახალი შემოწმება](POSTGRES_QA_2026_11_29.md) ეფუძნება PR #9-ს; არსებული სიმულაცია/ფორმა შენარჩუნებულია. მოქმედი ბაზა და საჯარო ჩატი/მიღება არ ჩართულა. FileStorage-ის 22 ნოემბრის ადამიანის დასტური ახალ PostgreSQL სამუშაო რიგში მიღებად არ ითვლება. [შემდგომი გეგმა და მიგრაციის runbook](POSTGRES_PILOT.md).
 
 მიმდინარე გაგრძელება, 2026-11-21: PR #7 უკვე გაერთიანებულია; ახალი სამუშაო ეფუძნება main `b04f97aa390fa949ad5d638b6124a81e2831e627`-ს. ქვემოთ main `67f665f` და merge-ის აკრძალვა ისტორიული ეტაპის კონტექსტია. საჯარო ჩატი/მიღება/ინდექსაცია/შეტყობინებები ამ გაგრძელებით არ გააქტიურებულა. [შინაარსის თანმიმდევრულობის შემოწმება](CONTENT_CONSISTENCY_QA_2026_11_21.md) განასხვავებს უკვე შესწორებულ მომსახურების გვერდსა და დარჩენილ about/legacy ფორმულირებებს. ჰოსტინგის წვდომის ძიება მომხმარებლის მითითებით გადადებულია; release metadata მოგვარებულად არ ითვლება.
 

@@ -1,0 +1,16 @@
+{
+  "controlledHttpFixtures": true,
+  "realModel": false,
+  "intakePosts": 0,
+  "externalRequests": 0,
+  "mailActions": 0,
+  "calls": 3,
+  "passed": true,
+  "checks": [
+    "No chat code before user click",
+    "Stop pending response;503 retry; valid approved reply",
+    "Tab/Shift+Tab containment; Escape/focus return",
+    "Two services survive calculator; editable email draft; no mail click or contact POST",
+    "320px/200% reflow"
+  ]
+}

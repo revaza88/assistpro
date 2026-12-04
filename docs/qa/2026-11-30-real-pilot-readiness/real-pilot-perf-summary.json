@@ -1,0 +1,116 @@
+{
+  "baselineCommit": "8fc659845a8b2358f6697d22b4a71d217090a5ca",
+  "newCommit": "2f6ea83b068b0e7c0ca9a292de7f4433d6a353c7",
+  "conditions": "Alternating 8fc6598 and2f6ea83;3 cold simulated mobile runs each; same Chrome158/Node26 host; all modes disabled; no thresholds changed",
+  "simulation": "Lighthouse simulated mobile; alternating 3 cold runs per version; no concurrent build/QA",
+  "targets": {
+    "performance": 0.95,
+    "tbt": 200,
+    "lcp": 2500,
+    "cls": 0.1
+  },
+  "physicalPhone": false,
+  "fieldINP": null,
+  "versions": {
+    "base": {
+      "runs": [
+        {
+          "label": "base",
+          "round": 1,
+          "performance": 1,
+          "tbt": 43.5,
+          "lcp": 1022.3041000000001,
+          "cls": 0,
+          "benchmark": 2563,
+          "initialScriptTransfer": 125394,
+          "mainThread": 1198.768000000001,
+          "scriptBootup": 166.27200000000022
+        },
+        {
+          "label": "base",
+          "round": 2,
+          "performance": 0.83,
+          "tbt": 187,
+          "lcp": 4221.3829,
+          "cls": 0,
+          "benchmark": 2520.5,
+          "initialScriptTransfer": 125394,
+          "mainThread": 1836.0039999999992,
+          "scriptBootup": 295.2120000000001
+        },
+        {
+          "label": "base",
+          "round": 3,
+          "performance": 1,
+          "tbt": 36.5,
+          "lcp": 982.0859,
+          "cls": 0,
+          "benchmark": 2376,
+          "initialScriptTransfer": 125394,
+          "mainThread": 837.2600000000003,
+          "scriptBootup": 139.95200000000017
+        }
+      ],
+      "medians": {
+        "performance": 1,
+        "tbt": 43.5,
+        "lcp": 1022.3041000000001,
+        "cls": 0,
+        "initialScriptTransfer": 125394,
+        "mainThread": 1198.768000000001,
+        "scriptBootup": 166.27200000000022
+      }
+    },
+    "new": {
+      "runs": [
+        {
+          "label": "new",
+          "round": 1,
+          "performance": 1,
+          "tbt": 77,
+          "lcp": 986.7903000000001,
+          "cls": 0,
+          "benchmark": 2709,
+          "initialScriptTransfer": 120092,
+          "mainThread": 1103.8720000000003,
+          "scriptBootup": 160.34800000000016
+        },
+        {
+          "label": "new",
+          "round": 2,
+          "performance": 0.99,
+          "tbt": 138.37275,
+          "lcp": 1041.2545,
+          "cls": 0,
+          "benchmark": 2646.5,
+          "initialScriptTransfer": 120092,
+          "mainThread": 1884.520000000001,
+          "scriptBootup": 322.84400000000005
+        },
+        {
+          "label": "new",
+          "round": 3,
+          "performance": 1,
+          "tbt": 29,
+          "lcp": 991.719,
+          "cls": 0,
+          "benchmark": 2692.5,
+          "initialScriptTransfer": 120092,
+          "mainThread": 830.5720000000008,
+          "scriptBootup": 139.9360000000002
+        }
+      ],
+      "medians": {
+        "performance": 1,
+        "tbt": 77,
+        "lcp": 991.719,
+        "cls": 0,
+        "initialScriptTransfer": 120092,
+        "mainThread": 1103.8720000000003,
+        "scriptBootup": 160.34800000000016
+      }
+    }
+  },
+  "targetsPassed": true,
+  "causalLimit": "Current baseline also passes (TBT43.5ms); do not attribute historical239.43ms difference solely to code. Initial JS reduction measured, not a same-run TBT improvement."
+}

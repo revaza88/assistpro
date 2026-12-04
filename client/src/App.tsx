@@ -1,8 +1,8 @@
 import { Switch, Route, useLocation } from "wouter";
-import { lazy, Suspense, useEffect, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
 import SeoHead from './components/SeoHead';
 import Home from "@/pages/home";
-const AssistChat = lazy(() => import('@/components/AssistChat'));
+import ChatHost from './components/ChatHost';
 // Animation code is needed by detail pages, not the initial home/calculator path.
 const animatedPage = (load: () => Promise<{ default: ComponentType }>) => lazy(async () => {
   const [{ default: Page }, { default: Frame }] = await Promise.all([load(), import('@/components/MotionPage')]);
@@ -27,7 +27,12 @@ const HRServices = animatedPage(() => import('@/pages/services/hr'));
 
 function RouteFocus() {
   const [location] = useLocation();
+  const first = useRef(true);
   useEffect(() => {
+    document.documentElement.dataset.appReady = 'true';
+    // Native document navigation already puts users at the beginning. Do not
+    // steal initial focus or force a synchronous whole-page layout on hydration.
+    if (first.current) { first.current=false; return; }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.getElementById('main-content')?.focus({ preventScroll: true });
   }, [location]);
@@ -62,7 +67,7 @@ function App() {
     <InquiryDraftProvider>
       <Suspense fallback={<p role="status" className="p-8 text-center">იტვირთება… / Loading…</p>}>
         <SeoHead /><Router /><RouteFocus />
-        <Suspense fallback={null}><AssistChat /></Suspense>
+        <ChatHost />
       </Suspense>
     </InquiryDraftProvider>
   );

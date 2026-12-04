@@ -1,0 +1,118 @@
+{
+  "checkedAt": "2026-11-30T03:59:57.555Z",
+  "sourceCommit": "c342e1bb57ec042d650386143e2bf8b05b700713",
+  "image": "postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+  "apiOnly": false,
+  "realModel": false,
+  "realEmployee": false,
+  "externalNotifications": 0,
+  "externalBrowserRequests": 0,
+  "productionTouched": false,
+  "checks": [
+    "Versioned migration applies once; second invocation preserves schema; mismatched checksum is rejected",
+    "KA mobile simulation → reviewed summary → existing form → PostgreSQL; lost 201, retry/double-click; no POST before consent; no contact data to AI; KA/EN/RU form and 320px/200% reflow",
+    "Assigned synthetic staff API 401/403 isolation; 409 conflict; real app restart and DB stop/start; populated dump restored with exact row/migration/sequence match; same-key replay after restore; disabled intake writes nothing"
+  ],
+  "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "postgresTestsPassed": true,
+  "browser": "158.0.8127.88",
+  "requestId": 1,
+  "countAfterRetry": 1,
+  "staffLookup": {
+    "id": 1,
+    "createdAt": "2026-11-30T04:00:18.502Z",
+    "services": [
+      "bookkeeping"
+    ],
+    "assignee": "qa-responsible",
+    "syntheticRoleOnly": true
+  },
+  "testAcceptance": {
+    "requestId": 1,
+    "actor": "qa-responsible",
+    "acceptedAt": "2026-11-30T04:00:32.505Z",
+    "syntheticRoleOnly": true
+  },
+  "appRestartPreserved": true,
+  "newIntentId": 6,
+  "outageRecovered": true,
+  "countBeforeBackup": 2,
+  "careerId": 1,
+  "backupSha256": "9379740e3569841f01674c113464ba4712e84166a1d7e4ac688ecf7119add424",
+  "restoredDataMatches": true,
+  "restoredReplayId": 1,
+  "disabledWrites": 0,
+  "releaseAudit": {
+    "origin": "http://127.0.0.1:63405",
+    "commit": "c342e1bb57ec042d650386143e2bf8b05b700713",
+    "tree": "21973706bb1326c50fc7c6972da775724935e3ff",
+    "verified_assets": 9
+  },
+  "staffPilot": {
+    "syntheticAccounts": 4,
+    "realEmployee": false,
+    "realModel": false,
+    "externalNotifications": 0,
+    "checks": [
+      "Separate operator identities and supervisor reassignment; other operator 404; auditor read-only403",
+      "Origin/CSRF/forwarded-host guards; escaped summary; legacy bearer absent",
+      "Concurrent/replayed actions have five immutable events; stale version409; no skipped state",
+      "Runtime cannot modify roles/passwords/history; disabled assignee rolls back contact",
+      "Session survives restart; disabled account rejected; logout revokes session",
+      "Lost successful response replay; content conflict409; intentional second request distinct",
+      "Populated staff backup/restore exact six-table match; disabled panel404/intake503",
+      "No passwords, session secrets, cookies or submitted contact/summary in app logs"
+    ],
+    "visitorJourney": "KA 390px simulation → editable reviewed summary → existing form → PostgreSQL → individual staff account",
+    "requestId": 1,
+    "browser": {
+      "version": "158.0.8127.88",
+      "mode": "production",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "text200PercentAt320": true,
+      "keyboardEnter": true,
+      "physicalDevice": false
+    },
+    "backupSha256": "e7418ccd4284d28f6af24d1b8a4fd6c999a8ececca8bd7ba0ee9487316af87f5",
+    "countAfterRetryAndRestart": 1,
+    "totalWithIndependentIntent": 2,
+    "status": "done",
+    "history": [
+      {
+        "version": 1,
+        "action": "created",
+        "at": "2026-11-30T04:00:56.428Z"
+      },
+      {
+        "version": 2,
+        "action": "assign",
+        "at": "2026-11-30T04:00:59.448Z"
+      },
+      {
+        "version": 3,
+        "action": "accept",
+        "at": "2026-11-30T04:00:59.532Z"
+      },
+      {
+        "version": 4,
+        "action": "process",
+        "at": "2026-11-30T04:00:59.744Z"
+      },
+      {
+        "version": 5,
+        "action": "complete",
+        "at": "2026-11-30T04:01:11.840Z"
+      }
+    ],
+    "assignee": "სატესტო ოპერატორი B",
+    "receivedAt": "2026-11-30T04:00:56.393Z",
+    "restoredTablesExactlyMatch": true,
+    "passed": true
+  },
+  "passed": true
+}

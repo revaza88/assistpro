@@ -1,0 +1,23 @@
+{
+  "head": "be7b8f71f0b59776f10c230418a920f1f6a43624",
+  "run": 46838230476,
+  "url": "https://github.com/revaza88/assistpro/actions/runs/46838230476",
+  "job": 143311886225,
+  "conclusion": "success",
+  "node": "24",
+  "steps": [
+    "check",
+    "209 tests",
+    "72 fixture evaluations",
+    "build",
+    "unchanged mobile Lighthouse median gates",
+    "PostgreSQL17 and30 API journeys",
+    "backup restore",
+    "demo cleanup",
+    "Node24 staging and strict HTTP identity",
+    "negative SHA",
+    "clean build identity"
+  ],
+  "uiJourneys": 0,
+  "realCRM": false
+}

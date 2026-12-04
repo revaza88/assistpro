@@ -1,0 +1,158 @@
+{
+  "origin": "http://127.0.0.1:60257",
+  "conditions": "local production build; Chrome; Lighthouse simulated mobile/desktop; median of3",
+  "fieldINP": null,
+  "targets": {
+    "performance": 0.95,
+    "tbt": 200,
+    "lcp": 2500,
+    "cls": 0.1
+  },
+  "failures": [],
+  "results": [
+    {
+      "mode": "mobile",
+      "runs": [
+        {
+          "mode": "mobile",
+          "lighthouse": "13.6.0",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "throttling": {
+            "rttMs": 150,
+            "throughputKbps": 1638.4,
+            "requestLatencyMs": 562.5,
+            "downloadThroughputKbps": 1474.5600000000002,
+            "uploadThroughputKbps": 675,
+            "cpuSlowdownMultiplier": 4
+          },
+          "performance": 0.76,
+          "lcp": 933.4566,
+          "cls": 0,
+          "tbt": 1252.7716999999998,
+          "scriptTransferBytes": 117321,
+          "seo": 0.66,
+          "accessibility": 1
+        },
+        {
+          "mode": "mobile",
+          "lighthouse": "13.6.0",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "throttling": {
+            "rttMs": 150,
+            "throughputKbps": 1638.4,
+            "requestLatencyMs": 562.5,
+            "downloadThroughputKbps": 1474.5600000000002,
+            "uploadThroughputKbps": 675,
+            "cpuSlowdownMultiplier": 4
+          },
+          "performance": 0.72,
+          "lcp": 4242.3112,
+          "cls": 0,
+          "tbt": 543,
+          "scriptTransferBytes": 117321,
+          "seo": 0.66,
+          "accessibility": 1
+        },
+        {
+          "mode": "mobile",
+          "lighthouse": "13.6.0",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "throttling": {
+            "rttMs": 150,
+            "throughputKbps": 1638.4,
+            "requestLatencyMs": 562.5,
+            "downloadThroughputKbps": 1474.5600000000002,
+            "uploadThroughputKbps": 675,
+            "cpuSlowdownMultiplier": 4
+          },
+          "performance": 0.98,
+          "lcp": 1398.2602000000002,
+          "cls": 0,
+          "tbt": 129.5,
+          "scriptTransferBytes": 117321,
+          "seo": 0.66,
+          "accessibility": 1
+        }
+      ],
+      "median": {
+        "performance": 0.76,
+        "lcp": 1398.2602000000002,
+        "cls": 0,
+        "tbt": 543,
+        "scriptTransferBytes": 117321
+      }
+    },
+    {
+      "mode": "desktop",
+      "runs": [
+        {
+          "mode": "desktop",
+          "lighthouse": "13.6.0",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "throttling": {
+            "rttMs": 40,
+            "throughputKbps": 10240,
+            "requestLatencyMs": 0,
+            "downloadThroughputKbps": 0,
+            "uploadThroughputKbps": 0,
+            "cpuSlowdownMultiplier": 1
+          },
+          "performance": 0.99,
+          "lcp": 940.8526999999999,
+          "cls": 0,
+          "tbt": 65.99999999999994,
+          "scriptTransferBytes": 117321,
+          "seo": 0.66,
+          "accessibility": 1
+        },
+        {
+          "mode": "desktop",
+          "lighthouse": "13.6.0",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "throttling": {
+            "rttMs": 40,
+            "throughputKbps": 10240,
+            "requestLatencyMs": 0,
+            "downloadThroughputKbps": 0,
+            "uploadThroughputKbps": 0,
+            "cpuSlowdownMultiplier": 1
+          },
+          "performance": 1,
+          "lcp": 351.5046,
+          "cls": 0,
+          "tbt": 0,
+          "scriptTransferBytes": 117321,
+          "seo": 0.66,
+          "accessibility": 1
+        },
+        {
+          "mode": "desktop",
+          "lighthouse": "13.6.0",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+          "throttling": {
+            "rttMs": 40,
+            "throughputKbps": 10240,
+            "requestLatencyMs": 0,
+            "downloadThroughputKbps": 0,
+            "uploadThroughputKbps": 0,
+            "cpuSlowdownMultiplier": 1
+          },
+          "performance": 1,
+          "lcp": 353.95619999999997,
+          "cls": 0,
+          "tbt": 18,
+          "scriptTransferBytes": 117321,
+          "seo": 0.66,
+          "accessibility": 1
+        }
+      ],
+      "median": {
+        "performance": 1,
+        "lcp": 353.95619999999997,
+        "cls": 0,
+        "tbt": 18,
+        "scriptTransferBytes": 117321
+      }
+    }
+  ]
+}

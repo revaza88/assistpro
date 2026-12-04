@@ -1,0 +1,116 @@
+{
+  "baselineCommit": "8fc659845a8b2358f6697d22b4a71d217090a5ca",
+  "newCommit": "ebc3c9bedd03143fab2f0009d73f3ff48362a852",
+  "conditions": "Alternating 8fc6598 andebc3c9b;3 cold simulated mobile runs each; same Chrome158/Node26 host; all modes disabled; no thresholds changed",
+  "simulation": "Alternating3 cold runs each; no simultaneous build/QA",
+  "targets": {
+    "performance": 0.95,
+    "tbt": 200,
+    "lcp": 2500,
+    "cls": 0.1
+  },
+  "physicalPhone": false,
+  "fieldINP": null,
+  "versions": {
+    "base": {
+      "runs": [
+        {
+          "label": "base",
+          "round": 1,
+          "performance": 0.94,
+          "tbt": 277.1272999999999,
+          "lcp": 976.7454,
+          "cls": 0,
+          "benchmark": 2205,
+          "initialScriptTransfer": 125394,
+          "mainThread": 2033.231999999999,
+          "scriptBootup": 317.3440000000002
+        },
+        {
+          "label": "base",
+          "round": 2,
+          "performance": 0.95,
+          "tbt": 260.6644000000001,
+          "lcp": 1014.6712,
+          "cls": 0,
+          "benchmark": 2651,
+          "initialScriptTransfer": 125394,
+          "mainThread": 1656.6559999999988,
+          "scriptBootup": 239.88000000000008
+        },
+        {
+          "label": "base",
+          "round": 3,
+          "performance": 0.93,
+          "tbt": 324.18190000000004,
+          "lcp": 938.6361999999999,
+          "cls": 0,
+          "benchmark": 1850.5,
+          "initialScriptTransfer": 125394,
+          "mainThread": 2240.0160000000014,
+          "scriptBootup": 368.91600000000005
+        }
+      ],
+      "medians": {
+        "performance": 0.94,
+        "tbt": 277.1272999999999,
+        "lcp": 976.7454,
+        "cls": 0,
+        "initialScriptTransfer": 125394,
+        "mainThread": 2033.231999999999,
+        "scriptBootup": 317.3440000000002
+      }
+    },
+    "new": {
+      "runs": [
+        {
+          "label": "new",
+          "round": 1,
+          "performance": 0.93,
+          "tbt": 302.5,
+          "lcp": 929.2284,
+          "cls": 0,
+          "benchmark": 2519.5,
+          "initialScriptTransfer": 117311,
+          "mainThread": 2131.4360000000015,
+          "scriptBootup": 412.59999999999974
+        },
+        {
+          "label": "new",
+          "round": 2,
+          "performance": 1,
+          "tbt": 30,
+          "lcp": 982.1777999999999,
+          "cls": 0,
+          "benchmark": 2453.5,
+          "initialScriptTransfer": 117311,
+          "mainThread": 856.1,
+          "scriptBootup": 152.0640000000001
+        },
+        {
+          "label": "new",
+          "round": 3,
+          "performance": 1,
+          "tbt": 32,
+          "lcp": 979.9324999999999,
+          "cls": 0,
+          "benchmark": 2685,
+          "initialScriptTransfer": 117311,
+          "mainThread": 962.0880000000004,
+          "scriptBootup": 159.52000000000015
+        }
+      ],
+      "medians": {
+        "performance": 1,
+        "tbt": 32,
+        "lcp": 979.9324999999999,
+        "cls": 0,
+        "initialScriptTransfer": 117311,
+        "mainThread": 962.0880000000004,
+        "scriptBootup": 159.52000000000015
+      }
+    }
+  },
+  "targetsPassed": true,
+  "causalLimit": "Same baseline varied43.5 to277.13ms across paired series. Avoidable eager payload coupling and byte reduction measured; exact code/environment shares not isolated. Retain every run including slow new302.5ms."
+}
