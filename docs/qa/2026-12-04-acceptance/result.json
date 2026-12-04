@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-04T03:56:34.460Z",
+  "runtimeCommit": "5d6e6dfd72493c4cd5bbf264314a49034a706196",
+  "tree": "b1aa892a5743c543c118998e1ca18a268c30877d",
+  "ci": 47262313454,
+  "ciConclusion": "success",
+  "runtimeArtifact": 15806388398,
+  "runtimeZipSha256": "f5820ea45905c26851b3ffa20ae24c5c6146d909be708768602197ddc34d17dc",
+  "strictLocalAudit": {
+    "origin": "http://127.0.0.1:61208",
+    "commit": "5d6e6dfd72493c4cd5bbf264314a49034a706196",
+    "tree": "b1aa892a5743c543c118998e1ca18a268c30877d",
+    "verified_assets": 11
+  },
+  "wrongCommitRejected": true,
+  "localNode": "v24.23.0",
+  "localGet": {
+    "/api/chat/config": {
+      "status": 200
+    },
+    "/": {
+      "status": 200
+    },
+    "/en": {
+      "status": 200
+    },
+    "/ru": {
+      "status": 200
+    },
+    "/staff/login": {
+      "status": 200
+    }
+  },
+  "performance": {
+    "runs": [
+      {
+        "performance": 100,
+        "tbt": 23,
+        "lcp": 1065.6898,
+        "cls": 0,
+        "lighthouse": "13.6.0"
+      },
+      {
+        "performance": 100,
+        "tbt": 0,
+        "lcp": 991.7453,
+        "cls": 0,
+        "lighthouse": "13.6.0"
+      },
+      {
+        "performance": 100,
+        "tbt": 0,
+        "lcp": 909.4076,
+        "cls": 0,
+        "lighthouse": "13.6.0"
+      }
+    ],
+    "median": {
+      "performance": 100,
+      "tbt": 0,
+      "lcp": 991.7453,
+      "cls": 0
+    }
+  },
+  "publicBrowser": "158.0.8127.88",
+  "publicAuditPassed": true,
+  "privateBrowser": "158.0.8127.88",
+  "journeys": 30,
+  "humanAcceptance": "pending",
+  "windowsLighthouse": "not rerun; insufficient available RAM",
+  "productionChanged": false
+}

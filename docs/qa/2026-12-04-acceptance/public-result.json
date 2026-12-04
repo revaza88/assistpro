@@ -1,0 +1,2927 @@
+{
+  "checkedAt": "2026-12-04T03:55:34.547Z",
+  "release": {
+    "schema_version": 1,
+    "commit": "5d6e6dfd72493c4cd5bbf264314a49034a706196",
+    "tree": "b1aa892a5743c543c118998e1ca18a268c30877d",
+    "dirty": false,
+    "built_at": "2026-12-04T03:52:38.559Z",
+    "assets": [
+      {
+        "path": "/assets/calculator-context-BDEssvtx.js",
+        "sha256": "0a1da9dcfccbb34b024dcd33f264538b46aed5af115c6d237c848c9bd85abac2",
+        "bytes": 13067
+      },
+      {
+        "path": "/assets/company-I8zruUVi.js",
+        "sha256": "8c36d4ae2d76f9dc02c8e4daba2172bb50424cc2c407e6f7af167d3f0098f72a",
+        "bytes": 638
+      },
+      {
+        "path": "/assets/createLucideIcon-CxNr_4aI.js",
+        "sha256": "f490bae87a094c0b428d03f7804245bb6da13b6162ead7e937b5465d1e6d9fd8",
+        "bytes": 886
+      },
+      {
+        "path": "/assets/footer-C4bZlClU.js",
+        "sha256": "32757834911c50844bd740d7faa214fa5479f581b41bf72313ef9664fd1a16ee",
+        "bytes": 25297
+      },
+      {
+        "path": "/assets/index-B5iZtKdX.js",
+        "sha256": "62fd3ac078f390c584676851723cb1721422981e90642f8f830f5870dd3b81e6",
+        "bytes": 272621
+      },
+      {
+        "path": "/assets/index-CYIOKpqJ.css",
+        "sha256": "533d6bbe517615766d1163be41449bb5f704a3af9ea3d7d2e93f475058b3b5fd",
+        "bytes": 53432
+      },
+      {
+        "path": "/assets/jsx-runtime-Dn_YclF2.js",
+        "sha256": "69d8d9b5752d3eea0762c1d71123a64791e4fb7196449a9d772feae1eb0a43b4",
+        "bytes": 7968
+      },
+      {
+        "path": "/assets/localization-BjfEm6xE.js",
+        "sha256": "bd626af8a450241436901e99daa2c49a50a246ff126d6ffe0d3be65236f89759",
+        "bytes": 388
+      },
+      {
+        "path": "/assets/seo-meta-Ain7x8eI.js",
+        "sha256": "d7676ff5de9981436816db8583cd3670ec129747206b77cd48752e42a619e8a9",
+        "bytes": 15067
+      },
+      {
+        "path": "/assets/users-round-9pUGr_--.js",
+        "sha256": "230b38c9e118de7370712d0dade37f2cd8f95c4d620ea24fdd83852addb6c7cd",
+        "bytes": 1929
+      },
+      {
+        "path": "/theme-init.js",
+        "sha256": "6e510fb292b20ad381aa74cfb032118c5efe1f785e4812721a8bd0f5c8400b41",
+        "bytes": 390
+      }
+    ]
+  },
+  "realModel": false,
+  "productionTouched": false,
+  "externalRequests": 0,
+  "pages": [
+    {
+      "path": "/",
+      "language": "ka",
+      "width": 320,
+      "h1": "თქვენ ქმნით ბიზნესს.\nჩვენ ვზრუნავთ ფინანსურ წესრიგზე.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "language": "ka",
+      "width": 390,
+      "h1": "თქვენ ქმნით ბიზნესს.\nჩვენ ვზრუნავთ ფინანსურ წესრიგზე.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "language": "ka",
+      "width": 768,
+      "h1": "თქვენ ქმნით ბიზნესს.\nჩვენ ვზრუნავთ ფინანსურ წესრიგზე.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "language": "ka",
+      "width": 1440,
+      "h1": "თქვენ ქმნით ბიზნესს.\nჩვენ ვზრუნავთ ფინანსურ წესრიგზე.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services",
+      "language": "ka",
+      "width": 320,
+      "h1": "რა სჭირდება თქვენს ბიზნესს?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services",
+      "language": "ka",
+      "width": 390,
+      "h1": "რა სჭირდება თქვენს ბიზნესს?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services",
+      "language": "ka",
+      "width": 768,
+      "h1": "რა სჭირდება თქვენს ბიზნესს?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services",
+      "language": "ka",
+      "width": 1440,
+      "h1": "რა სჭირდება თქვენს ბიზნესს?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/accounting",
+      "language": "ka",
+      "width": 320,
+      "h1": "ბუღალტრული აუთსორსინგი",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/accounting",
+      "language": "ka",
+      "width": 390,
+      "h1": "ბუღალტრული აუთსორსინგი",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/accounting",
+      "language": "ka",
+      "width": 768,
+      "h1": "ბუღალტრული აუთსორსინგი",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/accounting",
+      "language": "ka",
+      "width": 1440,
+      "h1": "ბუღალტრული აუთსორსინგი",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/tax",
+      "language": "ka",
+      "width": 320,
+      "h1": "საგადასახადო კონსულტაცია",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/tax",
+      "language": "ka",
+      "width": 390,
+      "h1": "საგადასახადო კონსულტაცია",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/tax",
+      "language": "ka",
+      "width": 768,
+      "h1": "საგადასახადო კონსულტაცია",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/tax",
+      "language": "ka",
+      "width": 1440,
+      "h1": "საგადასახადო კონსულტაცია",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/legal",
+      "language": "ka",
+      "width": 320,
+      "h1": "იურიდიული მომსახურება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/legal",
+      "language": "ka",
+      "width": 390,
+      "h1": "იურიდიული მომსახურება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/legal",
+      "language": "ka",
+      "width": 768,
+      "h1": "იურიდიული მომსახურება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/legal",
+      "language": "ka",
+      "width": 1440,
+      "h1": "იურიდიული მომსახურება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/business",
+      "language": "ka",
+      "width": 320,
+      "h1": "კომპანიის რეგისტრაცია და ბიზნეს ასისტი",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/business",
+      "language": "ka",
+      "width": 390,
+      "h1": "კომპანიის რეგისტრაცია და ბიზნეს ასისტი",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/business",
+      "language": "ka",
+      "width": 768,
+      "h1": "კომპანიის რეგისტრაცია და ბიზნეს ასისტი",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/business",
+      "language": "ka",
+      "width": 1440,
+      "h1": "კომპანიის რეგისტრაცია და ბიზნეს ასისტი",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/audit",
+      "language": "ka",
+      "width": 320,
+      "h1": "აუდიტი და ანგარიშგება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/audit",
+      "language": "ka",
+      "width": 390,
+      "h1": "აუდიტი და ანგარიშგება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/audit",
+      "language": "ka",
+      "width": 768,
+      "h1": "აუდიტი და ანგარიშგება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/audit",
+      "language": "ka",
+      "width": 1440,
+      "h1": "აუდიტი და ანგარიშგება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/hr",
+      "language": "ka",
+      "width": 320,
+      "h1": "HR მომსახურება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/hr",
+      "language": "ka",
+      "width": 390,
+      "h1": "HR მომსახურება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/hr",
+      "language": "ka",
+      "width": 768,
+      "h1": "HR მომსახურება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/services/hr",
+      "language": "ka",
+      "width": 1440,
+      "h1": "HR მომსახურება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/industries",
+      "language": "ka",
+      "width": 320,
+      "h1": "რა სჭირდება თქვენს ბიზნესს?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/industries",
+      "language": "ka",
+      "width": 390,
+      "h1": "რა სჭირდება თქვენს ბიზნესს?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/industries",
+      "language": "ka",
+      "width": 768,
+      "h1": "რა სჭირდება თქვენს ბიზნესს?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/industries",
+      "language": "ka",
+      "width": 1440,
+      "h1": "რა სჭირდება თქვენს ბიზნესს?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/calculator",
+      "language": "ka",
+      "width": 320,
+      "h1": "მომსახურების დემო შეფასება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/calculator",
+      "language": "ka",
+      "width": 390,
+      "h1": "მომსახურების დემო შეფასება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/calculator",
+      "language": "ka",
+      "width": 768,
+      "h1": "მომსახურების დემო შეფასება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/calculator",
+      "language": "ka",
+      "width": 1440,
+      "h1": "მომსახურების დემო შეფასება",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/contact",
+      "language": "ka",
+      "width": 320,
+      "h1": "მოგვიყევით თქვენი საჭიროების შესახებ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/contact",
+      "language": "ka",
+      "width": 390,
+      "h1": "მოგვიყევით თქვენი საჭიროების შესახებ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/contact",
+      "language": "ka",
+      "width": 768,
+      "h1": "მოგვიყევით თქვენი საჭიროების შესახებ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/contact",
+      "language": "ka",
+      "width": 1440,
+      "h1": "მოგვიყევით თქვენი საჭიროების შესახებ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/faq",
+      "language": "ka",
+      "width": 320,
+      "h1": "ხშირი კითხვები",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/faq",
+      "language": "ka",
+      "width": 390,
+      "h1": "ხშირი კითხვები",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/faq",
+      "language": "ka",
+      "width": 768,
+      "h1": "ხშირი კითხვები",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/faq",
+      "language": "ka",
+      "width": 1440,
+      "h1": "ხშირი კითხვები",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "language": "ka",
+      "width": 320,
+      "h1": "ჩვენ შესახებ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "language": "ka",
+      "width": 390,
+      "h1": "ჩვენ შესახებ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "language": "ka",
+      "width": 768,
+      "h1": "ჩვენ შესახებ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "language": "ka",
+      "width": 1440,
+      "h1": "ჩვენ შესახებ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/team",
+      "language": "ka",
+      "width": 320,
+      "h1": "გუნდი და თანამშრომლობა",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/team",
+      "language": "ka",
+      "width": 390,
+      "h1": "გუნდი და თანამშრომლობა",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/team",
+      "language": "ka",
+      "width": 768,
+      "h1": "გუნდი და თანამშრომლობა",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/team",
+      "language": "ka",
+      "width": 1440,
+      "h1": "გუნდი და თანამშრომლობა",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/career",
+      "language": "ka",
+      "width": 320,
+      "h1": "კარიერა ასისტში",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/career",
+      "language": "ka",
+      "width": 390,
+      "h1": "კარიერა ასისტში",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/career",
+      "language": "ka",
+      "width": 768,
+      "h1": "კარიერა ასისტში",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/career",
+      "language": "ka",
+      "width": 1440,
+      "h1": "კარიერა ასისტში",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/",
+      "language": "en",
+      "width": 320,
+      "h1": "You build your business.\nWe keep your finances in order.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/",
+      "language": "en",
+      "width": 390,
+      "h1": "You build your business.\nWe keep your finances in order.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/",
+      "language": "en",
+      "width": 768,
+      "h1": "You build your business.\nWe keep your finances in order.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/",
+      "language": "en",
+      "width": 1440,
+      "h1": "You build your business.\nWe keep your finances in order.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services",
+      "language": "en",
+      "width": 320,
+      "h1": "What does your business need?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services",
+      "language": "en",
+      "width": 390,
+      "h1": "What does your business need?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services",
+      "language": "en",
+      "width": 768,
+      "h1": "What does your business need?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services",
+      "language": "en",
+      "width": 1440,
+      "h1": "What does your business need?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/accounting",
+      "language": "en",
+      "width": 320,
+      "h1": "Outsourced accounting",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/accounting",
+      "language": "en",
+      "width": 390,
+      "h1": "Outsourced accounting",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/accounting",
+      "language": "en",
+      "width": 768,
+      "h1": "Outsourced accounting",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/accounting",
+      "language": "en",
+      "width": 1440,
+      "h1": "Outsourced accounting",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/tax",
+      "language": "en",
+      "width": 320,
+      "h1": "Tax consultation in Georgia",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/tax",
+      "language": "en",
+      "width": 390,
+      "h1": "Tax consultation in Georgia",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/tax",
+      "language": "en",
+      "width": 768,
+      "h1": "Tax consultation in Georgia",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/tax",
+      "language": "en",
+      "width": 1440,
+      "h1": "Tax consultation in Georgia",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/legal",
+      "language": "en",
+      "width": 320,
+      "h1": "Legal Services",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/legal",
+      "language": "en",
+      "width": 390,
+      "h1": "Legal Services",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/legal",
+      "language": "en",
+      "width": 768,
+      "h1": "Legal Services",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/legal",
+      "language": "en",
+      "width": 1440,
+      "h1": "Legal Services",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/business",
+      "language": "en",
+      "width": 320,
+      "h1": "Company Registration & Business Assist",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/business",
+      "language": "en",
+      "width": 390,
+      "h1": "Company Registration & Business Assist",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/business",
+      "language": "en",
+      "width": 768,
+      "h1": "Company Registration & Business Assist",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/business",
+      "language": "en",
+      "width": 1440,
+      "h1": "Company Registration & Business Assist",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/audit",
+      "language": "en",
+      "width": 320,
+      "h1": "Audit and reporting",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/audit",
+      "language": "en",
+      "width": 390,
+      "h1": "Audit and reporting",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/audit",
+      "language": "en",
+      "width": 768,
+      "h1": "Audit and reporting",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/audit",
+      "language": "en",
+      "width": 1440,
+      "h1": "Audit and reporting",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/hr",
+      "language": "en",
+      "width": 320,
+      "h1": "HR Services",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/hr",
+      "language": "en",
+      "width": 390,
+      "h1": "HR Services",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/hr",
+      "language": "en",
+      "width": 768,
+      "h1": "HR Services",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/services/hr",
+      "language": "en",
+      "width": 1440,
+      "h1": "HR Services",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/industries",
+      "language": "en",
+      "width": 320,
+      "h1": "What does your business need?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/industries",
+      "language": "en",
+      "width": 390,
+      "h1": "What does your business need?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/industries",
+      "language": "en",
+      "width": 768,
+      "h1": "What does your business need?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/industries",
+      "language": "en",
+      "width": 1440,
+      "h1": "What does your business need?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/calculator",
+      "language": "en",
+      "width": 320,
+      "h1": "Demo service estimate",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/calculator",
+      "language": "en",
+      "width": 390,
+      "h1": "Demo service estimate",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/calculator",
+      "language": "en",
+      "width": 768,
+      "h1": "Demo service estimate",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/calculator",
+      "language": "en",
+      "width": 1440,
+      "h1": "Demo service estimate",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/contact",
+      "language": "en",
+      "width": 320,
+      "h1": "Tell us what you need",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/contact",
+      "language": "en",
+      "width": 390,
+      "h1": "Tell us what you need",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/contact",
+      "language": "en",
+      "width": 768,
+      "h1": "Tell us what you need",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/contact",
+      "language": "en",
+      "width": 1440,
+      "h1": "Tell us what you need",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/faq",
+      "language": "en",
+      "width": 320,
+      "h1": "FAQ",
+      "fonts": [
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/faq",
+      "language": "en",
+      "width": 390,
+      "h1": "FAQ",
+      "fonts": [
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/faq",
+      "language": "en",
+      "width": 768,
+      "h1": "FAQ",
+      "fonts": [
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/faq",
+      "language": "en",
+      "width": 1440,
+      "h1": "FAQ",
+      "fonts": [
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/about",
+      "language": "en",
+      "width": 320,
+      "h1": "About Us",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/about",
+      "language": "en",
+      "width": 390,
+      "h1": "About Us",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/about",
+      "language": "en",
+      "width": 768,
+      "h1": "About Us",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/about",
+      "language": "en",
+      "width": 1440,
+      "h1": "About Us",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/team",
+      "language": "en",
+      "width": 320,
+      "h1": "Team and collaboration",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/team",
+      "language": "en",
+      "width": 390,
+      "h1": "Team and collaboration",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/team",
+      "language": "en",
+      "width": 768,
+      "h1": "Team and collaboration",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/team",
+      "language": "en",
+      "width": 1440,
+      "h1": "Team and collaboration",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/career",
+      "language": "en",
+      "width": 320,
+      "h1": "Careers at ASSIST",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/career",
+      "language": "en",
+      "width": 390,
+      "h1": "Careers at ASSIST",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/career",
+      "language": "en",
+      "width": 768,
+      "h1": "Careers at ASSIST",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/en/career",
+      "language": "en",
+      "width": 1440,
+      "h1": "Careers at ASSIST",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/",
+      "language": "ru",
+      "width": 320,
+      "h1": "Вы развиваете бизнес.\nМы заботимся о порядке в финансах.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/",
+      "language": "ru",
+      "width": 390,
+      "h1": "Вы развиваете бизнес.\nМы заботимся о порядке в финансах.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/",
+      "language": "ru",
+      "width": 768,
+      "h1": "Вы развиваете бизнес.\nМы заботимся о порядке в финансах.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Вы развиваете бизнес.\nМы заботимся о порядке в финансах.",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services",
+      "language": "ru",
+      "width": 320,
+      "h1": "Что нужно вашему бизнесу?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services",
+      "language": "ru",
+      "width": 390,
+      "h1": "Что нужно вашему бизнесу?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services",
+      "language": "ru",
+      "width": 768,
+      "h1": "Что нужно вашему бизнесу?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Что нужно вашему бизнесу?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/accounting",
+      "language": "ru",
+      "width": 320,
+      "h1": "Бухгалтерский аутсорсинг",
+      "fonts": [
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/accounting",
+      "language": "ru",
+      "width": 390,
+      "h1": "Бухгалтерский аутсорсинг",
+      "fonts": [
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/accounting",
+      "language": "ru",
+      "width": 768,
+      "h1": "Бухгалтерский аутсорсинг",
+      "fonts": [
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/accounting",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Бухгалтерский аутсорсинг",
+      "fonts": [
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/tax",
+      "language": "ru",
+      "width": 320,
+      "h1": "Налоговые консультации в Грузии",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/tax",
+      "language": "ru",
+      "width": 390,
+      "h1": "Налоговые консультации в Грузии",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/tax",
+      "language": "ru",
+      "width": 768,
+      "h1": "Налоговые консультации в Грузии",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/tax",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Налоговые консультации в Грузии",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/legal",
+      "language": "ru",
+      "width": 320,
+      "h1": "Юридические услуги",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/legal",
+      "language": "ru",
+      "width": 390,
+      "h1": "Юридические услуги",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/legal",
+      "language": "ru",
+      "width": 768,
+      "h1": "Юридические услуги",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/legal",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Юридические услуги",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/business",
+      "language": "ru",
+      "width": 320,
+      "h1": "Регистрация компании и Бизнес-ассистент",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/business",
+      "language": "ru",
+      "width": 390,
+      "h1": "Регистрация компании и Бизнес-ассистент",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/business",
+      "language": "ru",
+      "width": 768,
+      "h1": "Регистрация компании и Бизнес-ассистент",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/business",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Регистрация компании и Бизнес-ассистент",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/audit",
+      "language": "ru",
+      "width": 320,
+      "h1": "Аудит и отчётность",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/audit",
+      "language": "ru",
+      "width": 390,
+      "h1": "Аудит и отчётность",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/audit",
+      "language": "ru",
+      "width": 768,
+      "h1": "Аудит и отчётность",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/audit",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Аудит и отчётность",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/hr",
+      "language": "ru",
+      "width": 320,
+      "h1": "HR-услуги",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/hr",
+      "language": "ru",
+      "width": 390,
+      "h1": "HR-услуги",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/hr",
+      "language": "ru",
+      "width": 768,
+      "h1": "HR-услуги",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/services/hr",
+      "language": "ru",
+      "width": 1440,
+      "h1": "HR-услуги",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/industries",
+      "language": "ru",
+      "width": 320,
+      "h1": "Что нужно вашему бизнесу?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/industries",
+      "language": "ru",
+      "width": 390,
+      "h1": "Что нужно вашему бизнесу?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/industries",
+      "language": "ru",
+      "width": 768,
+      "h1": "Что нужно вашему бизнесу?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/industries",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Что нужно вашему бизнесу?",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/calculator",
+      "language": "ru",
+      "width": 320,
+      "h1": "Демо-оценка услуг",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/calculator",
+      "language": "ru",
+      "width": 390,
+      "h1": "Демо-оценка услуг",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/calculator",
+      "language": "ru",
+      "width": 768,
+      "h1": "Демо-оценка услуг",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/calculator",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Демо-оценка услуг",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/contact",
+      "language": "ru",
+      "width": 320,
+      "h1": "Расскажите о вашей задаче",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/contact",
+      "language": "ru",
+      "width": 390,
+      "h1": "Расскажите о вашей задаче",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/contact",
+      "language": "ru",
+      "width": 768,
+      "h1": "Расскажите о вашей задаче",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/contact",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Расскажите о вашей задаче",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/faq",
+      "language": "ru",
+      "width": 320,
+      "h1": "Вопросы и ответы",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/faq",
+      "language": "ru",
+      "width": 390,
+      "h1": "Вопросы и ответы",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/faq",
+      "language": "ru",
+      "width": 768,
+      "h1": "Вопросы и ответы",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/faq",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Вопросы и ответы",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/about",
+      "language": "ru",
+      "width": 320,
+      "h1": "О нас",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/about",
+      "language": "ru",
+      "width": 390,
+      "h1": "О нас",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/about",
+      "language": "ru",
+      "width": 768,
+      "h1": "О нас",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/about",
+      "language": "ru",
+      "width": 1440,
+      "h1": "О нас",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/team",
+      "language": "ru",
+      "width": 320,
+      "h1": "Команда и сотрудничество",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/team",
+      "language": "ru",
+      "width": 390,
+      "h1": "Команда и сотрудничество",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/team",
+      "language": "ru",
+      "width": 768,
+      "h1": "Команда и сотрудничество",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/team",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Команда и сотрудничество",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/career",
+      "language": "ru",
+      "width": 320,
+      "h1": "Карьера в АССИСТ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/career",
+      "language": "ru",
+      "width": 390,
+      "h1": "Карьера в АССИСТ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/career",
+      "language": "ru",
+      "width": 768,
+      "h1": "Карьера в АССИСТ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/ru/career",
+      "language": "ru",
+      "width": 1440,
+      "h1": "Карьера в АССИСТ",
+      "fonts": [
+        {
+          "family": "Noto Sans Georgian",
+          "custom": true
+        },
+        {
+          "family": "Noto Sans",
+          "custom": true
+        }
+      ],
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "158.0.8127.88"
+}
