@@ -32,6 +32,10 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Dependency advisory gate (production and build tools)
+        run: |
+          mkdir -p .artifacts
+          npm audit --audit-level=moderate --json > .artifacts/dependency-audit.json
       - run: npm run check
       - run: npm test
       - run: npm run qa:content
@@ -81,6 +85,7 @@ jobs:
             .artifacts/postgres-pilot/*/result.json
             .artifacts/postgres-pilot/*/client-journeys.json
             .lighthouseci/lhr-*.json
+            .artifacts/dependency-audit.json
           if-no-files-found: error
       - name: Interactive demo timeout and cleanup smoke
         run: npm run demo:staff -- --demo-seconds=2

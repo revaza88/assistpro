@@ -10,7 +10,8 @@ export function validateDocument(value:unknown){
  const d=documentDraft.parse(value),u=new URL(d.sourceUrl),day=new Date(d.reviewDue+'T00:00:00Z');
  if(u.protocol!=='https:'||u.username||u.password||u.port||u.search||u.hash||u.hostname==='localhost'||!u.hostname.includes('.')||/^\[|^[\d.]+$/.test(u.hostname))throw new StaffFault(400,'მიუთითეთ საჯარო HTTPS წყარო პარამეტრების გარეშე');
  if(!Number.isFinite(+day)||day.toISOString().slice(0,10)!==d.reviewDue||d.reviewDue<'2000-01-01'||d.reviewDue>'2100-12-31')throw new StaffFault(400,'შეამოწმეთ თარიღი');
- if(Buffer.byteLength(d.text,'utf8')>32000||/[<>\x00-\x08\x0b\x0c\x0e-\x1f]/.test(d.text)||hasSensitiveData(d.text.replaceAll('info@assist.ge','official contact'))||hasSensitiveData(d.title))throw new StaffFault(400,'მხოლოდ საჯარო ტექსტი; პირადი მონაცემები ან HTML დაუშვებელია');
+ let decodedSource:string;try{decodedSource=decodeURIComponent(d.sourceUrl);}catch{throw new StaffFault(400,'არასწორი წყაროს ბმული');}
+ if(Buffer.byteLength(d.text,'utf8')>32000||/[<>\x00-\x08\x0b\x0c\x0e-\x1f]/.test(d.text)||hasSensitiveData(d.text.replaceAll('info@assist.ge','official contact'))||hasSensitiveData(d.title)||hasSensitiveData(decodedSource.replaceAll('info@assist.ge','official contact')))throw new StaffFault(400,'მხოლოდ საჯარო ტექსტი; პირადი მონაცემები ან HTML დაუშვებელია');
  return d;
 }
 export class ContentDocuments {
@@ -28,7 +29,8 @@ export class ContentDocuments {
  }
  async act(user:StaffUser,id:string,action:'approve'|'reject'|'revoke'){
   const c=await this.pool.connect();try{await c.query('BEGIN');await this.manager(c,user);const d=(await c.query('SELECT *,review_due>=(now() AT TIME ZONE \'UTC\')::date AND review_due<=(now() AT TIME ZONE \'UTC\')::date+366 AS current FROM assist_intake.content_documents WHERE id=$1 FOR UPDATE',[id])).rows[0];if(!d)throw new StaffFault(404,'დოკუმენტი ვერ მოიძებნა');
-   if(d.owner===user.id)throw new StaffFault(403,'საჭიროა დამოუკიდებელი დამმტკიცებელი');
+   if(d.owner===user.id&&action!=='revoke')throw new StaffFault(403,'საჭიროა დამოუკიდებელი დამმტკიცებელი');
+   if(action==='approve'&&!d.current)throw new StaffFault(409,'ვადა გასულია; შექმენით ახალი ვერსია');
    const state={approve:'approved',reject:'rejected',revoke:'revoked'}[action];
    if(d.state===state){await c.query('COMMIT');return;}
    if((action==='revoke'?d.state!=='approved':d.state!=='draft')||(action==='approve'&&!d.current))throw new StaffFault(409,'მოქმედება ან ვადა არ შეესაბამება დოკუმენტს');

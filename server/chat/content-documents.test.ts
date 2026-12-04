@@ -6,6 +6,6 @@ test('document evidence accepts bounded multilingual plain text and rejects sens
  for(const text of ['<script>alert(1)</script>','client@example.invalid','12345678901','password=private','a'.repeat(16001),'ა'.repeat(11000)])assert.throws(()=>validateDocument({...draft(),text}));
 });
 test('document metadata requires HTTPS without credentials/private literals/query strings and valid dates',()=>{
- for(const sourceUrl of ['http://assist.ge','https://u:p@assist.ge','https://127.0.0.1/a','https://[::1]/','https://assist.ge/?token=secret','javascript:alert(1)'])assert.throws(()=>validateDocument({...draft(),sourceUrl}));
+ for(const sourceUrl of ['http://assist.ge','https://u:p@assist.ge','https://127.0.0.1/a','https://[::1]/','https://assist.ge/?token=secret','javascript:alert(1)','https://assist.ge/docs/client@example.invalid','https://assist.ge/docs/client%40example.invalid','https://assist.ge/12345678901','https://assist.ge/%zz'])assert.throws(()=>validateDocument({...draft(),sourceUrl}));
  for(const reviewDue of ['2026-02-30','invalid','1999-01-01'])assert.throws(()=>validateDocument({...draft(),reviewDue}));
 });

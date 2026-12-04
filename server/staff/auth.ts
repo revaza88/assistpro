@@ -74,11 +74,11 @@ export class StaffAuth {
       // Re-check current account state: disabled identities cannot mint a session.
       const account = (
         await client.query(
-          "SELECT active FROM assist_intake.staff_users WHERE id=$1",
+          "SELECT active,password_hash FROM assist_intake.staff_users WHERE id=$1",
           [row.id],
         )
       ).rows[0];
-      if (!account?.active) {
+      if (!account?.active || account.password_hash !== row.password_hash) {
         await client.query("ROLLBACK");
         return null;
       }

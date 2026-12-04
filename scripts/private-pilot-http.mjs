@@ -47,6 +47,11 @@ export async function privatePilotHttp({owner,app,call,js,jb,jr,reviewer,login,b
   assert.equal((await call(jb,'/staff/content/documents',{_csrf:form._csrf,action:'approve',id:document.id})).status,403);
   assert.equal((await call(reviewJar,'/staff/content/documents',{_csrf:await token(reviewJar),action:'approve',id:document.id})).status,303);
   await page.goto(app.origin+'/staff/content');await page.locator('#document-heading').evaluate(e=>e.scrollIntoView({block:'start'}));await page.screenshot({path:path.join(dir,'document-upload-390.png')});
+  const stopDocument=page.locator('form[action="/staff/content/documents"]').filter({has:page.locator('input[name="id"][value="'+document.id+'"]')});
+  await stopDocument.getByRole('button',{name:'დოკუმენტის გამოყენების შეჩერება',exact:true}).click();await page.waitForLoadState('networkidle');assert.equal((await owner.query('SELECT state FROM assist_intake.content_documents WHERE id=$1',[document.id])).rows[0].state,'revoked');
+  const beforeDocs=(await owner.query('SELECT count(*)::int n FROM assist_intake.content_documents')).rows[0].n;
+  assert.equal((await call(js,'/staff/content/documents',{_csrf:await token(js),action:'create',id:randomUUID(),title:'Synthetic private path',language:'ka',sourceUrl:'https://assist.ge/docs/private%40example.invalid',text:'Synthetic public description',reviewDue:due})).status,400);
+  assert.equal((await owner.query('SELECT count(*)::int n FROM assist_intake.content_documents')).rows[0].n,beforeDocs);
   await page.setViewportSize({width:390,height:900});await page.goto(app.origin+'/staff/requests/'+id);await page.getByLabel('პრიორიტეტი',{exact:true}).selectOption('high');await page.getByLabel('ვადა — თბილისის კალენდარული თარიღი',{exact:true}).fill('2026-11-01');
   await page.getByRole('button',{name:'გეგმის შენახვა',exact:true}).click();await page.waitForURL('**/staff/requests/'+id);
   await page.screenshot({path:path.join(dir,'private-plan-390.png'),fullPage:true});

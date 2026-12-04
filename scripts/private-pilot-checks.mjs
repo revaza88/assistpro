@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {Pool} from 'pg';
+import {StaffAuth,hashPassword} from '../server/staff/auth.ts';
 import {ContentDocuments} from '../server/chat/content-documents.ts';
 import {ContentWork,contentCatalog} from '../server/chat/content-work.ts';
 import {PilotLedger,fixtureReservation} from '../server/chat/pilot-ledger.ts';
@@ -52,9 +53,16 @@ export async function preparePrivatePilot({owner,runtime,url,users}) {
   const before=await content.released('accounting','ka');await docs.create(editor,d);await docs.create(editor,d);await assert.rejects(docs.create(editor,{...d,text:'Changed'}),e=>e.status===409);
   await assert.rejects(docs.act(editor,d.id,'approve'),e=>e.status===403);await docs.act(reviewer,d.id,'approve');await docs.act(reviewer,d.id,'approve');assert.deepEqual(await content.released('accounting','ka'),before);
   assert.equal((await runtime.query("SELECT count(*)::int n FROM assist_intake.content_document_events WHERE document=$1",[d.id])).rows[0].n,2);
-  await docs.act(reviewer,d.id,'revoke');await assert.rejects(docs.act(reviewer,d.id,'approve'),e=>e.status===409);
+  await owner.query("UPDATE assist_intake.content_documents SET review_due='2020-01-01' WHERE id=$1",[d.id]);await assert.rejects(docs.act(reviewer,d.id,'approve'),e=>e.status===409);await owner.query('UPDATE assist_intake.content_documents SET review_due=$2 WHERE id=$1',[d.id,due]);
+  await docs.act(editor,d.id,'revoke');await docs.act(editor,d.id,'revoke');assert.equal((await runtime.query("SELECT count(*)::int n FROM assist_intake.content_document_events WHERE document=$1 AND action='revoke'",[d.id])).rows[0].n,1);await assert.rejects(docs.act(reviewer,d.id,'approve'),e=>e.status===409);
   const expired={...d,id:randomUUID(),reviewDue:'2020-01-01',parent:d.id};await docs.create(editor,expired);await assert.rejects(docs.act(reviewer,expired.id,'approve'),e=>e.status===409);
   for(const sql of ["UPDATE assist_intake.content_documents SET text='changed'","DELETE FROM assist_intake.content_documents","DELETE FROM assist_intake.content_document_events"])await assert.rejects(runtime.query(sql));
+ });
+ await check('A password replaced during verification cannot mint a session from the old credentials',async()=>{
+  const previous=(await owner.query('SELECT password_hash FROM assist_intake.staff_users WHERE id=$1',[operator.id])).rows[0].password_hash;
+  const next=await hashPassword(randomUUID()+randomUUID()),before=(await owner.query('SELECT count(*)::int n FROM assist_intake.staff_sessions')).rows[0].n;let replaced=false;
+  const race=new Proxy(runtime,{get(target,key){if(key==='query')return async(...args)=>{const result=await target.query(...args);if(!replaced&&typeof args[0]==='string'&&args[0].startsWith('SELECT * FROM assist_intake.staff_users WHERE email=')){await owner.query('UPDATE assist_intake.staff_users SET password_hash=$2 WHERE id=$1',[operator.id,next]);replaced=true;}return result;};const value=Reflect.get(target,key,target);return typeof value==='function'?value.bind(target):value;}});
+  try{assert.equal(await new StaffAuth(race).login(operator.email,operator.password),null);assert.equal(replaced,true);assert.equal((await owner.query('SELECT count(*)::int n FROM assist_intake.staff_sessions')).rows[0].n,before);}finally{await owner.query('UPDATE assist_intake.staff_users SET password_hash=$2 WHERE id=$1',[operator.id,previous]);}
  });
  const policy={enabled:true,model:'fixture-v1',dailyMicros:fixtureReservation,monthlyMicros:100000,maxCalls:100};
  await ledger.configure(editor,policy);
