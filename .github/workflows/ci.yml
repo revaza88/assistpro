@@ -27,6 +27,10 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          # Release identity must name the reviewed source commit, not a
+          # temporary GitHub merge ref. Runtime code is unchanged by packaging.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
@@ -129,3 +133,10 @@ jobs:
           assert.equal(release.dirty, false);
           assert.ok(!release.assets.some(a=>/\/(?:faq-copy|request-copy|calculator-copy|AssistChat|MotionPage)-/.test(a.path)), 'Cold graph contains a lazy-only payload');
           NODE
+      - name: Retain the checked runtime for private acceptance
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: reviewed-runtime
+          retention-days: 30
+          path: dist/
+          if-no-files-found: error
