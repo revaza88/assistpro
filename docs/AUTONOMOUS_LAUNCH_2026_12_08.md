@@ -5,6 +5,12 @@
 შეიცვალა; staging/rollback/წვდომის პირობები არ მოხსნილა. საჯარო intake/AI/indexing/
 notifications კვლავ მხოლოდ საკუთარი მზადყოფნის მიღების შემდეგ შეიძლება ჩაირთოს.
 
+ეს ნებართვა ასახულია executable review bundle-ის hosting authorization-შიც.
+Production storage/IdP/off-site/real-AI ბარიერები კრძალავს შესაბამისი ფუნქციების
+ჩართვას, მაგრამ ყველა მათგანის გამორთულ მდგომარეობაში შენარჩუნებისას სტატიკური
+საიტის უსაფრთხო core release-ს თავისთავად არ ბლოკავს. Core release-ის აუცილებელი
+ბარიერებია რეალური host snapshot/rollback/staging/provenance და ზუსტი CI.
+
 სამუშაო ხე დასაწყისში სუფთა იყო; latest PR10 head2cdd23c, main64551e2.
 ახალი ავტორის სამუშაო არ გამოვლენილა და არ გადაწერილა. ეტაპობრივი რეესტრი:
 [LAUNCH_STATE_2026_12_08.json](LAUNCH_STATE_2026_12_08.json).

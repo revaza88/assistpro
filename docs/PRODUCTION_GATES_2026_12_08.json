@@ -8,14 +8,15 @@
       "priority": "P0",
       "owner": "release engineer",
       "status": "isolated-contract-ready-production-no-go",
-      "dependency": "approve existing Dokploy build diff and trusted source input mapping",
+      "dependency": "approved build diff now needs actual host execution, protected rollback and verified trusted-source mapping",
       "acceptance": "Node24 runtime; actual clean full commit/tree; all initial hashes match; wrong SHA rejected",
       "evidence": [
         "scripts/release.test.mjs",
         "scripts/private-staging-qa.mjs",
         "docs/DOKPLOY_READONLY_AUDIT_2026_12_08.md",
         "scripts/release-bundle.mjs"
-      ]
+      ],
+      "scope": "core-release"
     },
     {
       "id": "STORE",
@@ -29,7 +30,8 @@
         "scripts/staff-pilot-scenario.mjs",
         "deploy/production-readiness.proposal.json",
         "scripts/lib/runtime-grants.mjs"
-      ]
+      ],
+      "scope": "feature-specific-or-operational"
     },
     {
       "id": "IDENTITY",
@@ -40,7 +42,8 @@
       "acceptance": "issuer/audience/state/nonce validated; MFA; offboarding/recovery/session revocation; cross-user denial",
       "evidence": [
         "docs/STAFF_IDENTITY_DECISION.md"
-      ]
+      ],
+      "scope": "feature-specific-or-operational"
     },
     {
       "id": "DR",
@@ -53,7 +56,8 @@
         "docs/PRODUCTION_READINESS_2026_12_08.md",
         "scripts/staff-pilot-scenario.mjs",
         "scripts/lib/encrypted-fixture.mjs"
-      ]
+      ],
+      "scope": "feature-specific-or-operational"
     },
     {
       "id": "AI",
@@ -67,7 +71,8 @@
         "server/chat/model-contract.ts",
         "server/chat/evaluation-cases.ts",
         "scripts/lib/provider-benchmark.ts"
-      ]
+      ],
+      "scope": "feature-specific-or-operational"
     },
     {
       "id": "INVENTORY",
@@ -80,7 +85,8 @@
         "docs/INVENTORY_SCOPE_2026_12_08.md",
         "server/pricing.test.ts",
         "docs/inventory-calculator.spec.json"
-      ]
+      ],
+      "scope": "feature-specific-or-operational"
     },
     {
       "id": "UX_PERF",
@@ -92,7 +98,8 @@
       "evidence": [
         "scripts/public-route-audit.mjs",
         "lighthouserc.cjs"
-      ]
+      ],
+      "scope": "core-release"
     },
     {
       "id": "HUMAN1",
@@ -103,18 +110,20 @@
       "acceptance": "user's explicit confirmation recorded; scope remains that synthetic session",
       "evidence": [
         "docs/HUMAN_ACCEPTANCE_2026_12_07.md"
-      ]
+      ],
+      "scope": "feature-specific-or-operational"
     },
     {
       "id": "PUBLIC",
       "priority": "P0",
       "owner": "Revaz + release operator",
       "status": "no-go",
-      "dependency": "necessary production gates plus separate release consent",
+      "dependency": "conditional release consent already granted; required technical core gates and readiness of any feature being enabled",
       "acceptance": "approved release/image/env/rollback; real receipt; separately approved chat/intake/indexing/notifications switches",
       "evidence": [
         "docs/PRODUCTION_READINESS_2026_12_08.md"
-      ]
+      ],
+      "scope": "core-release"
     },
     {
       "id": "OBS",
@@ -126,8 +135,10 @@
       "evidence": [
         "server/chat/telemetry.ts",
         "docs/AI_PRIVATE_ARCHITECTURE.md"
-      ]
+      ],
+      "scope": "feature-specific-or-operational"
     }
   ],
-  "closurePackage": "docs/RELEASE_CLOSURE_PACKAGE_2026_12_08.md"
+  "closurePackage": "docs/RELEASE_CLOSURE_PACKAGE_2026_12_08.md",
+  "currentAuthorization": "docs/LAUNCH_STATE_2026_12_08.json"
 }

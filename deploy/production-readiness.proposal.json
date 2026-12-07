@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "status": "proposal-only-not-applied",
   "requiresSeparateApproval": true,
+  "approvalScope": {"conditionalReleaseGranted":true,"source":"user AUTONOMOUS RELEASE & PRODUCTION LAUNCH instruction","remainingApprovalScope":"new access, unapproved data transfers/costs and public feature activation without its own readiness","coreReleaseBlockedBy":"actual host access, protected rollback and hosting-stage proof; not missing release consent"},
   "target": {"project":"assist.ge","applicationId":"pUwwUggxlSMtbimkuuNPh","composeId":"7dFwmynNZPZifsaMys4O0"},
   "hosting": {
     "preferredBuildPath": "existing Dockerfile",
@@ -11,7 +12,9 @@
     "buildArguments": {"source":"node scripts/prepare-release.mjs in the trusted clean source checkout for this deployment","names":["RELEASE_COMMIT","RELEASE_TREE","RELEASE_DIRTY"],"fixedShaInConfigurationAllowed":false},
     "keepDisabled": {"INTAKE_MODE":"disabled","CHAT_MODE":"disabled","AI_PILOT_MODE":"disabled","STAFF_PILOT_MODE":"disabled","TEST_STAFF_MODE":"disabled","INTEGRATION_MODE":"disabled","INDEXING_ENABLED":"false"},
     "domainAndPortChange": false,
-    "mainMergeOrDeploymentAuthorized": false,
+    "mainMergeOrDeploymentAuthorized": true,
+    "releasePrerequisitesSatisfied": false,
+    "releasePrerequisites": ["actual protected host image/config capture","successful private staging and exact-head CI","verified rollback and same-source metadata mapping","unready public features disabled"],
     "rollbackImageId": "sha256:2967a01c0a7f8de4cb6b9ca776d00c4c7bc0be83caf6f1a64966000a3f4b1f3b",
     "rollbackImageDurablyRetainedAndTested": false
   },
