@@ -8,10 +8,11 @@ import {mkdir,mkdtemp,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {auditRelease} from './audit-release.mjs';
 import {freemem} from 'node:os';
+import {prepareRelease} from './prepare-release.mjs';
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 assert.equal(git('status','--porcelain'),'','Use a clean committed checkout; never hide local changes');
 assert.ok(freemem()>=1024**3,'Local image build needs at least1GiB available RAM; do not exhaust the host or substitute an unverified old image');
-const commit=git('rev-parse','HEAD'),tree=git('rev-parse','HEAD^{tree}');
+const {commit,tree}=prepareRelease();
 // A shallow CI checkout still contains parent IDs in the current commit object.
 const parent=git('cat-file','-p','HEAD').match(/^parent ([a-f0-9]{40})$/m)?.[1];
 assert.ok(parent,'An actual parent commit ID is required for the negative audit');

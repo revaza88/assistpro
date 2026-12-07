@@ -651,6 +651,7 @@ export async function staffScenario({
     await app.stop();
     app = undefined;
     if(privatePilot)evidence.ledgerBeforeRestore=await new PilotLedger(runtime).summary();
+    const backupStartedAt = Date.now();
     const dump = docker([
       "exec",
       name,
@@ -664,6 +665,9 @@ export async function staffScenario({
     const backup = path.join(dir, "synthetic-staff.dump");
     await writeFile(backup, dump);
     evidence.backupSha256 = createHash("sha256").update(dump).digest("hex");
+    evidence.backupBytes = dump.length;
+    evidence.backupDurationMs = Date.now() - backupStartedAt;
+    const restoreStartedAt = Date.now();
     docker([
       "exec",
       name,
@@ -686,6 +690,8 @@ export async function staffScenario({
       "assist_test_staff_restore",
       "/tmp/staff.dump",
     ]);
+    evidence.restoreDurationMs = Date.now() - restoreStartedAt;
+    evidence.restoreTables = [];
     const restoredUrl = replace(url, "assist_test_staff_restore"),
       restoredAdminUrl = replace(ownerUrl, "assist_test_staff_restore"),
       restored = new Pool({ connectionString: restoredAdminUrl });
@@ -703,10 +709,10 @@ export async function staffScenario({
       ]) {
         // Preserve timestamp microseconds too: do not compare JS Date truncations.
         const sql = `SELECT to_jsonb(t) AS row FROM (SELECT * FROM assist_intake.${table} ORDER BY ${order}) t`;
-        assert.deepEqual(
-          (await restored.query(sql)).rows,
-          (await owner.query(sql)).rows,
-        );
+        const originalRows = (await owner.query(sql)).rows;
+        const restoredRows = (await restored.query(sql)).rows;
+        assert.deepEqual(restoredRows, originalRows);
+        evidence.restoreTables.push({table,sourceRows:originalRows.length,restoredRows:restoredRows.length,exactMatch:true});
       }
       if(privatePilot){
         for(const seq of ['contacts_id_seq','staff_events_id_seq','content_events_id_seq','ai_policy_events_id_seq','content_document_events_id_seq'])assert.deepEqual((await restored.query(`SELECT last_value,is_called FROM assist_intake.${seq}`)).rows,(await owner.query(`SELECT last_value,is_called FROM assist_intake.${seq}`)).rows);

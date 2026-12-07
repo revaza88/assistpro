@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "status": "proposal-only-not-applied",
+  "requiresSeparateApproval": true,
+  "target": {"project":"assist.ge","applicationId":"pUwwUggxlSMtbimkuuNPh","composeId":"7dFwmynNZPZifsaMys4O0"},
+  "hosting": {
+    "preferredBuildPath": "existing Dockerfile",
+    "before": {"builder":"Nixpacks1.41.0","node":"20.19.5","install":"npm install --include=optional && npm install --no-save @rollup/rollup-linux-x64-gnu@4.24.4","build":"npm run build","start":"npm start","port":3500},
+    "after": {"builder":"Dockerfile","dockerfile":"Dockerfile","context":".","node":"24","installBuild":"npm ci --include=dev","installRuntime":"npm ci --omit=dev --ignore-scripts","start":"node dist/index.js","runtimeUser":"node","port":3500},
+    "removeEnvironmentNames": ["NIXPACKS_NODE_VERSION","NIXPACKS_INSTALL_CMD","NIXPACKS_BUILD_CMD","NIXPACKS_START_CMD"],
+    "buildArguments": {"source":"node scripts/prepare-release.mjs in the trusted clean source checkout for this deployment","names":["RELEASE_COMMIT","RELEASE_TREE","RELEASE_DIRTY"],"fixedShaInConfigurationAllowed":false},
+    "keepDisabled": {"INTAKE_MODE":"disabled","CHAT_MODE":"disabled","AI_PILOT_MODE":"disabled","STAFF_PILOT_MODE":"disabled","TEST_STAFF_MODE":"disabled","INTEGRATION_MODE":"disabled","INDEXING_ENABLED":"false"},
+    "domainAndPortChange": false,
+    "mainMergeOrDeploymentAuthorized": false,
+    "rollbackImageId": "sha256:2967a01c0a7f8de4cb6b9ca776d00c4c7bc0be83caf6f1a64966000a3f4b1f3b",
+    "rollbackImageDurablyRetainedAndTested": false
+  },
+  "productionStorageDesign": {
+    "databaseInfrastructure": "existing PostgreSQL17 named volume; do not recreate",
+    "activation": "not implemented or enabled by this proposal; preserve numeric-loopback test-only guards",
+    "network": "existing assistge-assistinfrastructure-gkq85y_assist-private, subject to approved staging attachment",
+    "publicDatabasePort": false,
+    "tls": "Security owner must approve same-host transport; cross-host requires verified TLS identity (verify-full), never rejectUnauthorized=false",
+    "roles": {"migrator":"DDL and eight checksum-verified migrations; not an app credential","runtime":"explicit table/column grants, no superuser/DDL/immutable history deletion","backup":"only approved dump/read privileges","inventory":"metadata/read-only role for approved inventory only"},
+    "credentials": "secret mounts or approved secret manager; no Git, build args, client bundle or chat",
+    "identity": "approved organizational OIDC/PKCE IdP with MFA, role/assignee mapping, revocation and recovery acceptance; synthetic accounts are excluded",
+    "retention": "data owner decision pending; no automatic deletion or real import now",
+    "migrationFiles": ["001-intake.sql","002-file-import-journal.sql","003-test-staff-acceptance.sql","004-staff-pilot.sql","005-private-pilot.sql","006-integration-outbox.sql","007-intake-lifecycle.sql","008-content-documents.sql"]
+  }
+}

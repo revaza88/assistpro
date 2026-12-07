@@ -28,11 +28,21 @@ export async function createReleaseManifest(publicDirectory, source) {
   if (!assets.some(asset => asset.path.endsWith('.js')) || !assets.some(asset => asset.path.endsWith('.css'))) throw new Error('Release must contain its initial JS and CSS');
   return { schema_version: 1, commit: sha(source.commit, 'commit'), tree: sha(source.tree, 'tree'), dirty: source.dirty ?? null, built_at: new Date().toISOString(), assets };
 }
-function git(...args) { try { return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } }
-export function releaseSource(env = process.env) {
+function git(cwd, ...args) { try { return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } }
+export function releaseSource(env = process.env, { cwd = process.cwd() } = {}) {
   if (env.RELEASE_DIRTY && !['true', 'false'].includes(env.RELEASE_DIRTY)) throw new Error('RELEASE_DIRTY must be true or false');
-  const status = git('status', '--porcelain');
-  return { commit: env.RELEASE_COMMIT || git('rev-parse', 'HEAD'), tree: env.RELEASE_TREE || git('rev-parse', 'HEAD^{tree}'), dirty: env.RELEASE_DIRTY ? env.RELEASE_DIRTY === 'true' : status === null ? null : status.length > 0 };
+  const supplied = { commit: sha(env.RELEASE_COMMIT, 'commit'), tree: sha(env.RELEASE_TREE, 'tree'), dirty: env.RELEASE_DIRTY ? env.RELEASE_DIRTY === 'true' : null };
+  const commit = git(cwd, 'rev-parse', 'HEAD'), tree = git(cwd, 'rev-parse', 'HEAD^{tree}'), status = git(cwd, 'status', '--porcelain');
+  if (commit && tree && status !== null) {
+    const actual = { commit, tree, dirty: status.length > 0 };
+    for (const key of ['commit', 'tree', 'dirty']) if (supplied[key] !== null && supplied[key] !== actual[key]) throw new Error(`RELEASE_${key.toUpperCase()} contradicts the actual Git checkout`);
+    return actual;
+  }
+  // A Git-less build must receive the complete identity from its trusted source
+  // checkout. Partial metadata must never look like a verified clean release.
+  const fields = Object.values(supplied).filter(value => value !== null).length;
+  if (fields && fields !== 3) throw new Error('Git-less builds require RELEASE_COMMIT, RELEASE_TREE and RELEASE_DIRTY together');
+  return supplied;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const manifest = await createReleaseManifest('dist/public', releaseSource());

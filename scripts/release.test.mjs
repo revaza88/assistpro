@@ -5,10 +5,35 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { createReleaseManifest } from './release-manifest.mjs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createReleaseManifest, releaseSource } from './release-manifest.mjs';
+import { prepareRelease } from './prepare-release.mjs';
 import { auditRelease } from './audit-release.mjs';
 
 const source = { commit: 'a'.repeat(40), tree: 'b'.repeat(40), dirty: false };
+
+test('release source requires complete metadata in a Git-less build', () => fixture(async directory => {
+  assert.deepEqual(releaseSource({}, {cwd:directory}), {commit:null,tree:null,dirty:null});
+  const env={RELEASE_COMMIT:source.commit,RELEASE_TREE:source.tree,RELEASE_DIRTY:'false'};
+  assert.deepEqual(releaseSource(env,{cwd:directory}),source);
+  for(const key of Object.keys(env)){const partial={...env};delete partial[key];assert.throws(()=>releaseSource(partial,{cwd:directory}),/together/);}
+  assert.throws(()=>releaseSource({...env,RELEASE_DIRTY:'maybe'},{cwd:directory}));
+  assert.throws(()=>releaseSource({...env,RELEASE_COMMIT:'not-a-sha'},{cwd:directory}));
+  assert.throws(()=>prepareRelease(directory),/clean Git/);
+}));
+test('trusted release inputs reject dirty source and identity contradictions', {skip:spawnSync('git',['--version']).status!==0}, () => fixture(async directory => {
+  const run=(...args)=>execFileSync('git',['-c','commit.gpgsign=false','-c',`core.hooksPath=${path.join(directory,'disabled-hooks')}`,...args],{cwd:directory,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+  run('init','--quiet');run('add','.');run('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','Synthetic source');
+  const actual=releaseSource({}, {cwd:directory});assert.equal(actual.dirty,false);
+  assert.deepEqual(prepareRelease(directory).buildArguments,{RELEASE_COMMIT:actual.commit,RELEASE_TREE:actual.tree,RELEASE_DIRTY:'false'});
+  const verified={RELEASE_COMMIT:actual.commit,RELEASE_TREE:actual.tree,RELEASE_DIRTY:'false'};
+  assert.deepEqual(releaseSource(verified,{cwd:directory}),actual);
+  for(const override of [{RELEASE_COMMIT:'c'.repeat(40)},{RELEASE_TREE:'d'.repeat(40)},{RELEASE_DIRTY:'true'}])assert.throws(()=>releaseSource({...verified,...override},{cwd:directory}),/contradicts/);
+  await writeFile(path.join(directory,'index.html'),'Changed source');
+  assert.equal(releaseSource({}, {cwd:directory}).dirty,true);
+  assert.throws(()=>releaseSource(verified,{cwd:directory}),/contradicts/);
+  assert.throws(()=>prepareRelease(directory),/clean Git/);
+}));
 async function fixture(run) {
   const directory = await mkdtemp(path.join(tmpdir(), 'assist-release-'));
   try {
