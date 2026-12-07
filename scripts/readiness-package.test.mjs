@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import {baseRuntimeGrants,staffRuntimeGrants} from './lib/runtime-grants.mjs';
 import {encryptedFixtureRoundTrip} from './lib/encrypted-fixture.mjs';
 import {benchmark,scoreComparison} from './lib/provider-benchmark.ts';
+import {captureRollback} from './lib/rollback-capture.mjs';
+import {mkdtemp,access,rm} from 'node:fs/promises';
+import {writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
 test('runtime grant package rejects injection and excludes test receipts and schema ownership in production proposal',()=>{
  for(const role of ['postgres','public','assist_runtime; DROP SCHEMA public','assist_test_x--','assist_test_'+ 'x'.repeat(64)])for(const fn of [baseRuntimeGrants,staffRuntimeGrants])assert.throws(()=>fn(role));
  const sql=baseRuntimeGrants('assist_runtime')+staffRuntimeGrants('assist_runtime');
@@ -12,6 +17,21 @@ test('runtime grant package rejects injection and excludes test receipts and sch
 });
 test('encrypted dump helper refuses paths outside disposable QA before any tool or file access',async()=>{
  await assert.rejects(encryptedFixtureRoundTrip(Buffer.from('synthetic'),'.'),/disposable/);
+});
+test('rollback capture fails closed for wrong targets, stopped containers and foreign project labels',async()=>{
+ let calls=0;const docker=()=>{calls++;return JSON.stringify([{State:{Running:true},Config:{Labels:{'com.docker.compose.project':'another-project'}}}]);};
+ await assert.rejects(captureRollback({docker,container:'bad;id',directory:'unused',service:'assistpro-xd6gmn'}));assert.equal(calls,0);
+ await assert.rejects(captureRollback({docker,container:'a'.repeat(12),directory:'unused',service:'other-app'}));assert.equal(calls,0);
+ await assert.rejects(captureRollback({docker,container:'a'.repeat(12),directory:'unused',privateProject:'assist-private-proof-'+'a'.repeat(12)}),/Wrong service/);
+ await assert.rejects(captureRollback({docker:()=>JSON.stringify([{State:{Running:false},Config:{Labels:{}}}]),container:'a'.repeat(12),directory:'unused',service:'assistpro-xd6gmn'}));
+ const folder=await mkdtemp(path.join(tmpdir(),'assist-rollback-contract-'));const directory=path.join(folder,'capture');
+ try{
+  const project='assist-private-proof-'+'a'.repeat(12),image='sha256:'+'b'.repeat(64);const commands=[];
+  const failingDocker=args=>{commands.push(args.join(' '));if(args[0]==='inspect')return JSON.stringify([{State:{Running:true},Config:{Labels:{'com.docker.compose.project':project}},Image:image}]);if(args[1]==='inspect')return JSON.stringify([{Id:image}]);if(args[1]==='save')writeFileSync(args[3],'synthetic archive');if(args[1]==='load')throw Error('Synthetic archive load failure');return '';};
+  await assert.rejects(captureRollback({docker:failingDocker,container:'a'.repeat(12),directory,privateProject:project}),/archive load failure/);
+  await assert.rejects(access(path.join(directory,'receipt.json')),{code:'ENOENT'});
+  assert.ok(!commands.some(c=>/stop|service update|container rm/.test(c)),'Capture failure must not stop or replace the running service');
+ }finally{assert.equal(path.dirname(folder),path.resolve(tmpdir()));assert.ok(path.basename(folder).startsWith('assist-rollback-contract-'));await rm(folder,{recursive:true,force:true});}
 });
 test('offline provider scoring preserves 72 synthetic cases, detects unsafe prices, missing cases and fixture mislabelling',()=>{
  assert.equal(benchmark.length,72);assert.deepEqual([...new Set(benchmark.map(c=>c.language))].sort(),['en','ka','ru']);

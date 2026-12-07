@@ -9,6 +9,7 @@ import path from 'node:path';
 import {auditRelease} from './audit-release.mjs';
 import {freemem} from 'node:os';
 import {prepareRelease} from './prepare-release.mjs';
+import {captureRollback} from './lib/rollback-capture.mjs';
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 assert.equal(git('status','--porcelain'),'','Use a clean committed checkout; never hide local changes');
 assert.ok(freemem()>=1024**3,'Local image build needs at least1GiB available RAM; do not exhaust the host or substitute an unverified old image');
@@ -25,7 +26,7 @@ await mkdir('.artifacts/private-staging',{recursive:true});const folder=await mk
 const env={...process.env,ASSIST_PRIVATE_IMAGE:project+':'+commit.slice(0,12),ASSIST_PRIVATE_COMMIT:commit,ASSIST_PRIVATE_TREE:tree,ASSIST_PRIVATE_PORT:String(port)};
 const docker=(args)=>execFileSync('docker',['--context',context,...args],{env,encoding:'utf8',maxBuffer:32*1024*1024,timeout:args.includes('build')?900000:120000});
 const compose=(...args)=>docker(['compose','--project-name',project,'--file','compose.private-staging.yaml',...args]);
-let started=false;
+let started=false,rollbackTag;
 try{
  const configuration=compose('config');await writeFile(path.join(folder,'compose.txt'),configuration);
  await writeFile(path.join(folder,'build.txt'),compose('build'));
@@ -34,6 +35,9 @@ try{
  let health;for(let n=0;n<80;n++){try{const r=await fetch(origin+'/health',{signal:AbortSignal.timeout(2000)});if(r.ok){health=await r.json();break;}}catch{}await new Promise(r=>setTimeout(r,250));}
  assert.ok(health,'Staging HTTP health unavailable; inspect isolated container diagnostics');
  assert.match(health?.node?.version??'',/^v24\./);
+ const container=compose('ps','--quiet','web').trim();
+ const rollback=await captureRollback({docker,container,directory:path.join(folder,'rollback'),privateProject:project});
+ rollbackTag=rollback.rollbackTag;
  const release=await auditRelease(origin,commit);
  await assert.rejects(auditRelease(origin,parent),/different commit/);
  assert.equal((await(await fetch(origin+'/api/chat/config')).json()).enabled,false);
@@ -41,9 +45,9 @@ try{
  assert.equal((await fetch(origin+'/staff/requests')).status,404);
  assert.equal((await fetch(origin+'/sitemap.xml')).status,503);
  assert.match((await fetch(origin+'/')).headers.get('x-robots-tag')??'',/noindex/);
- const record={sourceCommit:commit,sourceTree:tree,clean:true,node:health.node.version,release,wrongCommitRejected:true,chatEnabled:false,indexing:false,intakeEnabled:false,privateStaffEnabled:false,externalMessages:0,productionTouched:false,pass:true};
+ const record={sourceCommit:commit,sourceTree:tree,clean:true,node:health.node.version,release,rollbackRehearsal:{image:rollback.image,archiveSha256:rollback.archiveSha256,archiveBytes:rollback.archiveBytes,archiveLoadVerified:true,originalStillRunning:true,scope:'isolated-rehearsal-not-production-capture'},wrongCommitRejected:true,chatEnabled:false,indexing:false,intakeEnabled:false,privateStaffEnabled:false,externalMessages:0,productionTouched:false,pass:true};
  await writeFile(path.join(folder,'result.json'),JSON.stringify(record,null,2)+'\n');console.log(JSON.stringify({...record,evidenceDirectory:folder}));
 }catch(error){
  if(started){try{const logs=compose('logs','--no-color');await writeFile(path.join(folder,'container.log'),logs);console.error(logs);}catch{}}
  throw error;
-}finally{if(started)compose('down','--remove-orphans');}
+}finally{if(started)compose('down','--remove-orphans');if(rollbackTag)docker(['image','rm',rollbackTag]);}

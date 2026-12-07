@@ -1,5 +1,10 @@
 # Final private acceptance — 2026-12-04
 
+Current authorization and resumable launch state:
+[AUTONOMOUS_LAUNCH_2026_12_08.md](AUTONOMOUS_LAUNCH_2026_12_08.md).
+Conditional merge/release is now authorized by the user, but actual host rollback capture
+and hosting-stage acceptance are still prerequisites; public features remain disabled.
+
 2026-12-08 continuation: [Concrete release bundle, shared DB grants, encrypted synthetic
 recovery, offline provider benchmark and single release checklist](RELEASE_CLOSURE_PACKAGE_2026_12_08.md).
 All artifacts are review-only; live changes and public switches still require separate approval.

@@ -1,0 +1,18 @@
+{
+  "schemaVersion":1,
+  "sourceBeforeThisStage":"2cdd23cb8682c99474c0be0cad00daa07bcd81fa",
+  "authorization":{"conditionalMainMergeAndRelease":true,"source":"user AUTONOMOUS RELEASE & PRODUCTION LAUNCH instruction","conditions":["successful exact-head CI and private staging","protected current-image/config capture and validated rollback","no extra access acquisition","unready public features remain disabled"]},
+  "productionChanged":false,
+  "tasks":[
+    {"id":"HOST_ACCESS","priority":"P0","owner":"existing host administrator","state":"blocked","dependency":"existing host SSH authorization","acceptance":"authorized host shell can capture only assistpro-xd6gmn without granting new access","evidence":"Dokploy Server Terminal Authentication failed; application Docker Terminal works but has no docker client or host mounts; no local SSH config/agent available"},
+    {"id":"ROLLBACK","priority":"P0","owner":"release engineer","state":"implemented-awaiting-exact-head-ci-and-real-host-capture","dependency":"HOST_ACCESS","acceptance":"capture actual current image ID plus root-only config; save/load archive with matching image ID; current container remains running","evidence":["scripts/capture-host-rollback.mjs","scripts/lib/rollback-capture.mjs","scripts/private-staging-qa.mjs"]},
+    {"id":"STAGING","priority":"P0","owner":"QA/release engineer","state":"exact-head-ci-required","dependency":"clean candidate","acceptance":"Node24 runtime; exact commit/tree;11 initial hashes; wrong SHA rejected; public flags disabled; rollback rehearsal successful","evidence":[".github/workflows/ci.yml","scripts/private-staging-qa.mjs"]},
+    {"id":"RELEASE","priority":"P0","owner":"release engineer","state":"blocked","dependency":["HOST_ACCESS","ROLLBACK","STAGING"],"acceptance":"only after required proofs, merge checked source and apply approved Dokploy Dockerfile diff; verify HTTPS/release/assets/pages or rollback"},
+    {"id":"PRODUCTION_INTAKE_IDENTITY","priority":"P1","owner":"data/identity administrator","state":"disabled","dependency":"approved private network/roles/secrets/IdP MFA/retention","acceptance":"real account lifecycle and persistent receipt verified; no FileStorage activation"},
+    {"id":"OFFSITE","priority":"P1","owner":"operations/data owner","state":"blocked","dependency":"authorized destination/key custodian/RPO/RTO","acceptance":"another-host populated restore;15 tables/IDs/history/outbox/budget match; measured RPO/RTO","evidence":"Existing AES256 same-host fixture remains separate; no real data transfer"},
+    {"id":"REAL_AI","priority":"P1","owner":"AI/content owner","state":"disabled","dependency":"approved account/model/data terms/budget","acceptance":"same72-case multilingual real evaluation with human review; no invented prices","evidence":"fixture/offline scorer only"},
+    {"id":"WINDOWS_DEVICE","priority":"P1","owner":"QA/human reviewer","state":"blocked","dependency":"sufficient Windows RAM/physical device","acceptance":"unchanged performance gates and actual device checks; Linux not substituted"},
+    {"id":"AGGREGATE_MONITORING","priority":"P2","owner":"operations","state":"deferred","dependency":"privacy policy and approved alert channel","acceptance":"no transcript/contact logging; no unauthorized notifications"}
+  ],
+  "resume":"Do not repeat human request1 receipt or rebuild product features. Resume at actual host authorization/capture, then verified staging, then conditional release. Keep all public chat/intake/indexing/notifications off until their own readiness acceptance."
+}
