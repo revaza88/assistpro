@@ -4,6 +4,7 @@ import { randomUUID, randomBytes, createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Pool } from "pg";
+import { encryptedFixtureRoundTrip } from './lib/encrypted-fixture.mjs';
 import { migratePostgresTest } from "./migrate-postgres-test.ts";
 import { seedSyntheticStaff, grantStaffTest } from "./seed-staff-test.ts";
 import {operationalChecks} from './operational-checks.mjs';
@@ -663,7 +664,12 @@ export async function staffScenario({
       "-Fc",
     ]);
     const backup = path.join(dir, "synthetic-staff.dump");
-    await writeFile(backup, dump);
+    let restoreDump=dump;
+    if(process.env.SYNTHETIC_ENCRYPTED_RESTORE==='true'){
+      const encrypted=await encryptedFixtureRoundTrip(dump,dir);
+      restoreDump=encrypted.dump;evidence.encryptedRecovery=encrypted.evidence;
+    }
+    await writeFile(backup, restoreDump);
     evidence.backupSha256 = createHash("sha256").update(dump).digest("hex");
     evidence.backupBytes = dump.length;
     evidence.backupDurationMs = Date.now() - backupStartedAt;

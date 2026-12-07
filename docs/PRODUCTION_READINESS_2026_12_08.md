@@ -1,5 +1,9 @@
 # ASSIST — საწარმოო მზადყოფნის კანდიდატი, 8 დეკემბერი 2026
 
+შემდგომი კონკრეტული პაკეტი: [RELEASE_CLOSURE_PACKAGE_2026_12_08.md](RELEASE_CLOSURE_PACKAGE_2026_12_08.md).
+იგი ამატებს review bundle-ს, საერთო grants renderer-ს, დაშიფრული synthetic dump-ის
+restore-სა და offline provider scorer-ს; ქვემოთ მოცემული production ბარიერები კვლავ მოქმედებს.
+
 გაგრძელების საფუძველი8c14bcd; main64551e2. სამუშაო ხე საწყისად სუფთა იყო;
 PR10 Draft/open. Git/worktree და ხელმისაწვდომი ჩატების metadata-ში სხვა ამავე branch-ის
 მიმდინარე ავტორის ცვლილება არ გამოვლენილა; შემდგომი უცნობი ცვლილება არ გადაიწეროს.

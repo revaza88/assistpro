@@ -1,5 +1,9 @@
 # Final private acceptance — 2026-12-04
 
+2026-12-08 continuation: [Concrete release bundle, shared DB grants, encrypted synthetic
+recovery, offline provider benchmark and single release checklist](RELEASE_CLOSURE_PACKAGE_2026_12_08.md).
+All artifacts are review-only; live changes and public switches still require separate approval.
+
 2026-12-08: [Production readiness gates, proposed Dokploy diff and rollback](PRODUCTION_READINESS_2026_12_08.md).
 Release preparation now rejects Git metadata that contradicts its checkout; `npm run release:inputs`
 reads clean trusted source identity without changing hosting. The production configuration is a

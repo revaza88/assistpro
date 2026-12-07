@@ -1,5 +1,8 @@
 # ინვენტარიზაციის შეფასების საზღვარი — 8 დეკემბერი 2026
 
+დამოუკიდებელი machine-readable კონტრაქტი: [inventory-calculator.spec.json](inventory-calculator.spec.json).
+ეს specification-ია, არა ჩართული ფასის მოდული; 10%/charge base/expert approval დაუმტკიცებელია.
+
 კოდში ძიება (`client/src`, `server`, `src/shared`) ცალკე inventory/SKU calculator-ს
 არ აჩვენებს. `src/shared/pricing.ts` არის ბუღალტრული დემო: documents/employees/VAT/type.
 ინგლისურ მომსახურების აღწერაში Inventory Accounting-ის ხსენება ფასის მოდული არ არის.

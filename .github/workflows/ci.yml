@@ -43,6 +43,11 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run qa:content
+      - name: Prepare clean release review bundle and frozen provider comparison
+        run: |
+          npm run release:bundle
+          npm run qa:provider-comparison
+          gpg --version
       - run: npm run build
       - name: Mobile Lighthouse median performance budgets (private loopback only)
         env:
@@ -69,10 +74,14 @@ jobs:
           node node_modules/@lhci/cli/src/cli.js collect --config=lighthouserc.cjs
           node node_modules/@lhci/cli/src/cli.js assert --config=lighthouserc.cjs
       - name: Isolated PostgreSQL 17 integration and populated backup restore
+        env:
+          SYNTHETIC_ENCRYPTED_RESTORE: 'true'
         run: npm run qa:postgres -- --api-only --staff --private-pilot --integrations
       - name: Install isolated browser QA driver (not an application dependency)
         run: npm install --prefix .artifacts/browser-runtime --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.62.1
       - name: Full private browser pilot and document import
+        env:
+          SYNTHETIC_ENCRYPTED_RESTORE: 'true'
         run: |
           export NODE_PATH="$PWD/.artifacts/browser-runtime/node_modules"
           export BROWSER_EXECUTABLE="$(command -v google-chrome)"
@@ -139,4 +148,15 @@ jobs:
           name: reviewed-runtime
           retention-days: 30
           path: dist/
+          if-no-files-found: error
+      - name: Retain review package without secrets or database archives
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-readiness-package
+          retention-days: 30
+          path: |
+            .artifacts/release-bundle/*/plan.json
+            .artifacts/release-bundle/*/runtime-grants.review.sql
+            .artifacts/provider-comparison/benchmark.json
+            .artifacts/private-staging/*/result.json
           if-no-files-found: error

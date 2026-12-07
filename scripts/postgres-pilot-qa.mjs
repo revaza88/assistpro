@@ -1,3 +1,4 @@
+import { baseRuntimeGrants } from './lib/runtime-grants.mjs';
 // Creates ONE disposable LOCAL PostgreSQL fixture. Never connects to Dokploy.
 import assert from 'node:assert/strict';
 import {spawn,spawnSync,execFileSync} from 'node:child_process';
@@ -30,14 +31,7 @@ const runtimeRole='assist_test_runtime';
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function readyDatabase(pool){for(let n=0;n<100;n++){try{await pool.query('SELECT 1');return;}catch{}await delay(100);}throw Error('Isolated PostgreSQL unavailable');}
 async function grant(databasePool){
- await databasePool.query(`GRANT USAGE ON SCHEMA assist_intake TO ${runtimeRole};
- GRANT SELECT ON assist_intake.contacts,assist_intake.job_applications TO ${runtimeRole};
- GRANT INSERT(payload,idempotency_key,payload_fingerprint,assignee,demo_estimate) ON assist_intake.contacts TO ${runtimeRole};
- GRANT INSERT(payload) ON assist_intake.job_applications TO ${runtimeRole};
- GRANT UPDATE(notification,attempts) ON assist_intake.contacts TO ${runtimeRole};
- GRANT SELECT ON assist_intake.test_staff_receipts TO ${runtimeRole};
- GRANT INSERT(request_id,actor) ON assist_intake.test_staff_receipts TO ${runtimeRole};
- GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA assist_intake TO ${runtimeRole};`);
+ await databasePool.query(baseRuntimeGrants(runtimeRole));
 }
 async function startApp(databaseUrl,disabled=false,staffOptions={}){
  const socket=createServer().listen(0,'127.0.0.1');await once(socket,'listening');const port=socket.address().port;await new Promise(r=>socket.close(r));
