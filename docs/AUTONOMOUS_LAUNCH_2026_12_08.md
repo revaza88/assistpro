@@ -1,5 +1,14 @@
 # ავტონომიური გამოშვების მიმდინარე მდგომარეობა
 
+რეალური PostgreSQL metadata-ს წვდომის ბლოკერი ამავე დავალებაში დაიხურა existing
+compose container Terminal-ით: [sanitized evidence](qa/2026-12-08-launch/postgres-metadata.json).
+17.12/7550kB; user schemas მხოლოდ public/0 base tables; assist_intake არ არსებობს;
+assist_runtime/migrator/backup არ არსებობს. Owner assistpro superuser-ია; app-ში
+მისი credential-ის გამოყენება დაუშვებელია. ssl=off/log_statement=none; მონაცემები,
+პაროლი ან archive არ წაკითხულა. PGOPTIONS read-only+timeout და BEGIN READ ONLY /
+ROLLBACK შესრულდა, DDL/GRANT/restore არა. შესაბამისად SQL metadata-სთვის ახალ
+წვდომას აღარ ვითხოვთ; production schema/roles/identity activation მაინც ღიაა.
+
 ახალი მომხმარებლის ინსტრუქცია main merge-სა და უსაფრთხო გამოშვებას პირობითად
 უშვებს. ძველი „ნებისმიერ შემთხვევაში არ merge“ ისტორიული შეზღუდვა ამ ინსტრუქციით
 შეიცვალა; staging/rollback/წვდომის პირობები არ მოხსნილა. საჯარო intake/AI/indexing/
