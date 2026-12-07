@@ -1,5 +1,11 @@
 # Final private acceptance — 2026-12-04
 
+2026-12-08: [Authenticated Dokploy read-only audit](DOKPLOY_READONLY_AUDIT_2026_12_08.md).
+Actual builder=Nixpacks1.41, NIXPACKS_NODE_VERSION=20. Last deployment64551e2 built the
+same image SHA2967a01c…4b1f3b now running. Embedded commit/tree/dirty remain null.
+PostgreSQL17.12/persistent named volume and daily backup archives verified; website
+has no data mount/shared PG network/DB env. No Save/Deploy/Restart/restore/SQL executed.
+
 2026-12-07: [new hosting/storage read-only audit, isolated restore and exact access gaps](HOSTING_STORAGE_READINESS_2026_12_07.md).
 Public website still reports Node20.19.5 and null source identity; all8 manifest assets
 match their own hashes. New LHCI development advisories blocked the latest docs CI;

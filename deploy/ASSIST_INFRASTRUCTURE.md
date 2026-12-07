@@ -1,5 +1,13 @@
 # Assist infrastructure — 2026-11-27
 
+2026-12-08 authenticated read-only verification:
+[current panel/container/backup evidence](../docs/DOKPLOY_READONLY_AUDIT_2026_12_08.md).
+PG17.12 and all three containers healthy; named data/backup volumes and private
+network verified. Eleven dump files visible, latest20261207T121716Z; no off-site
+backup configured in this service's Dokploy tabs. Current DB contents not queried;
+the original empty-database result below is historical. Website build actually
+uses Nixpacks/Node20, not the repository Dockerfile. No live changes made.
+
 Dokploy project: `assist.ge`, production environment.
 Compose service: `assist-infrastructure` (`assistge-assistinfrastructure-gkq85y`).
 Dashboard: https://host.marte.team/dashboard/project/hAtHi-5mzzlhRONLpsdGW/environment/qiexmRohcyzhm8aiHSBTS/services/compose/7dFwmynNZPZifsaMys4O0

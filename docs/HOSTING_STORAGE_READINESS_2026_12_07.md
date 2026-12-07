@@ -1,5 +1,11 @@
 # ჰოსტინგის წარმომავლობა და მუდმივი საცავი — 7–8 დეკემბერი 2026
 
+**განახლება8დეკემბერს:** მომხმარებელმა Dokploy-ში შესვლა დაასრულა;
+[ავტორიზებული read-only აუდიტი](DOKPLOY_READONLY_AUDIT_2026_12_08.md) ადასტურებს Nixpacks/Node20 pin-ს,
+deployment64551e2→build/running image-ის დამთხვევას, PG volume/private network-სა და
+11 რეალურ backup archive-ს. ქვემოთ არსებული „authenticated წვდომა არ გვაქვს“ ახლა
+ისტორიულია. Runtime metadata, website-ის PG მიერთება და off-site restore კვლავ ღიაა.
+
 ფარგლები: დამოუკიდებელი read-only production შემოწმება, არსებული გამოშვების
 გზისა და საცავის დაცვების შეფასება, იზოლირებული PostgreSQL QA. არ შესრულებულა
 main merge, deployment, live DB/hosting/env/network ცვლილება ან საჯარო POST.

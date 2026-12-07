@@ -1,0 +1,82 @@
+{
+  "checkedAt": "2026-12-07T20:56:13.435Z",
+  "method": "GET only",
+  "productionChanged": false,
+  "health": {
+    "status": 200,
+    "node": {
+      "version": "v20.19.5",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "uptimeSeconds": 894639
+  },
+  "release": {
+    "status": 200,
+    "commit": null,
+    "tree": null,
+    "dirty": null,
+    "builtAt": "2026-11-27T12:29:02.777Z"
+  },
+  "assets": [
+    {
+      "path": "/assets/chat-copy-CWFOcvzC.js",
+      "status": 200,
+      "hashMatches": true,
+      "bytesMatch": true
+    },
+    {
+      "path": "/assets/createLucideIcon-CxNr_4aI.js",
+      "status": 200,
+      "hashMatches": true,
+      "bytesMatch": true
+    },
+    {
+      "path": "/assets/footer-TO2vXS0S.js",
+      "status": 200,
+      "hashMatches": true,
+      "bytesMatch": true
+    },
+    {
+      "path": "/assets/index-BtxYtz81.css",
+      "status": 200,
+      "hashMatches": true,
+      "bytesMatch": true
+    },
+    {
+      "path": "/assets/index-DDphI3On.js",
+      "status": 200,
+      "hashMatches": true,
+      "bytesMatch": true
+    },
+    {
+      "path": "/assets/jsx-runtime-Dn_YclF2.js",
+      "status": 200,
+      "hashMatches": true,
+      "bytesMatch": true
+    },
+    {
+      "path": "/assets/users-round-B2_e2V2S.js",
+      "status": 200,
+      "hashMatches": true,
+      "bytesMatch": true
+    },
+    {
+      "path": "/theme-init.js",
+      "status": 200,
+      "hashMatches": true,
+      "bytesMatch": true
+    }
+  ],
+  "chat": {
+    "enabled": false,
+    "mode": "disabled",
+    "knowledgeVersion": "public-facts-2026-11-20.1",
+    "testIntakeEnabled": false
+  },
+  "contact": {
+    "status": 200,
+    "xRobots": "noindex,follow",
+    "intakeDisabled": true
+  }
+}
