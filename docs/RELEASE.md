@@ -1,5 +1,11 @@
 # Final private acceptance — 2026-12-04
 
+2026-12-07: [new hosting/storage read-only audit, isolated restore and exact access gaps](HOSTING_STORAGE_READINESS_2026_12_07.md).
+Public website still reports Node20.19.5 and null source identity; all8 manifest assets
+match their own hashes. New LHCI development advisories blocked the latest docs CI;
+narrow toolchain overrides are tested without relaxing audit/performance gates.
+No live hosting/DB changes or deployment occurred.
+
 Frozen runtime `5d6e6dfd72493c4cd5bbf264314a49034a706196`; CI47262313454 succeeded.
 The exact checked `dist/` artifact is retained for 30 days and served locally with Node24.
 See [current acceptance/release/rollback/env checklist](ACCEPTANCE_RELEASE_2026_12_04.md).

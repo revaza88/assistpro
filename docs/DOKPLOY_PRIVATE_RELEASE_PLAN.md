@@ -1,5 +1,10 @@
 # ASSIST — existing Dokploy release gates, 2026-11-30
 
+2026-12-07 update: [current read-only hosting/storage evidence and access request](HOSTING_STORAGE_READINESS_2026_12_07.md).
+Eight migrations001–008 and populated15-table restore are the current private baseline.
+[The user confirmed request1 receipt](HUMAN_ACCEPTANCE_2026_12_07.md); production identity,
+off-site recovery and hosted Git provenance remain separate gates.
+
 Preparation only. No hosting/DB change, new infrastructure, merge or deployment
 has been performed. Use the existing `assist.ge` project: website `assistpro` and
 separate Raw Compose `assist-infrastructure`, identified in
@@ -38,7 +43,7 @@ as production data. Existing importer deliberately accepts synthetic fixtures on
 real import needs its agreed source/reconciliation procedure. Rehearse on a separate
 authorized staging dataset before a live migration.
 
-DB operator takes a separate populated backup before additive migrations001–005,
+DB operator takes a separate populated backup before additive migrations001–008,
 records source image/commit, schema checksums, counts and archive hash. Maintain
 runtime least privilege and separate migrator credentials. New tables include
 editorial approval history and synthetic budget policy/runs/periods; immutable
@@ -56,7 +61,7 @@ IdP service was created in this task.
 Existing backups share the host disk. Operations must select encrypted off-site
 destination and separate key custodian, retention and RPO/RTO (current proposal
 1h/4h, unapproved). Test restore on another host, compare rows, IDs, timestamp
-precision, sequences, source approvals and budget balances. A12-table local
+precision, sequences, source approvals and budget balances. A15-table local
 populated comparison is useful rehearsal, not off-site/disaster recovery proof.
 
 For rollback: first disable intake/chat/staff/private-AI flags and verify503/404
