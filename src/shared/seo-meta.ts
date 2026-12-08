@@ -1,15 +1,11 @@
+import {serviceTitles} from './service-metadata';
 // Lightweight shared page metadata; structured data and full FAQ are separate.
 import {seoDescriptions} from './seo-descriptions';
 import {localizedPath,siteLanguages,splitLocalePath,type SiteLanguage} from './localization';
 const titles: Record<string, [string, string, string]> = {
   '/': ['ბუღალტერია და ბიზნესის მხარდაჭერა', 'Accounting and business support', 'Бухгалтерия и поддержка бизнеса'],
   '/services': ['მომსახურებები', 'Services', 'Услуги'],
-  '/services/accounting': ['ბუღალტრული აუთსორსინგი', 'Outsourced accounting', 'Бухгалтерский аутсорсинг'],
-  '/services/tax': ['საგადასახადო კონსულტაცია', 'Tax consultation in Georgia', 'Налоговые консультации в Грузии'],
-  '/services/legal': ['იურიდიული მომსახურება', 'Legal services', 'Юридические услуги'],
-  '/services/business': ['რეგისტრაცია და ბიზნეს ასისტი', 'Registration and business assistance', 'Регистрация и бизнес-поддержка'],
-  '/services/audit': ['აუდიტი და ანგარიშგება', 'Audit and reporting', 'Аудит и отчётность'],
-  '/services/hr': ['HR მომსახურება', 'HR services', 'HR-услуги'],
+  ...serviceTitles,
   '/industries': ['ინდუსტრიისა და მომსახურებების არჩევა', 'Choose your industry and services', 'Выбор отрасли и услуг'],
   '/calculator': ['ფასის დემო კალკულატორი', 'Demo cost calculator', 'Демо-калькулятор стоимости'],
   '/contact': ['კონტაქტი და მოკლე მოთხოვნა', 'Contact and inquiry', 'Контакты и запрос'],

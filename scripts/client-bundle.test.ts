@@ -8,6 +8,8 @@ import {requestCopy} from '../client/src/lib/request-copy';
 import {calculatorCopy} from '../client/src/lib/calculator-copy';
 import {homeFaqItems} from '../client/src/lib/home-faq-copy';
 import {faqItems} from '../client/src/lib/faq-copy';
+import {serviceOverviewMeta,serviceTitles} from '../src/shared/service-metadata';
+import {pageSeo} from '../src/shared/seo-meta';
 
 test('small eager action labels and home FAQ match full reviewed lazy-route copy in all locales',()=>{
  for(const l of ['ka','en','ru']){
@@ -16,6 +18,14 @@ test('small eager action labels and home FAQ match full reviewed lazy-route copy
   for(const key of Object.keys(actions) as (keyof typeof actions)[])assert.equal(actions[key],full[key]);
   assert.deepEqual(homeFaqItems(l),faqItems(l).filter(([id])=>['multiple','price','scope'].includes(id)));
  }
+});
+
+test('homepage service metadata stays identical to canonical localized SEO without loading unrelated routes',()=>{
+ assert.equal(Object.keys(serviceTitles).length,6);
+ for(const path of Object.keys(serviceTitles))for(const language of ['ka','en','ru']){
+  const full=pageSeo(path,language);assert.deepEqual(serviceOverviewMeta(path,language),{label:full.label,description:full.description});
+ }
+ assert.throws(()=>serviceOverviewMeta('/contact','ka'),/Unknown service/);
 });
 
 test('eager Georgian bootstrap reuses the initialized dictionary without a language-change event',async()=>{

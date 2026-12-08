@@ -48,3 +48,24 @@ test('release tool contract rejects transcripts, contact fields and outbound act
  assert.throws(()=>runConsultantTool({name:'send-email',selection}));
  assert.equal(chatRequest.safeParse({...initial('ka'),email:'synthetic@example.invalid'}).success,false);
 });
+
+const specialistQuestions={
+ ka:['საგადასახადო საკითხი: უცხოეთიდან პროგრამულ მომსახურებას ვყიდულობ; დღგ და უკუდაბეგვრა როგორ განისაზღვრება?', 'საგადასახადო საკითხი: შერეული საქმიანობის დღგ-ის ჩათვლა მაინტერესებს; დოკუმენტები ჯერ არ მაქვს.', 'საგადასახადო საკითხი: ძველ სტატიაში ნაპოვნი წესი დღეს მოქმედებს? გადამოწმება მჭირდება.'],
+ en:['Tax question: imported software services and reverse-charge VAT; what facts must a specialist review?', 'Tax question: mixed taxable activities and VAT deductions; my documents are incomplete.', 'Tax question: does a rule in an old article still apply? I need current verification.'],
+ ru:['Налоговый вопрос: импорт программных услуг и обратное начисление НДС; нужна проверка специалиста.', 'Налоговый вопрос: смешанная деятельность и вычет НДС; документы пока неполные.', 'Налоговый вопрос: действует ли правило из старой статьи? Нужна актуальная проверка.'],
+} as const;
+for(const language of ['ka','en','ru'] as const){
+ for(const [index,message] of specialistQuestions[language].entries())test(`release ${language}: complex tax case ${index} cites only approved scope and hands off`,async()=>{
+  const input={...initial(language),message},before=structuredClone(input),reply=await answerChat(input);
+  assert.deepEqual(input,before);assert.equal(reply.requiresSpecialist,true);assert.equal(reply.basis,'source');
+  assert.equal(reply.text,source('tax',language).text);assert.equal(reply.sources[0].href,source('tax',language).href);
+  assert.ok(reply.context.selection.services.includes('tax-advice'));
+  for(const selected of input.context.selection.services)assert.ok(reply.context.selection.services.includes(selected));
+  assert.doesNotMatch(reply.text,/\b\d+(?:[.,]\d+)?\s*(?:%|GEL|USD|₾)/i);
+ });
+ test(`release ${language}: no facts are invented for an unrelated question and no selection is lost`,async()=>{
+  const reply=await answerChat({...initial(language),message:language==='ka'?'მთვარეზე რამდენი ვულკანია?':language==='en'?'How many volcanoes are on the Moon?':'Сколько вулканов на Луне?'});
+  assert.equal(reply.basis,'unverified');assert.equal(reply.requiresSpecialist,true);assert.match(reply.text,/info@assist.ge/);
+  assert.deepEqual(reply.context.selection,initial(language).context.selection);
+ });
+}

@@ -71,7 +71,7 @@ jobs:
             exit 1
           fi
           export CHROME_PATH="$(command -v google-chrome)"
-          node node_modules/@lhci/cli/src/cli.js collect --config=lighthouserc.cjs
+          node scripts/lighthouse-environment.mjs
           node node_modules/@lhci/cli/src/cli.js assert --config=lighthouserc.cjs
       - name: Preserve all three performance runs and individual outliers
         if: always()
@@ -127,6 +127,7 @@ jobs:
             .lighthouseci/lhr-*.json
             .artifacts/dependency-audit.json
             .artifacts/performance-summary.json
+            .artifacts/lighthouse-environment.json
             .artifacts/public-route-audit/*.json
             .artifacts/public-route-audit/*.png
           if-no-files-found: error
