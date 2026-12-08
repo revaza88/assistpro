@@ -34,7 +34,7 @@
     "pm2:restart": "pm2 restart assistpro",
     "pm2:logs": "pm2 logs assistpro",
     "health": "curl -f http://localhost:3000/health || curl -f http://localhost:5000/health",
-    "test": "node --import tsx --test server/integrations/integrations.test.ts server/chat/complex-evaluation.test.ts server/chat/private-pilot.test.ts server/chat/consultant.test.ts server/chat/content-pilot.test.ts server/chat/content-documents.test.ts server/staff/staff.test.ts server/staff/lifecycle.test.ts server/staff/document-reader.test.ts server/chat/evaluation.test.ts server/test-staff.test.ts server/chat/chat.test.ts server/storage.test.ts server/postgres-storage.test.ts server/inquiry.test.ts server/pricing.test.ts server/seo.test.ts server/http.test.ts scripts/browser-policy.test.ts scripts/client-bundle.test.ts scripts/brand-assets.test.ts scripts/release.test.mjs scripts/validation-csp.test.ts scripts/color-contrast.test.ts scripts/readiness-package.test.mjs",
+    "test": "node --import tsx --test server/integrations/integrations.test.ts server/chat/complex-evaluation.test.ts server/chat/private-pilot.test.ts server/chat/consultant.test.ts server/chat/content-pilot.test.ts server/chat/content-documents.test.ts server/staff/staff.test.ts server/staff/lifecycle.test.ts server/staff/document-reader.test.ts server/chat/evaluation.test.ts server/test-staff.test.ts server/chat/chat.test.ts server/storage.test.ts server/postgres-storage.test.ts server/inquiry.test.ts server/pricing.test.ts server/seo.test.ts server/http.test.ts scripts/browser-policy.test.ts scripts/client-bundle.test.ts scripts/brand-assets.test.ts scripts/release.test.mjs scripts/validation-csp.test.ts scripts/color-contrast.test.ts scripts/readiness-package.test.mjs server/chat/release-regression.test.ts",
     "audit:release": "node scripts/audit-release.mjs",
     "release:inputs": "node scripts/prepare-release.mjs",
     "audit:seo": "node --import tsx scripts/audit-seo.ts",
@@ -55,7 +55,8 @@
     "demo:private-pilot": "node --import tsx scripts/postgres-pilot-qa.mjs --staff-only --api-only --staff --private-pilot --interactive-demo",
     "qa:private-staging": "node scripts/private-staging-qa.mjs",
     "release:bundle": "node scripts/release-bundle.mjs",
-    "qa:provider-comparison": "node --import tsx scripts/provider-comparison.ts"
+    "qa:provider-comparison": "node --import tsx scripts/provider-comparison.ts",
+    "qa:performance-summary": "node scripts/lighthouse-summary.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

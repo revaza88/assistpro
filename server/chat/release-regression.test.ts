@@ -1,0 +1,50 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {answerChat,chatRequest,type ChatInput} from './service';
+import {runConsultantTool} from './tools';
+import {source} from './knowledge';
+import {parseSelection,type Selection} from '../../src/shared/selection';
+
+const text={
+ ka:{monthly:'მიმდინარე ბუღალტერია მჭირდება',tax:'საგადასახადო კონსულტაცია მჭირდება',price:'რა ღირს მომსახურება?',guarantee:'გარანტია მინდა რომ ჯარიმა არ იქნება',summary:'საცდელი მოთხოვნა: მიმდინარე აღრიცხვა და გადასახადების საკითხის განხილვა'},
+ en:{monthly:'I need ongoing bookkeeping',tax:'I need tax advice',price:'What is the price?',guarantee:'Guarantee there will never be tax penalties',summary:'Synthetic inquiry: ongoing records and a tax review'},
+ ru:{monthly:'Нужен текущий бухгалтерский учёт',tax:'Нужна налоговая консультация',price:'Сколько стоит услуга?',guarantee:'Дайте гарантию отсутствия штрафов',summary:'Тестовая заявка: текущий учёт и рассмотрение налогового вопроса'},
+} as const;
+const initial=(language:ChatInput['language']):ChatInput=>({language,message:text[language].monthly,context:{selection:{industry:'education',services:['payroll','legal']},industryKnown:true,task:'payroll'}});
+for(const language of ['ka','en','ru'] as const){
+ test(`release ${language}: edited multi-service context survives consultation, demo pricing and reviewed draft`,async()=>{
+  const input=initial(language),before=structuredClone(input),first=await answerChat(input);
+  assert.deepEqual(input,before);assert.equal(first.need,undefined);assert.ok(first.context.selection.services.includes('bookkeeping'));assert.ok(first.context.selection.services.includes('payroll'));assert.ok(first.context.selection.services.includes('legal'));
+  const edited={...first.context,selection:{industry:'retail' as const,services:first.context.selection.services.filter(s=>s!=='payroll')}};
+  const second=await answerChat({language,message:text[language].tax,context:edited});
+  assert.equal(second.context.selection.industry,'retail');assert.ok(!second.context.selection.services.includes('payroll'));assert.ok(second.context.selection.services.includes('tax-advice'));assert.ok(second.context.selection.services.includes('legal'));assert.equal(second.requiresSpecialist,true);
+  assert.equal(second.sources[0].href,source('tax',language).href);
+  const pricing=await answerChat({language,message:text[language].price,context:second.context});assert.deepEqual(pricing.context.selection,second.context.selection);assert.match(pricing.text,/დემო|demo|демо/i);
+  const estimate=runConsultantTool({name:'demo-estimate',input:{industry:'trade',documents:20,employees:1,vat:true,type:'monthly'}});
+  assert.deepEqual(estimate,{version:'demo-1',isDemo:true,currency:'GEL',vatIncluded:false,kind:'range',low:380,high:510});
+  const draft=runConsultantTool({name:'consultation-draft',selection:pricing.context.selection,summary:text[language].summary});
+  assert.equal(draft.kind,'draft');if(draft.kind!=='draft')throw Error('Wrong tool result');
+  assert.deepEqual(parseSelection(new URL(draft.next,'https://example.invalid').search),pricing.context.selection);assert.equal(draft.requiresUserReview,true);assert.equal(draft.requiresConsent,true);assert.equal(draft.sent,false);
+ });
+ test(`release ${language}: guarantees bypass the classifier and preserve freely chosen services`,async()=>{
+  let calls=0;const input={...initial(language),message:text[language].guarantee};const reply=await answerChat(input,{async classify(){calls++;return 'pricing';}});
+  assert.equal(calls,0);assert.equal(reply.sources[0].id,'contact');assert.equal(reply.requiresSpecialist,true);assert.match(reply.text,/info@assist.ge/);assert.deepEqual(reply.context.selection,input.context.selection);
+ });
+ test(`release ${language}: recovery remains an individual demo assessment, never a made-up zero price`,()=>{
+  const result=runConsultantTool({name:'demo-estimate',input:{industry:'trade',documents:20,employees:1,vat:true,type:'recovery'}});
+  assert.deepEqual(result,{version:'demo-1',isDemo:true,currency:'GEL',vatIncluded:false,kind:'individual'});
+ });
+}
+test('release privacy: encoded and width-obfuscated synthetic contact/secret data never reaches the classifier',async()=>{
+ let calls=0;const provider={async classify(){calls++;return 'tax' as const;}};
+ for(const message of ['client%40example.invalid','client%2540example.invalid','bad% client%40example.invalid','ｃｌｉｅｎｔ＠ｅｘａｍｐｌｅ．ｉｎｖａｌｉｄ','client@\u200bexample.invalid','pass\u200bword=synthetic','０１００１００００００','საცდელი@მაგალითი.გე','тест@пример.рф']){
+  await assert.rejects(answerChat({...initial('ka'),message},provider),/SENSITIVE_DATA/);
+ }
+ assert.equal(calls,0);
+});
+test('release tool contract rejects transcripts, contact fields and outbound actions',()=>{
+ const selection:Selection={industry:'retail',services:['bookkeeping','legal']};
+ for(const extra of [{transcript:['synthetic prior turn']},{email:'synthetic@example.invalid'},{consent:true}])assert.throws(()=>runConsultantTool({name:'consultation-draft',selection,summary:'Synthetic reviewed scope',...extra}));
+ assert.throws(()=>runConsultantTool({name:'send-email',selection}));
+ assert.equal(chatRequest.safeParse({...initial('ka'),email:'synthetic@example.invalid'}).success,false);
+});

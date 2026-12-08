@@ -18,6 +18,12 @@ test('small eager action labels and home FAQ match full reviewed lazy-route copy
  }
 });
 
+test('eager Georgian bootstrap reuses the initialized dictionary without a language-change event',async()=>{
+ assert.equal(i18n.language,'ka');assert.equal(i18n.isInitialized,true);
+ let changes=0;const changed=()=>{changes++;};i18n.on('languageChanged',changed);
+ try{await changeSiteLanguage('ka');assert.equal(changes,0);}finally{i18n.off('languageChanged',changed);}
+});
+
 test('optional translations load on demand and match the reviewed dictionaries', async () => {
   assert.equal(i18n.hasResourceBundle('en', 'translation'), false);
   assert.equal(i18n.hasResourceBundle('ru', 'translation'), false);
@@ -50,6 +56,17 @@ test('public translations have matching keys and no editorial team placeholder',
     assert.doesNotMatch(dictionary.about.ourTeamText, /ვიზუალი მზად|ჩანართი გუნდის|brief insert|visual is ready|краткая вставка|визуальные материалы/i);
   }
   await changeSiteLanguage('ka');
+});
+
+test('initial and repeated active-language requests do not reload resources or broadcast language changes', async()=>{
+  try {
+    for(const language of ['ka','en','ru'] as const){
+      await changeSiteLanguage(language);
+      let changes=0;const changed=()=>{changes++;};i18n.on('languageChanged',changed);
+      try{await changeSiteLanguage(language);await changeSiteLanguage(language);assert.equal(changes,0,language+' redundant language changes');}
+      finally{i18n.off('languageChanged',changed);}
+    }
+  }finally{await changeSiteLanguage('ka');}
 });
 
 test('Tailwind follows lazy routes and shared controls, excluding unreachable prototypes', () => {

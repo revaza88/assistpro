@@ -75,8 +75,13 @@ export const simulationProvider: ChatProvider = {
   },
 };
 export function hasSensitiveData(text: string) {
-  return /\bGE\d{2}[A-Z0-9]{10,}\b|\b\d{11,}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\+?\d[ ()-]*){9,}|პაროლ|password|парол|api[_ -]?key|secret\s*[:=]|\bsk-[\w-]+/i.test(
-    text,
+  // Inspect a bounded canonical copy only; never rewrite, store or forward it.
+  // Malformed percent text must not hide a separately encoded email/identifier.
+  let inspected=text.normalize('NFKC');
+  for(let round=0;round<2;round++)inspected=inspected.replace(/(?:%[0-9a-f]{2})+/gi,value=>{try{return decodeURIComponent(value);}catch{return value;}});
+  inspected=inspected.normalize('NFKC').replace(/[\u200b-\u200d\u2060\ufeff]/g,'');
+  return new RegExp(String.raw`\bGE\d{2}[A-Z0-9]{10,}\b|\b\d{11,}\b|[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_.-]+\.[\p{L}]{2,}|(?:\+?\d[ ()-]*){9,}|პაროლ|password|парол|api[_ -]?key|secret\s*[:=]|\bsk-[\w-]+`, 'iu').test(
+    inspected,
   );
 }
 const copy = {

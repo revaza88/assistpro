@@ -8,6 +8,7 @@ import {mkdtemp,access,rm} from 'node:fs/promises';
 import {writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
+import {summarizeLighthouse} from './lib/lighthouse-summary.mjs';
 test('runtime grant package rejects injection and excludes test receipts and schema ownership in production proposal',()=>{
  for(const role of ['postgres','public','assist_runtime; DROP SCHEMA public','assist_test_x--','assist_test_'+ 'x'.repeat(64)])for(const fn of [baseRuntimeGrants,staffRuntimeGrants])assert.throws(()=>fn(role));
  const sql=baseRuntimeGrants('assist_runtime')+staffRuntimeGrants('assist_runtime');
@@ -43,4 +44,12 @@ test('offline provider scoring preserves 72 synthetic cases, detects unsafe pric
  v=copy();v.observations.find(o=>o.topic==='tax').handoff=false;assert.equal(scoreComparison(v).safetyPass,false);
  v=copy();v.observations[0]=v.observations[1];assert.throws(()=>scoreComparison(v),/Exactly one/);
  v=copy();v.mode='real';assert.throws(()=>scoreComparison(v));
+});
+test('performance summary keeps the failed cold run and rejects missing or incomparable measurements',()=>{
+ const report=(performance,lcp,tbt)=>({file:'synthetic',sha256:'fixture',report:{finalDisplayedUrl:'http://127.0.0.1:5392/',configSettings:{formFactor:'mobile',throttlingMethod:'simulate',throttling:{cpuSlowdownMultiplier:4}},categories:{performance:{score:performance}},audits:{'largest-contentful-paint':{numericValue:lcp},'total-blocking-time':{numericValue:tbt},'cumulative-layout-shift':{numericValue:0}}}});
+ const inputs=[report(.94,2885,139),report(1,970,0),report(1,984,0)],result=summarizeLighthouse(inputs);
+ assert.deepEqual(result.individualOutliers,[1]);assert.equal(result.runs.length,3);assert.equal(result.runs[0].lcp,2885);assert.equal(result.medianTargetsPassed,true);assert.equal(result.medians.lcp,984);
+ assert.throws(()=>summarizeLighthouse(inputs.slice(1)),/three runs/);
+ const mixed=structuredClone(inputs);mixed[0].report.configSettings.formFactor='desktop';assert.throws(()=>summarizeLighthouse(mixed));
+ const broken=structuredClone(inputs);broken[0].report.audits['largest-contentful-paint'].numericValue=NaN;assert.throws(()=>summarizeLighthouse(broken),/measurements/);
 });

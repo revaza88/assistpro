@@ -18,6 +18,9 @@ void i18n.use(initReactI18next).init({
 
 // Load other languages before changing the UI and its document language.
 export async function changeSiteLanguage(language: SiteLanguage) {
+  // The eager Georgian bundle is already active on the first mount. Avoid
+  // duplicate resource work and languageChanged notifications before hydration.
+  if (i18n.isInitialized && i18n.language === language && i18n.hasResourceBundle(language, 'translation')) return;
   if (language !== 'ka' && !i18n.hasResourceBundle(language, 'translation')) {
     const { default: translation } = await translations[language]();
     i18n.addResourceBundle(language, 'translation', translation);

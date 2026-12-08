@@ -73,7 +73,11 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome)"
           node node_modules/@lhci/cli/src/cli.js collect --config=lighthouserc.cjs
           node node_modules/@lhci/cli/src/cli.js assert --config=lighthouserc.cjs
+      - name: Preserve all three performance runs and individual outliers
+        if: always()
+        run: npm run qa:performance-summary
       - name: Isolated PostgreSQL 17 integration and populated backup restore
+        # The original LHCI assertions above remain the acceptance gate.
         env:
           SYNTHETIC_ENCRYPTED_RESTORE: 'true'
         run: npm run qa:postgres -- --api-only --staff --private-pilot --integrations
@@ -122,6 +126,7 @@ jobs:
             .artifacts/postgres-pilot/*/client-journeys.json
             .lighthouseci/lhr-*.json
             .artifacts/dependency-audit.json
+            .artifacts/performance-summary.json
             .artifacts/public-route-audit/*.json
             .artifacts/public-route-audit/*.png
           if-no-files-found: error
