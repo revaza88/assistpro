@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "commit": "5d6e6dfd72493c4cd5bbf264314a49034a706196",
+  "tree": "b1aa892a5743c543c118998e1ca18a268c30877d",
+  "dirty": false,
+  "built_at": "2026-12-04T03:52:38.559Z",
+  "assets": [
+    {
+      "path": "/assets/calculator-context-BDEssvtx.js",
+      "sha256": "0a1da9dcfccbb34b024dcd33f264538b46aed5af115c6d237c848c9bd85abac2",
+      "bytes": 13067
+    },
+    {
+      "path": "/assets/company-I8zruUVi.js",
+      "sha256": "8c36d4ae2d76f9dc02c8e4daba2172bb50424cc2c407e6f7af167d3f0098f72a",
+      "bytes": 638
+    },
+    {
+      "path": "/assets/createLucideIcon-CxNr_4aI.js",
+      "sha256": "f490bae87a094c0b428d03f7804245bb6da13b6162ead7e937b5465d1e6d9fd8",
+      "bytes": 886
+    },
+    {
+      "path": "/assets/footer-C4bZlClU.js",
+      "sha256": "32757834911c50844bd740d7faa214fa5479f581b41bf72313ef9664fd1a16ee",
+      "bytes": 25297
+    },
+    {
+      "path": "/assets/index-B5iZtKdX.js",
+      "sha256": "62fd3ac078f390c584676851723cb1721422981e90642f8f830f5870dd3b81e6",
+      "bytes": 272621
+    },
+    {
+      "path": "/assets/index-CYIOKpqJ.css",
+      "sha256": "533d6bbe517615766d1163be41449bb5f704a3af9ea3d7d2e93f475058b3b5fd",
+      "bytes": 53432
+    },
+    {
+      "path": "/assets/jsx-runtime-Dn_YclF2.js",
+      "sha256": "69d8d9b5752d3eea0762c1d71123a64791e4fb7196449a9d772feae1eb0a43b4",
+      "bytes": 7968
+    },
+    {
+      "path": "/assets/localization-BjfEm6xE.js",
+      "sha256": "bd626af8a450241436901e99daa2c49a50a246ff126d6ffe0d3be65236f89759",
+      "bytes": 388
+    },
+    {
+      "path": "/assets/seo-meta-Ain7x8eI.js",
+      "sha256": "d7676ff5de9981436816db8583cd3670ec129747206b77cd48752e42a619e8a9",
+      "bytes": 15067
+    },
+    {
+      "path": "/assets/users-round-9pUGr_--.js",
+      "sha256": "230b38c9e118de7370712d0dade37f2cd8f95c4d620ea24fdd83852addb6c7cd",
+      "bytes": 1929
+    },
+    {
+      "path": "/theme-init.js",
+      "sha256": "6e510fb292b20ad381aa74cfb032118c5efe1f785e4812721a8bd0f5c8400b41",
+      "bytes": 390
+    }
+  ]
+}

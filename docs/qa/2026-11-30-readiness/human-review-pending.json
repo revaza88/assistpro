@@ -1,0 +1,21 @@
+{
+  "requestId": 1,
+  "environment": "http://127.0.0.1:52403",
+  "syntheticOnly": true,
+  "humanAssessment": "pending",
+  "employee": {
+    "minutes": null,
+    "found": null,
+    "accepted": null,
+    "processed": null,
+    "completed": null,
+    "notes": ""
+  },
+  "supervisor": {
+    "minutes": null,
+    "assigned": null,
+    "historyChecked": null,
+    "notes": ""
+  },
+  "evaluatedAt": null
+}

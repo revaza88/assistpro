@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
-import { requestCopy } from '@/lib/request-copy';
+import { navigationCopy as requestCopy } from '@/lib/navigation-copy';
 import { faqItems } from '@/lib/faq-copy';
 import { Plus } from 'lucide-react';
 

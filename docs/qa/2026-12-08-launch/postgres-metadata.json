@@ -1,0 +1,23 @@
+{
+  "checkedOn":"2026-12-08",
+  "timezone":"Asia/Tbilisi",
+  "method":"Authenticated existing Dokploy compose container Terminal; psql --no-password over existing local socket; SELECT catalog/settings only",
+  "container":"assistge-assistinfrastructure-gkq85y-postgres-1",
+  "containerId":"eba90f200e90",
+  "database":"assistpro",
+  "inspectionRole":"assistpro",
+  "inspectionCredentialIsLeastPrivilege":false,
+  "sessionControls":{"default_transaction_read_only":"on","transaction":"BEGIN READ ONLY / ROLLBACK","statement_timeout":"5s","lock_timeout":"1s","passwordRead":false},
+  "serverVersion":"17.12 (Debian 17.12-1.pgdg12+1)",
+  "databaseSize":"7550 kB",
+  "intakeSchemaExists":false,
+  "intakeRelations":[],
+  "userSchemas":["public"],
+  "publicBaseTables":0,
+  "matchedRoles":[{"rolname":"assistpro","rolsuper":true,"rolcreatedb":true,"rolcreaterole":true,"rolcanlogin":true}],
+  "absentExpectedGroupRoles":["assist_runtime","assist_migrator","assist_backup"],
+  "settings":{"ssl":"off","log_statement":"none","log_connections":"off","log_disconnections":"off","log_min_duration_statement":"-1"},
+  "scope":"metadata only; no application payload SELECT; no DDL/GRANT/migration/restore; no secret-file read",
+  "productionDataOrConfigurationChanged":false,
+  "limits":["This is not production application integration, a least-privilege runtime login, MFA, off-site recovery or a legacy-file inventory","No inference that synthetic15-table restore is present in production","Existing owner must never become application runtime credential","Same-host private transport/TLS decision still requires review before production data access"]
+}

@@ -9,11 +9,17 @@ import { config } from './config';
 import { registerTestStaff } from './test-staff';
 import { registerChat } from './chat/routes';
 import { ContactReplayConflict } from './file-storage';
+import {registerStaffPilot} from './staff/routes';
+import {PostgresStorage} from './postgres-storage';
+import {privateConsultant} from './chat/private-pilot';
 
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  const testStaff = registerTestStaff(app, storage);
-  registerChat(app);
+  const pilot=privateConsultant(storage instanceof PostgresStorage?storage.pool:undefined);
+  registerStaffPilot(app,storage,pilot);
+  // Individual identities replace the legacy shared-token demo, never coexist.
+  const testStaff = process.env.STAFF_PILOT_MODE==='local' ? null : registerTestStaff(app, storage);
+  registerChat(app,pilot?{provider:pilot.provider,resolve:pilot.resolve,available:async()=>Boolean((await pilot.ledger.policy())?.enabled)}:{});
   // Health check endpoint with detailed information
   app.get("/health", (req, res) => {
     const memUsage = process.memoryUsage();
@@ -87,12 +93,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Log the contact submission
       logger.info("Contact saved", { id: contact.id });
+      const queued=process.env.STAFF_PILOT_MODE==='local'&&app.locals.testIntakeEnabled===true;
       
       res.status(201).json({ 
         success: true, 
-        message: testStaff ? "Saved in isolated test storage. Synthetic staff lookup is available; notification is tested separately." : "Saved in local test storage. Employee delivery is not configured.",
+        message: queued ? "Saved in the isolated staff queue. Human acceptance and notification delivery are separate checks." : testStaff ? "Saved in isolated test storage. Synthetic staff lookup is available; notification is tested separately." : "Saved in local test storage. Employee delivery is not configured.",
         intake: 'local',
-        delivery: testStaff ? 'test_lookup_available' : 'not_configured',
+        delivery: queued ? 'isolated_staff_queue' : testStaff ? 'test_lookup_available' : 'not_configured',
         id: contact.id 
       });
     } catch (error) {
@@ -105,7 +112,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           errors: error.issues
         });
       } else {
-        logger.error("Error creating contact:", error);
+        logger.error("Error creating contact", { name: error instanceof Error ? error.name : 'UnknownError' });
         res.status(500).json({ 
           success: false, 
           message: "სერვერის შეცდომა" 
@@ -137,7 +144,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           errors: error.issues
         });
       } else {
-        logger.error("Error creating job application:", error);
+        logger.error("Error creating job application", { name: error instanceof Error ? error.name : 'UnknownError' });
         res.status(500).json({ 
           success: false, 
           message: "სერვერის შეცდომა" 

@@ -1,0 +1,207 @@
+{
+  "checkedAt": "2026-12-07T19:50:03.424Z",
+  "method": "GET only",
+  "productionChanged": false,
+  "endpoints": {
+    "/health": {
+      "status": 200,
+      "finalUrl": "https://assist.ge/health",
+      "xRobots": null,
+      "cacheControl": "no-transform",
+      "data": {
+        "status": "ok",
+        "timestamp": "2026-12-07T19:53:42.925Z",
+        "version": "1.0.0",
+        "environment": "production",
+        "uptime": {
+          "seconds": 890668,
+          "human": "247h 24m 28s"
+        },
+        "memory": {
+          "rss": "51MB",
+          "heapTotal": "26MB",
+          "heapUsed": "17MB",
+          "heapUsedPercent": "67%"
+        },
+        "node": {
+          "version": "v20.19.5",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        "features": {
+          "rateLimiting": true,
+          "compression": true,
+          "monitoring": true
+        }
+      }
+    },
+    "/release.json": {
+      "status": 200,
+      "finalUrl": "https://assist.ge/release.json",
+      "xRobots": "noindex",
+      "cacheControl": "no-store, no-transform",
+      "data": {
+        "schema_version": 1,
+        "commit": null,
+        "tree": null,
+        "dirty": null,
+        "built_at": "2026-11-27T12:29:02.777Z",
+        "assets": [
+          {
+            "path": "/assets/chat-copy-CWFOcvzC.js",
+            "sha256": "bfb740ef820c94743a973c0053df4eed6df8d3657591d833835855104d7582dc",
+            "bytes": 32643
+          },
+          {
+            "path": "/assets/createLucideIcon-CxNr_4aI.js",
+            "sha256": "f490bae87a094c0b428d03f7804245bb6da13b6162ead7e937b5465d1e6d9fd8",
+            "bytes": 886
+          },
+          {
+            "path": "/assets/footer-TO2vXS0S.js",
+            "sha256": "8765c181f293bbcdb9777eb6f5af11c563f4ab39d2ad70d91ed7325517de5747",
+            "bytes": 32743
+          },
+          {
+            "path": "/assets/index-BtxYtz81.css",
+            "sha256": "cce853b80e663b65724028227526df821f42245a763464f9a48b21a110721588",
+            "bytes": 52059
+          },
+          {
+            "path": "/assets/index-DDphI3On.js",
+            "sha256": "7f58b10ba08152fa365223fac660c8bb5f3b8dcf188799cb7e901e8600ea1b95",
+            "bytes": 274929
+          },
+          {
+            "path": "/assets/jsx-runtime-Dn_YclF2.js",
+            "sha256": "69d8d9b5752d3eea0762c1d71123a64791e4fb7196449a9d772feae1eb0a43b4",
+            "bytes": 7968
+          },
+          {
+            "path": "/assets/users-round-B2_e2V2S.js",
+            "sha256": "2c3b575b47bea7e1fdc1fa9fb670af0f284005ea0c5cfd18e50cf5c6a06daba0",
+            "bytes": 18057
+          },
+          {
+            "path": "/theme-init.js",
+            "sha256": "6e510fb292b20ad381aa74cfb032118c5efe1f785e4812721a8bd0f5c8400b41",
+            "bytes": 390
+          }
+        ]
+      }
+    },
+    "/api/chat/config": {
+      "status": 200,
+      "finalUrl": "https://assist.ge/api/chat/config",
+      "xRobots": null,
+      "cacheControl": "no-store, no-transform",
+      "data": {
+        "enabled": false,
+        "mode": "disabled",
+        "knowledgeVersion": "public-facts-2026-11-20.1",
+        "testIntakeEnabled": false
+      }
+    },
+    "/": {
+      "status": 200,
+      "finalUrl": "https://assist.ge/",
+      "xRobots": "noindex,follow",
+      "cacheControl": "no-cache, no-transform",
+      "htmlNoindex": true,
+      "intakeDisabled": true
+    },
+    "/contact": {
+      "status": 200,
+      "finalUrl": "https://assist.ge/contact",
+      "xRobots": "noindex,follow",
+      "cacheControl": "no-cache, no-transform",
+      "htmlNoindex": true,
+      "intakeDisabled": true
+    },
+    "/robots.txt": {
+      "status": 200,
+      "finalUrl": "https://assist.ge/robots.txt",
+      "xRobots": null,
+      "cacheControl": "no-cache, no-transform",
+      "body": "User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nDisallow: /\n"
+    },
+    "/sitemap.xml": {
+      "status": 503,
+      "finalUrl": "https://assist.ge/sitemap.xml",
+      "xRobots": "noindex",
+      "cacheControl": null
+    }
+  },
+  "assets": [
+    {
+      "path": "/assets/chat-copy-CWFOcvzC.js",
+      "status": 200,
+      "bytes": 32643,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/createLucideIcon-CxNr_4aI.js",
+      "status": 200,
+      "bytes": 886,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/footer-TO2vXS0S.js",
+      "status": 200,
+      "bytes": 32743,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/index-BtxYtz81.css",
+      "status": 200,
+      "bytes": 52059,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/index-DDphI3On.js",
+      "status": 200,
+      "bytes": 274929,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/jsx-runtime-Dn_YclF2.js",
+      "status": 200,
+      "bytes": 7968,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/users-round-B2_e2V2S.js",
+      "status": 200,
+      "bytes": 18057,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/theme-init.js",
+      "status": 200,
+      "bytes": 390,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    }
+  ],
+  "tls": {
+    "authorized": true,
+    "protocol": "TLSv1.3",
+    "issuer": "Let's Encrypt",
+    "validFrom": "Nov  2 00:17:17 2026 GMT",
+    "validTo": "Jan 31 00:17:16 2027 GMT"
+  },
+  "hostingPanel": {
+    "status": 200,
+    "url": "https://host.marte.team/",
+    "looksLikeLogin": true,
+    "authenticated": false,
+    "inspection": "Unauthenticated GET; browser session checked separately"
+  }
+}

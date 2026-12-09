@@ -1,0 +1,239 @@
+{
+  "checkedAt": "2026-11-30T10:51:25.609Z",
+  "sourceCommit": "ee483d71e1ea7954b3fa9f44912e654b1bdf00ba",
+  "image": "postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+  "apiOnly": false,
+  "realModel": false,
+  "realEmployee": false,
+  "externalNotifications": 0,
+  "externalBrowserRequests": 0,
+  "productionTouched": false,
+  "checks": [
+    "Versioned migration applies once; second invocation preserves schema; mismatched checksum is rejected"
+  ],
+  "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "staffPilot": {
+    "syntheticAccounts": 5,
+    "realEmployee": false,
+    "realModel": false,
+    "externalNotifications": 0,
+    "checks": [
+      "Separate operator identities and supervisor reassignment; other operator 404; auditor read-only403",
+      "Origin/CSRF/forwarded-host guards; escaped summary; legacy bearer absent",
+      "Concurrent/replayed actions have 7 immutable events; stale version409; no skipped state",
+      "Runtime cannot modify roles/passwords/history; disabled assignee rolls back contact",
+      "Session survives restart; disabled account rejected; logout revokes session",
+      "Lost successful response replay; content conflict409; intentional second request distinct",
+      "Populated staff backup/restore exact six-table match; disabled panel404/intake503",
+      "No passwords, session secrets, cookies or submitted contact/summary in app logs"
+    ],
+    "privatePilot": {
+      "checks": [
+        "Default-off; operator/caller role spoof denied; unpublished source cannot reach AI",
+        "Immutable revisions, idempotent draft/approval, independent reviewer, no changed facts/expired approval",
+        "Expired/revoked/disabled-reviewer content denied; replacement leaves immutable history",
+        "Two independent DB clients race: one reservation fits; identical ID/settlement is once; changed usage conflicts",
+        "Independent daily/monthly cap, kill switch and conservative failure settlement survive reopen",
+        "Crash reservation remains held, older-than5min recovery consumes same reservation without new call",
+        "Abort/deadline with local delayed adapter retains charged reservation; two approved adapters source-bound",
+        "Runtime cannot rewrite content/history/identity or run attribution; ledger contains no transcript/contact"
+      ],
+      "sourceRecords": 27,
+      "catalogRecords": 108,
+      "sourceCategories": [
+        "knowledge",
+        "service",
+        "faq",
+        "industry"
+      ],
+      "languages": [
+        "ka",
+        "en",
+        "ru"
+      ],
+      "ledger": {
+        "unit": "SYNTHETIC micro-USD; not real provider spend",
+        "policy": {
+          "id": "consultant",
+          "enabled": true,
+          "model": "fixture-v1",
+          "daily_micros": "10000000",
+          "monthly_micros": "50000000",
+          "max_calls": 100,
+          "updated_by": "1473e09d-2161-4602-b437-fab042bf4692",
+          "updated_at": "2026-11-30T10:51:38.846Z"
+        },
+        "periods": [
+          {
+            "kind": "day",
+            "period": "2026-11-30",
+            "reserved_micros": "0",
+            "spent_micros": "4876",
+            "attempts": 6
+          },
+          {
+            "kind": "month",
+            "period": "2026-11-01",
+            "reserved_micros": "0",
+            "spent_micros": "4876",
+            "attempts": 6
+          }
+        ],
+        "runs": [
+          {
+            "model": "fixture-v1",
+            "status": "failed",
+            "count": 3
+          },
+          {
+            "model": "fixture-v1",
+            "status": "settled",
+            "count": 2
+          },
+          {
+            "model": "fixture-v2",
+            "status": "settled",
+            "count": 1
+          }
+        ]
+      },
+      "actualExternalCostUsd": 0,
+      "costUnit": "synthetic micro-USD",
+      "realModel": false,
+      "humanApproval": false
+    },
+    "visitorJourney": "KA 390px simulation → editable reviewed summary → existing form → PostgreSQL → individual staff account",
+    "requestId": 1,
+    "privateHttp": {
+      "protectedContentAndPolicy": true,
+      "independentApproval": true,
+      "defaultOrKilled503": true,
+      "revokedSource503": true,
+      "models": [
+        "fixture-v1",
+        "fixture-v2"
+      ],
+      "externalRequests": 0,
+      "humanReviewer": false,
+      "axeScans": 3,
+      "axeViolations": 0,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ]
+    },
+    "browser": {
+      "version": "158.0.8127.88",
+      "mode": "production",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "text200PercentAt320": true,
+      "keyboardEnter": true,
+      "physicalDevice": false
+    },
+    "ledgerBeforeRestore": {
+      "unit": "SYNTHETIC micro-USD; not real provider spend",
+      "policy": {
+        "id": "consultant",
+        "enabled": true,
+        "model": "fixture-v2",
+        "daily_micros": "10000000",
+        "monthly_micros": "50000000",
+        "max_calls": 100,
+        "updated_by": "1473e09d-2161-4602-b437-fab042bf4692",
+        "updated_at": "2026-11-30T10:51:49.652Z"
+      },
+      "periods": [
+        {
+          "kind": "day",
+          "period": "2026-11-30",
+          "reserved_micros": "0",
+          "spent_micros": "5228",
+          "attempts": 9
+        },
+        {
+          "kind": "month",
+          "period": "2026-11-01",
+          "reserved_micros": "0",
+          "spent_micros": "5228",
+          "attempts": 9
+        }
+      ],
+      "runs": [
+        {
+          "model": "fixture-v1",
+          "status": "failed",
+          "count": 3
+        },
+        {
+          "model": "fixture-v1",
+          "status": "settled",
+          "count": 3
+        },
+        {
+          "model": "fixture-v2",
+          "status": "settled",
+          "count": 3
+        }
+      ]
+    },
+    "backupSha256": "559ac9acad7cb3495c472f795dc9bad039dc33a5f07d9512a151e081fd7305b8",
+    "ledgerRestore": {
+      "policyAndPeriodsAndRunCountsMatch": true,
+      "sameRunReplayWithoutNewCharge": true,
+      "sequencesMatch": true,
+      "comparedTables": 12
+    },
+    "countAfterRetryAndRestart": 1,
+    "totalWithIndependentIntent": 2,
+    "status": "done",
+    "history": [
+      {
+        "version": 1,
+        "action": "created",
+        "at": "2026-11-30T10:51:46.863Z"
+      },
+      {
+        "version": 2,
+        "action": "plan",
+        "at": "2026-11-30T10:51:54.432Z"
+      },
+      {
+        "version": 3,
+        "action": "plan",
+        "at": "2026-11-30T10:51:54.894Z"
+      },
+      {
+        "version": 4,
+        "action": "assign",
+        "at": "2026-11-30T10:51:54.968Z"
+      },
+      {
+        "version": 5,
+        "action": "accept",
+        "at": "2026-11-30T10:51:55.029Z"
+      },
+      {
+        "version": 6,
+        "action": "process",
+        "at": "2026-11-30T10:51:55.093Z"
+      },
+      {
+        "version": 7,
+        "action": "complete",
+        "at": "2026-11-30T10:51:57.214Z"
+      }
+    ],
+    "assignee": "სატესტო ოპერატორი B",
+    "receivedAt": "2026-11-30T10:51:46.847Z",
+    "restoredTablesExactlyMatch": true,
+    "passed": true
+  },
+  "passed": true
+}

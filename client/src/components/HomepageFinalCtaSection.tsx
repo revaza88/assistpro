@@ -1,7 +1,7 @@
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { designCopy } from '@/lib/design-copy';
-import { requestCopy } from '@/lib/request-copy';
+import { navigationCopy as requestCopy } from '@/lib/navigation-copy';
 
 export default function HomepageFinalCtaSection() {
   const { i18n } = useTranslation();

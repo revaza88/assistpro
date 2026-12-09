@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-12-09T13:04:59.239Z",
+  "timezone": "Asia/Tbilisi",
+  "method": "GET only",
+  "productionChanged": false,
+  "endpoints": {
+    "/health": {
+      "status": 200,
+      "xRobots": null,
+      "cacheControl": "no-transform",
+      "statusValue": "ok",
+      "node": "v20.19.5",
+      "serverTimestamp": "2026-12-09T13:08:40.024Z"
+    },
+    "/release.json": {
+      "status": 200,
+      "xRobots": "noindex",
+      "cacheControl": "no-store, no-transform",
+      "commit": null,
+      "tree": null,
+      "dirty": null,
+      "built_at": "2026-11-27T12:29:02.777Z"
+    },
+    "/api/chat/config": {
+      "status": 200,
+      "xRobots": null,
+      "cacheControl": "no-store, no-transform",
+      "enabled": false,
+      "mode": "disabled",
+      "testIntakeEnabled": false
+    },
+    "/": {
+      "status": 200,
+      "xRobots": "noindex,follow",
+      "cacheControl": "no-cache, no-transform",
+      "htmlNoindex": true,
+      "intakeDisabled": true
+    },
+    "/contact": {
+      "status": 200,
+      "xRobots": "noindex,follow",
+      "cacheControl": "no-cache, no-transform",
+      "htmlNoindex": true,
+      "intakeDisabled": true
+    },
+    "/robots.txt": {
+      "status": 200,
+      "xRobots": null,
+      "cacheControl": "no-cache, no-transform",
+      "body": "User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nDisallow: /\n"
+    },
+    "/sitemap.xml": {
+      "status": 503,
+      "xRobots": "noindex",
+      "cacheControl": null
+    }
+  },
+  "assets": [
+    {
+      "path": "/assets/chat-copy-CWFOcvzC.js",
+      "status": 200,
+      "bytes": 32643,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/createLucideIcon-CxNr_4aI.js",
+      "status": 200,
+      "bytes": 886,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/footer-TO2vXS0S.js",
+      "status": 200,
+      "bytes": 32743,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/index-BtxYtz81.css",
+      "status": 200,
+      "bytes": 52059,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/index-DDphI3On.js",
+      "status": 200,
+      "bytes": 274929,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/jsx-runtime-Dn_YclF2.js",
+      "status": 200,
+      "bytes": 7968,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/assets/users-round-B2_e2V2S.js",
+      "status": 200,
+      "bytes": 18057,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    },
+    {
+      "path": "/theme-init.js",
+      "status": 200,
+      "bytes": 390,
+      "manifestHashMatches": true,
+      "manifestBytesMatch": true
+    }
+  ],
+  "tls": {
+    "authorized": true,
+    "protocol": "TLSv1.3",
+    "issuer": "Let's Encrypt",
+    "validFrom": "Nov  2 00:17:17 2026 GMT",
+    "validTo": "Jan 31 00:17:16 2027 GMT"
+  },
+  "conclusions": {
+    "assetHashesMatchOwnManifest": true,
+    "exactGitSourceConfirmed": false,
+    "publicAi": false,
+    "publicIntake": false,
+    "indexingEnabled": false,
+    "externalMessageSent": false
+  }
+}

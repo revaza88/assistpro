@@ -27,14 +27,114 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          # Release identity must name the reviewed source commit, not a
+          # temporary GitHub merge ref. Runtime code is unchanged by packaging.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Dependency advisory gate (production and build tools)
+        run: |
+          mkdir -p .artifacts
+          npm audit --audit-level=moderate --json > .artifacts/dependency-audit.json
       - run: npm run check
       - run: npm test
+      - run: npm run qa:content
+      - name: Prepare clean release review bundle and frozen provider comparison
+        run: |
+          npm run release:bundle
+          npm run qa:provider-comparison
+          gpg --version
       - run: npm run build
+      - name: Mobile Lighthouse median performance budgets (private loopback only)
+        env:
+          NODE_ENV: production
+          HOST: 127.0.0.1
+          PORT: '5392'
+          CORS_ORIGIN: http://127.0.0.1:5392
+          STAFF_PILOT_MODE: disabled
+          SUBMISSION_STORAGE: file
+        run: |
+          mkdir -p .artifacts
+          node dist/index.js > .artifacts/lighthouse-server.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5392/health >/dev/null; then break; fi
+            sleep 0.25
+          done
+          if ! kill -0 "$preview_pid" 2>/dev/null || ! curl --fail --silent http://127.0.0.1:5392/health >/dev/null; then
+            cat .artifacts/lighthouse-server.log
+            exit 1
+          fi
+          export CHROME_PATH="$(command -v google-chrome)"
+          node scripts/lighthouse-environment.mjs
+          node node_modules/@lhci/cli/src/cli.js assert --config=lighthouserc.cjs
+      - name: Preserve all three performance runs and individual outliers
+        if: always()
+        run: npm run qa:performance-summary
+      - name: Isolated PostgreSQL 17 integration and populated backup restore
+        # The original LHCI assertions above remain the acceptance gate.
+        env:
+          SYNTHETIC_ENCRYPTED_RESTORE: 'true'
+        run: npm run qa:postgres -- --api-only --staff --private-pilot --integrations
+      - name: Install isolated browser QA driver (not an application dependency)
+        run: npm install --prefix .artifacts/browser-runtime --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.62.1
+      - name: Full private browser pilot and document import
+        env:
+          SYNTHETIC_ENCRYPTED_RESTORE: 'true'
+        run: |
+          export NODE_PATH="$PWD/.artifacts/browser-runtime/node_modules"
+          export BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          npm run qa:postgres -- --staff --private-pilot --integrations
+      - name: Audit all public routes, fonts, responsive layout, accessibility and SEO
+        env:
+          NODE_ENV: production
+          HOST: 127.0.0.1
+          PORT: '5393'
+          CORS_ORIGIN: http://127.0.0.1:5393
+          SITE_URL: https://assist.ge
+          STAFF_PILOT_MODE: disabled
+          AI_PILOT_MODE: disabled
+          INTEGRATION_MODE: disabled
+          SUBMISSION_STORAGE: file
+        run: |
+          node dist/index.js > .artifacts/public-audit-server.log 2>&1 &
+          audit_pid=$!
+          trap 'kill "$audit_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:5393/health >/dev/null; then break; fi
+            sleep 0.25
+          done
+          export NODE_PATH="$PWD/.artifacts/browser-runtime/node_modules"
+          export BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          node --import tsx scripts/public-route-audit.mjs http://127.0.0.1:5393
+          npm run audit:seo -- http://127.0.0.1:5393 https://assist.ge --output=.artifacts/public-route-audit/seo.json
+      - name: Preserve synthetic screenshots and verification reports only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: private-pilot-evidence
+          retention-days: 7
+          include-hidden-files: true
+          path: |
+            .artifacts/postgres-pilot/*/*.png
+            .artifacts/postgres-pilot/*/result.json
+            .artifacts/postgres-pilot/*/client-journeys.json
+            .lighthouseci/lhr-*.json
+            .artifacts/dependency-audit.json
+            .artifacts/performance-summary.json
+            .artifacts/lighthouse-environment.json
+            .artifacts/public-route-audit/*.json
+            .artifacts/public-route-audit/*.png
+          if-no-files-found: error
+      - name: Interactive demo timeout and cleanup smoke
+        run: npm run demo:staff -- --demo-seconds=2
+      - name: Isolated Node24 staging image and strict HTTP identity
+        run: npm run qa:private-staging
       - name: Verify clean build identity
         run: |
           node --input-type=module <<'NODE'
@@ -46,4 +146,23 @@ jobs:
           assert.equal(release.commit, git('rev-parse', 'HEAD'));
           assert.equal(release.tree, git('rev-parse', 'HEAD^{tree}'));
           assert.equal(release.dirty, false);
+          assert.ok(!release.assets.some(a=>/\/(?:faq-copy|request-copy|calculator-copy|AssistChat|MotionPage)-/.test(a.path)), 'Cold graph contains a lazy-only payload');
           NODE
+      - name: Retain the checked runtime for private acceptance
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: reviewed-runtime
+          retention-days: 30
+          path: dist/
+          if-no-files-found: error
+      - name: Retain review package without secrets or database archives
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-readiness-package
+          retention-days: 30
+          path: |
+            .artifacts/release-bundle/*/plan.json
+            .artifacts/release-bundle/*/runtime-grants.review.sql
+            .artifacts/provider-comparison/benchmark.json
+            .artifacts/private-staging/*/result.json
+          if-no-files-found: error

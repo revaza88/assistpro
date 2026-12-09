@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-11-30T03:40:47.313Z",
+  "rows": [
+    {
+      "repo": "vercel/ai",
+      "license": "NOASSERTION",
+      "defaultBranch": "main",
+      "pushedAt": "2026-11-30T02:25:51Z",
+      "head": "0ebc3a9c35d6c5855c9fe271a59263a23997ff47",
+      "url": "https://github.com/vercel/ai"
+    },
+    {
+      "repo": "assistant-ui/assistant-ui",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-11-30T03:12:24Z",
+      "head": "602311321737b89149c18a788b4edabfb82de178",
+      "url": "https://github.com/assistant-ui/assistant-ui"
+    },
+    {
+      "repo": "pgvector/pgvector",
+      "license": "NOASSERTION",
+      "defaultBranch": "master",
+      "pushedAt": "2026-11-29T22:09:56Z",
+      "head": "3f4f1be3560e0c645d7b0765f6b7f9ad91492148",
+      "url": "https://github.com/pgvector/pgvector"
+    },
+    {
+      "repo": "promptfoo/promptfoo",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-11-30T03:17:29Z",
+      "head": "2509c605ed09a4211494f83d3709662f3152f419",
+      "url": "https://github.com/promptfoo/promptfoo"
+    },
+    {
+      "repo": "langfuse/langfuse",
+      "license": "NOASSERTION",
+      "defaultBranch": "main",
+      "pushedAt": "2026-11-30T02:31:04Z",
+      "head": "17daefcb50dd861db8091cd9e1ecd506b2e7abcd",
+      "url": "https://github.com/langfuse/langfuse"
+    },
+    {
+      "repo": "radix-ui/primitives",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-10-14T21:52:47Z",
+      "head": "eb3a2b7091293e27df8f9ba906632d8daa3d81a3",
+      "url": "https://github.com/radix-ui/primitives"
+    },
+    {
+      "repo": "motiondivision/motion",
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-11-29T18:03:00Z",
+      "head": "6390e6d2ddde40128258aaa0499587505f008f1e",
+      "url": "https://github.com/motiondivision/motion"
+    },
+    {
+      "repo": "GoogleChrome/lighthouse-ci",
+      "license": "Apache-2.0",
+      "defaultBranch": "main",
+      "pushedAt": "2026-11-17T18:37:57Z",
+      "head": "947c5790b8e2c29259c65a6cfebfb89432555bc8",
+      "url": "https://github.com/GoogleChrome/lighthouse-ci"
+    },
+    {
+      "repo": "dequelabs/axe-core",
+      "license": "MPL-2.0",
+      "defaultBranch": "develop",
+      "pushedAt": "2026-11-25T12:34:16Z",
+      "head": "32d9bd503128d4b52d818ca89140c1debe5d70d5",
+      "url": "https://github.com/dequelabs/axe-core"
+    }
+  ]
+}

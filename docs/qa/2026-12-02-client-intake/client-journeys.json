@@ -1,0 +1,631 @@
+{
+  "passed": true,
+  "populatedJourneyRestore": true,
+  "mode": "fixture",
+  "realModel": false,
+  "realCRM": false,
+  "realEmployee": false,
+  "externalNotifications": 0,
+  "externalRequests": 0,
+  "cases": [
+    {
+      "case": "journey-ka-1",
+      "language": "ka",
+      "industry": "retail",
+      "services": [
+        "bookkeeping",
+        "tax-advice"
+      ],
+      "requestId": 1,
+      "eventId": "4aa4cfc8-33a2-47ba-a318-6a6e4382a96f",
+      "createdAt": "2026-12-02T08:02:48.094Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-2",
+      "language": "ka",
+      "industry": "education",
+      "services": [
+        "bookkeeping",
+        "payroll"
+      ],
+      "requestId": 4,
+      "eventId": "07af9d94-34fc-445c-9f8b-73418d7369ca",
+      "createdAt": "2026-12-02T08:02:54.306Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-3",
+      "language": "ka",
+      "industry": "medical",
+      "services": [
+        "bookkeeping",
+        "financial-reporting"
+      ],
+      "requestId": 7,
+      "eventId": "d5cac3a8-5ff4-4acc-bf89-818b58f47017",
+      "createdAt": "2026-12-02T08:02:56.672Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-4",
+      "language": "ka",
+      "industry": "logistics",
+      "services": [
+        "bookkeeping",
+        "filings"
+      ],
+      "requestId": 10,
+      "eventId": "57248c3a-c25a-4363-b822-26b345fd3a8d",
+      "createdAt": "2026-12-02T08:02:59.058Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-5",
+      "language": "ka",
+      "industry": "wholesale",
+      "services": [
+        "bookkeeping",
+        "tax-review"
+      ],
+      "requestId": 13,
+      "eventId": "b3e8f1f0-851d-4945-8a46-cb993e634f5e",
+      "createdAt": "2026-12-02T08:03:01.437Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-6",
+      "language": "ka",
+      "industry": "distribution",
+      "services": [
+        "bookkeeping",
+        "management-reporting"
+      ],
+      "requestId": 16,
+      "eventId": "51dc661d-1016-4079-89db-8290e3da1360",
+      "createdAt": "2026-12-02T08:03:03.839Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-7",
+      "language": "ka",
+      "industry": "manufacturing",
+      "services": [
+        "bookkeeping",
+        "financial-audit"
+      ],
+      "requestId": 19,
+      "eventId": "b1e7072e-b0ef-4c72-9222-4973c14977b1",
+      "createdAt": "2026-12-02T08:03:06.220Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-8",
+      "language": "ka",
+      "industry": "hotels",
+      "services": [
+        "bookkeeping",
+        "hr"
+      ],
+      "requestId": 22,
+      "eventId": "ebf31d8e-2c68-45df-9f24-5dc5dfa60f11",
+      "createdAt": "2026-12-02T08:03:08.554Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-9",
+      "language": "ka",
+      "industry": "startups",
+      "services": [
+        "bookkeeping",
+        "business"
+      ],
+      "requestId": 25,
+      "eventId": "1f7188e5-8694-4d17-a69e-fa41950c454c",
+      "createdAt": "2026-12-02T08:03:10.970Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ka-10",
+      "language": "ka",
+      "industry": "service",
+      "services": [
+        "bookkeeping",
+        "legal"
+      ],
+      "requestId": 28,
+      "eventId": "7d009e8d-7b89-41c8-83a6-8acc5702cc15",
+      "createdAt": "2026-12-02T08:03:13.305Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / d8e2d779-c1ef-40dd-966e-8ee01af71559",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-1",
+      "language": "en",
+      "industry": "retail",
+      "services": [
+        "bookkeeping",
+        "tax-advice"
+      ],
+      "requestId": 31,
+      "eventId": "73efdd35-7707-4915-9c12-34fb13df85ea",
+      "createdAt": "2026-12-02T08:03:16.471Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-2",
+      "language": "en",
+      "industry": "education",
+      "services": [
+        "bookkeeping",
+        "payroll"
+      ],
+      "requestId": 34,
+      "eventId": "6e746307-6aa1-4ed4-b1d2-e0c629fc019e",
+      "createdAt": "2026-12-02T08:03:22.755Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-3",
+      "language": "en",
+      "industry": "medical",
+      "services": [
+        "bookkeeping",
+        "financial-reporting"
+      ],
+      "requestId": 37,
+      "eventId": "37624ae0-9c70-418e-a726-58cd0ec9c1b0",
+      "createdAt": "2026-12-02T08:03:25.172Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-4",
+      "language": "en",
+      "industry": "logistics",
+      "services": [
+        "bookkeeping",
+        "filings"
+      ],
+      "requestId": 40,
+      "eventId": "f5169dd1-0e11-4d7f-908d-d99b8a5b56f5",
+      "createdAt": "2026-12-02T08:03:27.605Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-5",
+      "language": "en",
+      "industry": "wholesale",
+      "services": [
+        "bookkeeping",
+        "tax-review"
+      ],
+      "requestId": 43,
+      "eventId": "27c575a3-a9dc-47ce-97a9-873b2b71775f",
+      "createdAt": "2026-12-02T08:03:30.010Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-6",
+      "language": "en",
+      "industry": "distribution",
+      "services": [
+        "bookkeeping",
+        "management-reporting"
+      ],
+      "requestId": 46,
+      "eventId": "29b4d699-1971-4795-8cf4-fd1a40a9e3ba",
+      "createdAt": "2026-12-02T08:03:32.521Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-7",
+      "language": "en",
+      "industry": "manufacturing",
+      "services": [
+        "bookkeeping",
+        "financial-audit"
+      ],
+      "requestId": 49,
+      "eventId": "26fac981-4d93-4866-a4da-ca756c55b597",
+      "createdAt": "2026-12-02T08:03:34.906Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-8",
+      "language": "en",
+      "industry": "hotels",
+      "services": [
+        "bookkeeping",
+        "hr"
+      ],
+      "requestId": 52,
+      "eventId": "e61d96ed-8a12-4d6a-9420-467682c36ca4",
+      "createdAt": "2026-12-02T08:03:37.322Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-9",
+      "language": "en",
+      "industry": "startups",
+      "services": [
+        "bookkeeping",
+        "business"
+      ],
+      "requestId": 55,
+      "eventId": "aeefedd8-7b9c-42d8-b5b4-ab8479cbac2c",
+      "createdAt": "2026-12-02T08:03:39.706Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-en-10",
+      "language": "en",
+      "industry": "service",
+      "services": [
+        "bookkeeping",
+        "legal"
+      ],
+      "requestId": 58,
+      "eventId": "6abab503-a65e-4c48-955e-7476b362df30",
+      "createdAt": "2026-12-02T08:03:42.130Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / d86ce3c8-8f61-4805-a249-a4ca5612b64b",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-1",
+      "language": "ru",
+      "industry": "retail",
+      "services": [
+        "bookkeeping",
+        "tax-advice"
+      ],
+      "requestId": 61,
+      "eventId": "7c8a89c0-2320-4f01-8abf-0a39a9b80259",
+      "createdAt": "2026-12-02T08:03:45.576Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-2",
+      "language": "ru",
+      "industry": "education",
+      "services": [
+        "bookkeeping",
+        "payroll"
+      ],
+      "requestId": 64,
+      "eventId": "6ca19e6d-ab98-4526-855f-92355c9dcc11",
+      "createdAt": "2026-12-02T08:03:51.338Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-3",
+      "language": "ru",
+      "industry": "medical",
+      "services": [
+        "bookkeeping",
+        "financial-reporting"
+      ],
+      "requestId": 67,
+      "eventId": "e151b46d-b7fa-4ab2-818e-91dd15bc4196",
+      "createdAt": "2026-12-02T08:03:53.774Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-4",
+      "language": "ru",
+      "industry": "logistics",
+      "services": [
+        "bookkeeping",
+        "filings"
+      ],
+      "requestId": 70,
+      "eventId": "6319d298-8a21-4bca-a671-a045de49a331",
+      "createdAt": "2026-12-02T08:03:56.164Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-5",
+      "language": "ru",
+      "industry": "wholesale",
+      "services": [
+        "bookkeeping",
+        "tax-review"
+      ],
+      "requestId": 73,
+      "eventId": "98b4611a-0394-469b-872f-9215e20b099c",
+      "createdAt": "2026-12-02T08:03:58.554Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-6",
+      "language": "ru",
+      "industry": "distribution",
+      "services": [
+        "bookkeeping",
+        "management-reporting"
+      ],
+      "requestId": 76,
+      "eventId": "2f7815c1-a3b2-4eee-83d7-f27fa49bb85a",
+      "createdAt": "2026-12-02T08:04:00.939Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-7",
+      "language": "ru",
+      "industry": "manufacturing",
+      "services": [
+        "bookkeeping",
+        "financial-audit"
+      ],
+      "requestId": 79,
+      "eventId": "2dc8c932-fb51-4a3a-a95f-2c051fa30d93",
+      "createdAt": "2026-12-02T08:04:03.371Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-8",
+      "language": "ru",
+      "industry": "hotels",
+      "services": [
+        "bookkeeping",
+        "hr"
+      ],
+      "requestId": 82,
+      "eventId": "d8c22bc2-daec-437a-a881-c9cb164d3a32",
+      "createdAt": "2026-12-02T08:04:05.820Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-9",
+      "language": "ru",
+      "industry": "startups",
+      "services": [
+        "bookkeeping",
+        "business"
+      ],
+      "requestId": 85,
+      "eventId": "62e55edf-b0f3-4ada-bd7e-9fd92489982c",
+      "createdAt": "2026-12-02T08:04:08.242Z",
+      "assignee": "სატესტო ოპერატორი A",
+      "outcome": "won",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    },
+    {
+      "case": "journey-ru-10",
+      "language": "ru",
+      "industry": "service",
+      "services": [
+        "bookkeeping",
+        "legal"
+      ],
+      "requestId": 88,
+      "eventId": "4d8c8a23-c19a-48d6-90ce-52b07ca05284",
+      "createdAt": "2026-12-02T08:04:10.637Z",
+      "assignee": "სატესტო ოპერატორი B",
+      "outcome": "lost",
+      "source": "public-facts-2026-11-20.1 / 208a981a-bf35-46c9-8fb8-a824fb7ee2fd",
+      "isDemo": true,
+      "storedRecords": 1,
+      "fixtureReceipt": true,
+      "syntheticEmployeeAccepted": true,
+      "realEmployeeAccepted": false
+    }
+  ],
+  "completedJourneys": 30,
+  "additionalIntent": 1,
+  "restarts": 4,
+  "axeScans": 3,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "browser": "158.0.8127.88",
+  "uiJourneys": 30,
+  "keyboardStageForms": 3,
+  "decisionAnalytics": {
+    "won": 18,
+    "lost": 12,
+    "percent": 60
+  },
+  "existingOutboxFailureSuite": "integrationChecks runs separately in the same harness; not repeated or relabelled as CRM delivery"
+}

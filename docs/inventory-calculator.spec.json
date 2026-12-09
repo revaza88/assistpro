@@ -1,0 +1,33 @@
+{
+  "version":"draft-1",
+  "status":"independent-specification-not-implemented",
+  "priceEnabled":false,
+  "existingBookkeepingCalculatorChanged":false,
+  "inputs":{
+    "skuCount":{"type":"integer","minimum":0,"meaning":"distinct stock keeping identifiers; never inferred from units"},
+    "units":{"type":"number","minimum":0,"meaning":"physical quantity; measurement and fractional precision require service-owner approval"},
+    "locations":{"type":"array","items":"location code and separately agreed travel/access scope"},
+    "equipment":{"type":"array","items":"approved equipment code, quantity, measurement and tariff version"},
+    "missingBarcodes":{"type":"boolean","default":false},
+    "expertReview":{"required":true,"fields":["scope","quantities","tariffVersion","equipment","locations","barcodeRule","taxAndRounding","approver","approvedAt"]}
+  },
+  "pricing":{
+    "tariff":null,
+    "missingBarcodeSurcharge":{"proposedRate":0.10,"approved":false,"base":null,"scope":null,"orderOfOperations":null,"reason":"User-requested specification; rate and charge base are not an approved ASSIST tariff"},
+    "equipmentRates":null,
+    "locationRates":null,
+    "taxAndRounding":null,
+    "unapprovedOrExpiredRule":"no amount; request expert assessment",
+    "llmMayCalculatePrice":false
+  },
+  "acceptance":[
+    "Same SKU count with changed units preserves independent quantities",
+    "Same units with changed SKU count does not multiply unit quantity",
+    "Extra location affects scope only via approved versioned rule",
+    "Equipment absent from approved tariff produces expert handoff, not zero price",
+    "Missing barcode true never applies 10 percent before rate AND charge base approval",
+    "Expert review changes require a new quote revision and user review",
+    "Negative/nonfinite quantities fail validation; fractional SKU fails",
+    "Public competitor fields/prices never populate ASSIST tariff automatically"
+  ]
+}

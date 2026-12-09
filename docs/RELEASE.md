@@ -1,3 +1,39 @@
+# Final private acceptance — 2026-12-04
+
+Current authorization and resumable launch state:
+[AUTONOMOUS_LAUNCH_2026_12_08.md](AUTONOMOUS_LAUNCH_2026_12_08.md).
+Conditional merge/release is now authorized by the user, but actual host rollback capture
+and hosting-stage acceptance are still prerequisites; public features remain disabled.
+
+2026-12-08 continuation: [Concrete release bundle, shared DB grants, encrypted synthetic
+recovery, offline provider benchmark and single release checklist](RELEASE_CLOSURE_PACKAGE_2026_12_08.md).
+All artifacts are review-only; live changes and public switches still require separate approval.
+
+2026-12-08: [Production readiness gates, proposed Dokploy diff and rollback](PRODUCTION_READINESS_2026_12_08.md).
+Release preparation now rejects Git metadata that contradicts its checkout; `npm run release:inputs`
+reads clean trusted source identity without changing hosting. The production configuration is a
+review-only proposal, not an activated PostgreSQL/IdP/AI integration. Exact-head CI evidence is
+recorded in Draft PR #10; Windows performance and cross-host restore remain separate open gates.
+
+2026-12-08: [Authenticated Dokploy read-only audit](DOKPLOY_READONLY_AUDIT_2026_12_08.md).
+Actual builder=Nixpacks1.41, NIXPACKS_NODE_VERSION=20. Last deployment64551e2 built the
+same image SHA2967a01c…4b1f3b now running. Embedded commit/tree/dirty remain null.
+PostgreSQL17.12/persistent named volume and daily backup archives verified; website
+has no data mount/shared PG network/DB env. No Save/Deploy/Restart/restore/SQL executed.
+
+2026-12-07: [new hosting/storage read-only audit, isolated restore and exact access gaps](HOSTING_STORAGE_READINESS_2026_12_07.md).
+Public website still reports Node20.19.5 and null source identity; all8 manifest assets
+match their own hashes. New LHCI development advisories blocked the latest docs CI;
+narrow toolchain overrides are tested without relaxing audit/performance gates.
+No live hosting/DB changes or deployment occurred.
+
+Frozen runtime `5d6e6dfd72493c4cd5bbf264314a49034a706196`; CI47262313454 succeeded.
+The exact checked `dist/` artifact is retained for 30 days and served locally with Node24.
+See [current acceptance/release/rollback/env checklist](ACCEPTANCE_RELEASE_2026_12_04.md).
+Read-only production verification still shows Node20.19.5 and null commit/tree/dirty;
+production provenance is NOT resolved. No merge, deployment or live setting change occurred.
+Historical records below remain separate from this candidate.
+
 # Current infrastructure — 2026-11-27
 
 The user authorized infrastructure provisioning on the existing Dokploy `assist.ge`

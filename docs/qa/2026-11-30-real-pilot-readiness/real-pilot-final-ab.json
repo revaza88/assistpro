@@ -1,0 +1,59 @@
+{
+  "conditions": "Alternating 8fc6598 andebc3c9b;3 cold simulated mobile runs each; same Chrome158/Node26 host; all modes disabled; no thresholds changed",
+  "results": [
+    {
+      "label": "base",
+      "round": 1,
+      "performance": 0.94,
+      "tbt": 277.1272999999999,
+      "lcp": 976.7454,
+      "cls": 0,
+      "benchmark": 2205
+    },
+    {
+      "label": "new",
+      "round": 1,
+      "performance": 0.93,
+      "tbt": 302.5,
+      "lcp": 929.2284,
+      "cls": 0,
+      "benchmark": 2519.5
+    },
+    {
+      "label": "base",
+      "round": 2,
+      "performance": 0.95,
+      "tbt": 260.6644000000001,
+      "lcp": 1014.6712,
+      "cls": 0,
+      "benchmark": 2651
+    },
+    {
+      "label": "new",
+      "round": 2,
+      "performance": 1,
+      "tbt": 30,
+      "lcp": 982.1777999999999,
+      "cls": 0,
+      "benchmark": 2453.5
+    },
+    {
+      "label": "base",
+      "round": 3,
+      "performance": 0.93,
+      "tbt": 324.18190000000004,
+      "lcp": 938.6361999999999,
+      "cls": 0,
+      "benchmark": 1850.5
+    },
+    {
+      "label": "new",
+      "round": 3,
+      "performance": 1,
+      "tbt": 32,
+      "lcp": 979.9324999999999,
+      "cls": 0,
+      "benchmark": 2685
+    }
+  ]
+}

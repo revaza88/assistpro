@@ -17,6 +17,15 @@ test('demo-1 matches the reference model and explicitly excludes VAT', () => {
   assert.equal(industry.low, 480); assert.equal(industry.high, 640);
 });
 
+test('bookkeeping demo never accepts inventory quantities or unapproved surcharge fields as its pricing inputs', () => {
+  const baseline=calculateDemoEstimate(defaultCalculatorInput);
+  for(const patch of [{sku:100,units:10000},{skuCount:100},{units:10000},{specialEquipment:true},{missingBarcodes:true,surchargePercent:10}]) {
+    assert.equal(calculatorInputSchema.safeParse({...defaultCalculatorInput,...patch}).success,false);
+    assert.throws(()=>calculateDemoEstimate({...defaultCalculatorInput,...patch}));
+  }
+  assert.deepEqual(calculateDemoEstimate(defaultCalculatorInput),baseline);
+});
+
 test('zero is a valid count; recovery never returns a numeric price', () => {
   const zero = calculateDemoEstimate({ ...defaultCalculatorInput, documents: 0, employees: 0 });
   assert.equal(zero.kind, 'range');

@@ -1,0 +1,82 @@
+{
+  "branchHead": "85add33cecc57669d63f0a9a4daf9284decca7c9",
+  "run": 46441604615,
+  "job": 141928002293,
+  "conclusion": "success",
+  "temporaryPrMergeRef": true,
+  "staging": {
+    "sourceCommit": "29c9519bcb71946e9c63bc78bc68508dbb03aca1",
+    "sourceTree": "0908a7673bf0624adb0a92d218757e551af5aad8",
+    "clean": true,
+    "node": "v24.22.3",
+    "release": {
+      "origin": "http://127.0.0.1:36671",
+      "commit": "29c9519bcb71946e9c63bc78bc68508dbb03aca1",
+      "tree": "0908a7673bf0624adb0a92d218757e551af5aad8",
+      "verified_assets": 11
+    },
+    "wrongCommitRejected": true,
+    "chatEnabled": false,
+    "indexing": false,
+    "intakeEnabled": false,
+    "privateStaffEnabled": false,
+    "externalMessages": 0,
+    "productionTouched": false,
+    "pass": true,
+    "evidenceDirectory": "/home/runner/work/assistpro/assistpro/.artifacts/private-staging/run-9LOuJH"
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run check",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm test",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run qa:content",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run build",
+      "conclusion": "success"
+    },
+    {
+      "name": "Mobile Lighthouse median performance budgets (private loopback only)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Isolated PostgreSQL 17 integration and populated backup restore",
+      "conclusion": "success"
+    },
+    {
+      "name": "Interactive demo timeout and cleanup smoke",
+      "conclusion": "success"
+    },
+    {
+      "name": "Isolated Node24 staging image and strict HTTP identity",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify clean build identity",
+      "conclusion": "success"
+    }
+  ]
+}

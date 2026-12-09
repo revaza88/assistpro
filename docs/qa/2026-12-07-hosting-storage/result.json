@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-07T20:00:11.811Z",
+  "sourceBeforeToolchainFix": "7c4b2ca69ae33fd6165c55d7474039ba10b3b359",
+  "runtimeUsedForIsolatedStorage": "5d6e6dfd72493c4cd5bbf264314a49034a706196",
+  "productionChanged": false,
+  "releaseTests": {
+    "passed": 2,
+    "wrongSHARejected": true,
+    "changedAssetRejected": true
+  },
+  "composeSyntax": "pass",
+  "safeReleaseEnvironment": "pass",
+  "local": {
+    "node": "v24.23.0",
+    "check": "pass",
+    "test": {
+      "total": 214,
+      "pass": 213,
+      "fail": 0,
+      "skip": 1
+    },
+    "build": "pass; local dirty manifest correctly remains dirty; not a frozen release"
+  },
+  "dependencyAudit": {
+    "before": {
+      "low": 1,
+      "moderate": 4,
+      "total": 5
+    },
+    "after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "onlyDevelopmentPackagesChanged": true,
+    "changedDevelopmentPaths": [
+      "node_modules/chrome-launcher",
+      "node_modules/concat-map",
+      "node_modules/fs.realpath",
+      "node_modules/inflight",
+      "node_modules/lighthouse/node_modules/chrome-launcher",
+      "node_modules/lighthouse/node_modules/escape-string-regexp",
+      "node_modules/minimatch",
+      "node_modules/minimist",
+      "node_modules/mkdirp",
+      "node_modules/once",
+      "node_modules/path-is-absolute",
+      "node_modules/rimraf",
+      "node_modules/rimraf/node_modules/balanced-match",
+      "node_modules/rimraf/node_modules/brace-expansion",
+      "node_modules/rimraf/node_modules/glob",
+      "node_modules/rimraf/node_modules/minimatch",
+      "node_modules/wrappy",
+      "node_modules/chrome-launcher/node_modules/escape-string-regexp",
+      "node_modules/chrome-launcher/node_modules/lighthouse-logger",
+      "node_modules/glob/node_modules/minimatch"
+    ]
+  },
+  "lhciCompatibility": {
+    "commonJSUtilsImportUnderNode24": true,
+    "chromeDiscovery": true,
+    "actualCollectAssert": "Pending full CI for this toolchain change; see PR Checks"
+  },
+  "isolatedStorage": {
+    "passed": true,
+    "comparedTables": 15,
+    "restartAndRoleIsolation": true,
+    "replayAndConflict": true,
+    "restoredSequenceAndBudget": true,
+    "apiJourneys": 30,
+    "uiJourneys": 0,
+    "realModel": false,
+    "realEmployee": false,
+    "externalNotifications": 0
+  },
+  "hostingAccess": {
+    "authenticatedPanel": false,
+    "dokployAPI": false,
+    "sshConfig": false
+  },
+  "productionGitIdentity": "unknown; public release commit/tree/dirty null",
+  "productionPersistentStorage": "not verified; existing adapter deliberately test-only"
+}

@@ -1,0 +1,23 @@
+// Explicit capture only. Does not deploy, stop containers, alter SSH or change DB.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdir,lstat,realpath} from 'node:fs/promises';
+import {randomBytes} from 'node:crypto';
+import path from 'node:path';
+import {captureRollback} from './lib/rollback-capture.mjs';
+assert.equal(process.argv[2],'--capture','Usage: node scripts/capture-host-rollback.mjs --capture (authorized ASSIST host only)');
+assert.equal(process.platform,'linux','Run on the existing authorized Linux Docker host, never a new remote context');
+assert.equal(process.geteuid?.(),0,'Protected capture requires the existing authorized root shell; do not grant yourself access');
+process.umask(0o077);
+const context=execFileSync('docker',['context','show'],{encoding:'utf8'}).trim();
+const endpoint=JSON.parse(execFileSync('docker',['context','inspect',context,'--format','{{json .Endpoints.docker.Host}}'],{encoding:'utf8'}));
+assert.match(endpoint,/^unix:\/\//,'Refuse SSH/TCP/remote Docker engines');
+const docker=args=>execFileSync('docker',['--context',context,...args],{encoding:'utf8',timeout:300000,maxBuffer:8*1024*1024});
+const service='assistpro-xd6gmn';
+const ids=docker(['ps','--filter','label=com.docker.swarm.service.name='+service,'--format','{{.ID}}']).trim().split('\n').filter(Boolean);
+assert.equal(ids.length,1,'Expected exactly one current ASSIST container; inspect changes before proceeding');
+const root='/etc/dokploy/assist-release-rollback';await mkdir(root,{recursive:true,mode:0o700});
+assert.equal((await lstat(root)).isSymbolicLink(),false);assert.equal(await realpath(root),root);
+assert.equal((await lstat(root)).mode&0o077,0,'Capture directory must be root-only');
+const directory=path.join(root,'capture-'+randomBytes(12).toString('hex'));
+console.log(JSON.stringify(await captureRollback({docker,container:ids[0],directory,service}),null,2));

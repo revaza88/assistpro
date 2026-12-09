@@ -1,0 +1,16 @@
+✔ integration defaults off and rejects unapproved real/public modes (2.7912ms)
+✔ handoff event only carries saved ID and selected context, never contact or transcript (13.1847ms)
+✔ public agent reuses pure tools; cannot read office data, submit or impersonate consent (3.4197ms)
+✔ disabled dispatch never touches storage or adapter (0.3587ms)
+✔ a real-system receipt cannot be mistaken for fixture acceptance (0.2861ms)
+✔ worker rejects remote or live pools before a query or delivery (0.7689ms)
+✔ agent search cannot bypass source approval or publish expired/changed links (5.878ms)
+✔ agent approved-source lookup also has a bounded deadline (15.5534ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 825.9249

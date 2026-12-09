@@ -1,22 +1,384 @@
 {
+  "integration_2026_12_02": {
+    "report": "docs/INTEGRATION_QA_2026_12_02.md",
+    "source_commit": "f099b6d0757f4aaae2f14aed1165a2e86fb6b4ae",
+    "tree": "1717429d335b52f9193b323feb3aeb00f2d05229",
+    "dirty": false,
+    "unit_total": 208,
+    "unit_pass": 207,
+    "unit_db_skip_without_url": 1,
+    "postgres_pass": 12,
+    "evaluations_retained": 72,
+    "restore_tables": 13,
+    "migration": "006-integration-outbox.sql",
+    "source_public_assets_unchanged": 11,
+    "primary_request_id": 1,
+    "primary_event_id": "a994f64e-00f4-493b-9742-3c837e817774",
+    "receiver": "separate isolated PostgreSQL fixture only",
+    "real_operations_connection": false,
+    "new_human_acceptance": false,
+    "external_integration_calls": 0,
+    "real_ai_calls": 0,
+    "real_notifications": 0,
+    "public_readonly": {
+      "chat": false,
+      "intake": "disabled",
+      "robots": "noindex,follow",
+      "posts": 0
+    },
+    "brand_changed": false,
+    "public_ui_changed": false,
+    "new_lighthouse_or_physical_phone_claim": false,
+    "main_merged": false,
+    "live_changed": false,
+    "pending": "Actual operating-system/API/sandbox/service identity and record ownership mapping; no website credential inferred from ChatGPT office connector"
+  },
+  "real_pilot_readiness_2026_11_30": {
+    "report": "docs/REAL_PILOT_READINESS_QA_2026_11_30.md",
+    "application_commit": "85add33cecc57669d63f0a9a4daf9284decca7c9",
+    "application_tree": "0908a7673bf0624adb0a92d218757e551af5aad8",
+    "dirty": false,
+    "public_measurement_commit": "ebc3c9bedd03143fab2f0009d73f3ff48362a852",
+    "public_initial_assets_identical": 11,
+    "unit_total": 200,
+    "unit_pass": 199,
+    "unit_db_group_skipped_without_url": 1,
+    "original_evaluations": 72,
+    "new_complex_contract_tests": 32,
+    "source_knowledge_records": 27,
+    "catalog_records": 108,
+    "postgres_regression_pass": 12,
+    "postgres_local_full_source": "2f6ea83b068b0e7c0ca9a292de7f4433d6a353c7",
+    "latest_staff_restore_source": "85add33cecc57669d63f0a9a4daf9284decca7c9",
+    "restored_tables": 12,
+    "sequences_equal": true,
+    "fixture_request_id": 1,
+    "after_retry_count": 1,
+    "after_deliberate_new_intent_count": 2,
+    "staff_history_events": 7,
+    "synthetic_metric_minutes": {
+      "acceptance": 30,
+      "completion": 120
+    },
+    "home_layout_cases": 12,
+    "home_axe": 3,
+    "protected_axe": 3,
+    "axe_violations": 0,
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
+    "browser": "Chrome158.0.8127.88 Windows Node26.13.1 production",
+    "physical_phone": false,
+    "screen_reader": false,
+    "human_acceptance": "pending; five realistic manual cases supplied",
+    "external_model_calls": 0,
+    "external_messages": 0,
+    "actual_ai_cost_usd": 0,
+    "local_mobile_medians": {
+      "before_performance": 94,
+      "after_performance": 100,
+      "before_tbt_ms": 277.1273,
+      "after_tbt_ms": 32,
+      "before_lcp_ms": 976.7454,
+      "after_lcp_ms": 979.9325,
+      "cls": 0,
+      "before_script_transfer": 125394,
+      "after_script_transfer": 117311,
+      "slow_new_run_tbt_ms": 302.5,
+      "all_runs_retained": true,
+      "causal_limit": "Baseline also measured43.5ms in an earlier paired series; environment contribution not isolated"
+    },
+    "node24_staging": {
+      "ci_run": 46440293846,
+      "branch": "358c1cd",
+      "actual_pr_merge_source": "c016ea8af79f0a1dcca3672237d08f9524de0370",
+      "actual_tree": "2ed8cba76ef9d4096b7567e7991c0f2e19aaec7e",
+      "node": "v24.22.3",
+      "strict_http_assets": 11,
+      "wrong_commit_rejected": true,
+      "local_windows_full_image_build": "blocked by available RAM; guard added",
+      "latest_ci": {
+        "branch": "85add33cecc57669d63f0a9a4daf9284decca7c9",
+        "run": 46441604615,
+        "actual_merge_commit": "29c9519bcb71946e9c63bc78bc68508dbb03aca1",
+        "tree": "0908a7673bf0624adb0a92d218757e551af5aad8",
+        "same_tree_as_local_application": true,
+        "conclusion": "success"
+      }
+    },
+    "production_changed": false,
+    "merged_main": false,
+    "public_flags": "disabled",
+    "open_gates": [
+      "Map user-designated receiver to approved IdP/roles; appoint KA/EN/RU source reviewers",
+      "IdP/MFA and production adapter/wiring implementation",
+      "retention/import/off-site custodian/RPO-RTO",
+      "real model/data/price/budget approval",
+      "five human acceptance cases and physical phone",
+      "live Node24/release.json provenance deferred"
+    ],
+    "designated_recipient": "User already confirmed in this conversation; no reappointment needed"
+  },
+  "private_pilot_2026_11_30": {
+    "source_commit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
+    "source_tree": "5eb38ef5329b87df1e6342f36757a28a5f70dd23",
+    "ui_code_commit": "ee483d71e1ea7954b3fa9f44912e654b1bdf00ba",
+    "ui_build_dirty_reason": "untracked documentation only; application committed",
+    "clean_application_files_identical": 116,
+    "strict_release_audit": true,
+    "verified_initial_assets": 10,
+    "report": "docs/PRIVATE_PILOT_QA_2026_11_30.md",
+    "browser": "Chrome158.0.8127.88 Windows Node26.13.1 production",
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "text_200_percent_at_320": true,
+    "axe_scans_new": 3,
+    "axe_violations": 0,
+    "unit_passed": 166,
+    "unit_skipped_db_without_url": 1,
+    "postgres_passed": 12,
+    "postgres_test_commit": "3b17eea3457e069585ba54b56c4da8bad25d6d40",
+    "ai_evaluations": 72,
+    "catalog_records": 108,
+    "approved_knowledge_fixture_records": 27,
+    "synthetic_approval_not_human": true,
+    "private_fixture_request_id": 1,
+    "count_after_retry_and_restart": 1,
+    "total_after_deliberate_new_intent": 2,
+    "staff_events": 7,
+    "final_status": "done",
+    "backup_tables_compared": 12,
+    "sequences_match": true,
+    "ledger_replay_after_restore_no_new_charge": true,
+    "external_model_calls": 0,
+    "external_messages": 0,
+    "actual_external_cost_usd": 0,
+    "fixture_cost_unit": "synthetic microUSD only",
+    "physical_device": false,
+    "screen_reader": false,
+    "new_human_acceptance": "pending",
+    "historical_local_human_acknowledgment": "preserved separately",
+    "main_merged": false,
+    "production_touched": false,
+    "public_modes": "disabled",
+    "seo_pages": 45,
+    "seo_internal_links": 84,
+    "local_mobile_alternating_medians": {
+      "baseline": {
+        "performance": 97,
+        "tbt_ms": 195.24715,
+        "lcp_ms": 987.9723,
+        "cls": 0
+      },
+      "new": {
+        "performance": 96,
+        "tbt_ms": 239.4299,
+        "lcp_ms": 935.1402,
+        "cls": 0
+      },
+      "tbt_target_confirmed": false
+    },
+    "ci": {
+      "commit": "1231dae60f7d0b680482cd3d491fa97e65a187e1",
+      "run": 46405704569,
+      "conclusion": "success",
+      "node": 24,
+      "unchanged_lighthouse_gates_passed": true,
+      "exact_metrics": "not emitted"
+    },
+    "open": [
+      "new assigned human receipt",
+      "physical phone and screen reader",
+      "local TBT target",
+      "real identity/MFA and production adapter",
+      "off-site restore and retention approval",
+      "live Node24/release.json provenance",
+      "real model/data/price/budget approval"
+    ]
+  },
+  "consultant_readiness_2026_11_30": {
+    "source_commit": "82b356ff870c5a1f49de2308f9c86f1dd73564b6",
+    "source_tree": "d2017d802dda38729b86b7e13cd10f721da470d5",
+    "report": "docs/CONSULTANT_READINESS_QA_2026_11_30.md",
+    "mode": "private clean production; simulation only",
+    "browser": "Chrome 158.0.8127.88 / Windows / Node26.13.1",
+    "public_responsive_cases": 180,
+    "chat_cells": 12,
+    "axe_scans": 66,
+    "axe_violations": 0,
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "unit_passed": 163,
+    "unit_skipped_db_without_url": 1,
+    "postgres_passed": 12,
+    "evaluations": 72,
+    "external_model_calls": 0,
+    "external_messages": 0,
+    "main_merged": false,
+    "physical_device": false,
+    "screen_reader": false,
+    "human_language_acceptance": "pending",
+    "mobile_medians": {
+      "before_performance": 89,
+      "after_performance": 100,
+      "before_tbt_ms": 341.8373,
+      "after_tbt_ms": 32.5,
+      "lcp_ms": 967.6386,
+      "cls": 0
+    },
+    "desktop_performance": 100,
+    "all_performance_goals_passed": true,
+    "brand_logo_palette_header_preserved": true
+  },
+  "ai_platform_private_2026_11_30": {
+    "source_commit": "c342e1bb57ec042d650386143e2bf8b05b700713",
+    "source_tree": "21973706bb1326c50fc7c6972da775724935e3ff",
+    "report": "docs/AI_PLATFORM_QA_2026_11_30.md",
+    "mode": "clean local production; simulation-only; no public activation",
+    "browser": "Chrome 158.0.8127.88 / Windows / Node 26.13.1",
+    "responsive_cases": 180,
+    "chat_language_width_cases": 12,
+    "axe_scans": 66,
+    "axe_violations": 0,
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
+    "tests": {
+      "passed": 141,
+      "failed": 0,
+      "skipped_db_group_without_url": 1,
+      "isolated_postgres_passed": 12
+    },
+    "content_cases": 54,
+    "external_model_calls": 0,
+    "real_employee_acceptance": false,
+    "physical_phone": false,
+    "screen_reader": false,
+    "brand_preserved": true,
+    "public_indexing_intake_notifications": false,
+    "real_model_embeddings_quality": "not tested",
+    "human_visual_and_language_acceptance": "pending"
+  },
+  "readiness_pilot_2026_11_30": {
+    "source_commit": "91b75c8ad178b01961accd6a87602f16b7362409",
+    "report": "docs/READINESS_2026_11_30.md",
+    "scope": "private role-specific demo guide and offline AI content management/evaluation; public brand unchanged",
+    "tests": {
+      "passed": 135,
+      "failed": 0,
+      "skipped_db_group_without_url": 1
+    },
+    "content_cases": {
+      "ka": 20,
+      "en": 8,
+      "ru": 8,
+      "mode": "simulation-only",
+      "external_calls": 0
+    },
+    "browser": "Chrome 158.0.8127.88; Windows Node 26.13.1; clean local production build",
+    "demo_and_strict_release_audit": "passed",
+    "human_assessment": "pending",
+    "real_mfa_tested": false,
+    "public_client_changed": false,
+    "public_deployment": false
+  },
+  "staff_workspace_pilot_2026_11_29": {
+    "source_commit": "c4ea7de4775e1d95cea5d4c95c25318ffcf6cda2",
+    "report": "docs/STAFF_WORKSPACE_QA_2026_11_29.md",
+    "scope": "isolated individual staff login, roles, queue and history; public design unchanged",
+    "public_client_files_changed": false,
+    "master_logo_sha256": "449ff8c94c993a29bc58f9e0e43bb04d594088e367eeb015fd094fbd73191a5e",
+    "check": "passed",
+    "tests": {
+      "passed": 130,
+      "failed": 0,
+      "skipped_real_db_group_without_url": 1
+    },
+    "real_postgres_tests": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "staff_workflow_and_populated_restore": "passed; four synthetic identities only",
+    "browser": "Chrome 158.0.8127.88, isolated clean production build, Windows Node 26.13.1",
+    "widths_css_px": [
+      1440,
+      768,
+      390,
+      320
+    ],
+    "text_200_percent_at_320": "passed",
+    "real_employee_acceptance": false,
+    "real_model": false,
+    "physical_device": false,
+    "public_deployment": false
+  },
   "content_consistency_review_2026_11_21": {
     "base_commit": "b04f97aa390fa949ad5d638b6124a81e2831e627",
     "branch": "codex/assist-content-consistency-2026-11-21",
     "scope": "About responsibility wording and dormant accounting copy aligned with existing FAQ in KA/EN/RU",
     "check": "passed",
-    "tests": { "passed": 87, "failed": 0 },
+    "tests": {
+      "passed": 87,
+      "failed": 0
+    },
     "build": "passed; working-tree source correctly marked dirty",
     "browser": "Chrome 157.0.8103.79; Windows; isolated production build",
     "responsive_checks": 27,
-    "widths_css_px": [320, 390, 1440],
-    "routes": ["/about", "/services/accounting", "/faq"],
-    "languages": ["ka", "en", "ru"],
+    "widths_css_px": [
+      320,
+      390,
+      1440
+    ],
+    "routes": [
+      "/about",
+      "/services/accounting",
+      "/faq"
+    ],
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
     "horizontal_overflow_detected": false,
     "external_browser_requests": 0,
     "physical_device_tested": false,
     "public_deployment_performed": false,
     "report": "../CONTENT_CONSISTENCY_QA_2026_11_21.md",
-    "open": ["Editorial owner acceptance", "Real employee receipt", "Hosting build provenance (deferred)"]
+    "open": [
+      "Editorial owner acceptance",
+      "Real employee receipt",
+      "Hosting build provenance (deferred)"
+    ]
   },
   "title": "ASSIST Brand System 2.2 — current and historical QA",
   "date": "2026-11-19",
@@ -2481,5 +2843,145 @@
     "deployment": false,
     "public_intake_enabled": false,
     "main_merge": false
+  },
+  "client_intake_2026_12_02": {
+    "report": "docs/CLIENT_INTAKE_QA_2026_12_02.md",
+    "source_commit": "be7b8f71f0b59776f10c230418a920f1f6a43624",
+    "tree": "a0ca4ddd6c04dec8f75bb366b6c118cd44671448",
+    "dirty": false,
+    "unit_total": 209,
+    "unit_pass": 208,
+    "db_group_skip_without_url": 1,
+    "postgres_pass": 12,
+    "ai_fixture_evaluations": 72,
+    "client_journeys": 30,
+    "ui_journeys": 30,
+    "languages": [
+      "ka",
+      "en",
+      "ru"
+    ],
+    "keyboard_stage_forms": 3,
+    "axe_scans": 3,
+    "axe_violations": 0,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "text_zoom": "200%",
+    "client_stage": "minimal field on existing staff_requests, not a second CRM",
+    "real_crm": false,
+    "real_model": false,
+    "new_human_acceptance": false,
+    "external_notifications": 0,
+    "public_initial_assets_unchanged": 11,
+    "local_mobile": {
+      "performance": 96,
+      "tbt_ms": 221.97945,
+      "lcp_ms": 925.0411,
+      "cls": 0,
+      "status": "FAIL TBT<=200; retained, no threshold change"
+    },
+    "local_desktop": {
+      "performance": 100,
+      "tbt_ms": 0,
+      "lcp_ms": 270.8899,
+      "cls": 0
+    },
+    "ci_application": {
+      "run": 46838230476,
+      "conclusion": "success",
+      "api_only": true,
+      "ui_journeys": 0
+    },
+    "production_changed": false
+  },
+  "unified_2026_12_03": {
+    "report": "docs/UNIFIED_PILOT_2026_12_03.md",
+    "application_commit": "2d03e71c441b30f938077424029b0a0318a572c7",
+    "application_tree": "7520a08b047dd9b9305d34d389cf9de13c8a2a88",
+    "ci_head": "4813fb56536ed1be5a70a58d7d80a7766dcdda4a",
+    "ci_merge_ref": "8d72096e2eae8433e19c371ab3c649cfc67a8439",
+    "ci_run": 47188667017,
+    "ci_success": true,
+    "unit_total": 211,
+    "unit_pass": 210,
+    "unit_db_group_skip": 1,
+    "pg_pass": 12,
+    "fixture_evaluations": 72,
+    "ui_journeys": 30,
+    "restore_tables": 15,
+    "document_import": "UTF-8 TXT/Markdown only, bounded, independently reviewed, not auto-published to AI",
+    "windows_after": "blocked by observed10–15MB available RAM; not measured",
+    "windows_baseline": {
+      "performance": 76,
+      "tbt_ms": 543,
+      "lcp_ms": 1398.2602,
+      "cls": 0,
+      "status": "FAIL"
+    },
+    "real_provider": false,
+    "real_crm": false,
+    "new_human_acceptance": false,
+    "production_changed": false
+  },
+  "final_candidate_2026_12_04": {
+    "summary": "docs/FINAL_CANDIDATE.md",
+    "tested_head": "922bcb65a8ee45cd6661fa87914796443dc6b9a2",
+    "ci": 47190318301,
+    "ci_conclusion": "success",
+    "mobile": {
+      "runs": 3,
+      "performance": 100,
+      "tbt_ms": 0,
+      "lcp_median_ms": 1007.0023,
+      "cls": 0
+    },
+    "local_windows_after": "blocked; retained earlier failures",
+    "production_changed": false,
+    "change_scope": "documentation consolidation only"
+  },
+  "audit_2026_12_04": {
+    "report": "docs/AUDIT_2026_12_04.md",
+    "head": "3859847d15be924f0ae66041501b79d5c7dc10e7",
+    "runtime": "9c770c2f1ee44c8f69455c8798b5bcf5e4b2e69f",
+    "ci": 47258205053,
+    "ci_conclusion": "success",
+    "unit_total": 214,
+    "unit_pass": 213,
+    "unit_db_group_skip": 1,
+    "postgres_core_pass": 12,
+    "fixture_evaluations": 72,
+    "full_ui_journeys": 30,
+    "public_routes": 45,
+    "layout_checks": 180,
+    "public_axe_scans": 45,
+    "public_axe_violations": 0,
+    "js_console_errors": 0,
+    "external_browser_requests": 0,
+    "restore_tables": 15,
+    "dependency_advisories_before": {
+      "critical": 1,
+      "moderate": 1,
+      "packages": 2
+    },
+    "dependency_advisories_after": 0,
+    "mobile": {
+      "performance": 100,
+      "tbt_ms": 0,
+      "lcp_median_ms": 956.6214,
+      "cls": 0,
+      "runs": 3
+    },
+    "production_get_only": true,
+    "production_posts": 0,
+    "production_release_provenance": "null fields; open",
+    "windows_after": "not closed",
+    "new_human_uat": false,
+    "real_model": false,
+    "real_crm": false,
+    "production_changed": false
   }
 }

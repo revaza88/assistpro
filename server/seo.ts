@@ -16,7 +16,9 @@ export function withPageStyles(template: string, pathname: string, styles: strin
 }
 export function pageHtml(template: string, pathname: string, query: boolean, body = '', scriptNonce = '') {
   // Substitute only the developer-owned template, before inserting page content.
-  return template.replace('<html lang="ka">', `<html lang="${splitLocalePath(pathname).language}">`).replaceAll('__ASSISTPRO_CSP_NONCE__', scriptNonce).replace('<!--app-head-->', () => seoHead(pathname, seoOrigin, indexingEnabled, query, scriptNonce) + `<meta name="intake-mode" content="${config.intakeMode === 'local' ? 'local' : 'disabled'}" />`)
+  const language=splitLocalePath(pathname).language;
+  const localizedTemplate=language==='ka'?template:template.replaceAll('/assets/fonts/assist-v2/NotoSansGeorgian-', '/assets/fonts/assist-v2/NotoSans-');
+  return localizedTemplate.replace('<html lang="ka">', `<html lang="${language}">`).replaceAll('__ASSISTPRO_CSP_NONCE__', scriptNonce).replace('<!--app-head-->', () => seoHead(pathname, seoOrigin, indexingEnabled, query, scriptNonce) + `<meta name="intake-mode" content="${config.intakeMode === 'local' ? 'local' : 'disabled'}" />`)
     .replace('<!--app-html-->', () => body);
 }
 export function setupSeoRoutes(app: Express) {

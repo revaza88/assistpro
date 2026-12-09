@@ -1,4 +1,12 @@
 import { parseSelection, selectionHref, type Selection } from './selection';
+import type {ChatReply} from './chat';
+
+// The existing demo covers accounting work only. Unknown/unsupported quotes
+// must not display a stale accounting estimate beside the specialist handoff.
+export function canOfferAccountingDemo(selection:Selection,reply?:Pick<ChatReply,'need'|'basis'|'sources'>|null){
+  return selection.services.some(service=>['bookkeeping','payroll','cleanup'].includes(service))
+    && (!reply||Boolean(!reply.need&&reply.basis==='source'&&reply.sources.some(item=>item.id==='accounting'||item.id==='pricing')));
+}
 
 export const calculatorIndustries = ['service', 'trade', 'manufacturing', 'hospitality'] as const;
 export const calculatorLimits = { documents: 1_000_000, employees: 10_000 } as const;

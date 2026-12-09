@@ -1,0 +1,527 @@
+{
+  "release": {
+    "schema_version": 1,
+    "commit": "ee483d71e1ea7954b3fa9f44912e654b1bdf00ba",
+    "tree": "ad74b87bdae738bd6127ecc9ebaa2e5687e622e0",
+    "dirty": true,
+    "built_at": "2026-11-30T10:51:08.630Z",
+    "assets": [
+      {
+        "path": "/assets/calculator-context-BwH5ppIJ.js",
+        "sha256": "bae08c0088b96bb3d4031f5241e91c8036a2297f9c034fc3eecf551f7bd83cf1",
+        "bytes": 26479
+      },
+      {
+        "path": "/assets/createLucideIcon-CxNr_4aI.js",
+        "sha256": "f490bae87a094c0b428d03f7804245bb6da13b6162ead7e937b5465d1e6d9fd8",
+        "bytes": 886
+      },
+      {
+        "path": "/assets/faq-copy-CtmfQL2o.js",
+        "sha256": "b8dae38615b4ab0ab92ce772eca2afee05ee428e0191b81259b7318186d865bd",
+        "bytes": 10791
+      },
+      {
+        "path": "/assets/footer-Bv24I_JC.js",
+        "sha256": "0f531ed032244414a1f039dc8922e954760fc690c2fc8f2c8a4d08f14c6c5618",
+        "bytes": 32548
+      },
+      {
+        "path": "/assets/index-B54NGvcc.js",
+        "sha256": "94cb0a300e098a863dbf960ae517d117f2a7af79a33d2939a736600b72f00583",
+        "bytes": 266598
+      },
+      {
+        "path": "/assets/index-CoKq0smQ.css",
+        "sha256": "9e34720213ba14017f68e602b89bf86fe363beef33586fbfb750544454bcdd0d",
+        "bytes": 53389
+      },
+      {
+        "path": "/assets/jsx-runtime-Dn_YclF2.js",
+        "sha256": "69d8d9b5752d3eea0762c1d71123a64791e4fb7196449a9d772feae1eb0a43b4",
+        "bytes": 7968
+      },
+      {
+        "path": "/assets/seo-BSQ1uquw.js",
+        "sha256": "f18533303659f177f0ecfaacdc3bbdeeca0c7efe7c8498f3a178be8f4b0f1983",
+        "bytes": 16725
+      },
+      {
+        "path": "/assets/users-round-9pUGr_--.js",
+        "sha256": "230b38c9e118de7370712d0dade37f2cd8f95c4d620ea24fdd83852addb6c7cd",
+        "bytes": 1929
+      },
+      {
+        "path": "/theme-init.js",
+        "sha256": "6e510fb292b20ad381aa74cfb032118c5efe1f785e4812721a8bd0f5c8400b41",
+        "bytes": 390
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dist/index.js",
+      "sha256": "ae388a82d95b097f9a6dd3ac4a546b1dcac3b109c9132d7612705ed51cd5608f"
+    },
+    {
+      "path": "dist/prerender/404.html",
+      "sha256": "ea1ffd15d56d4e24f64a34cccb5fd2e3407cd6af8b459691f49ccba371622d6e"
+    },
+    {
+      "path": "dist/prerender/about.html",
+      "sha256": "1e57f290b7060e27c43398e41a3a25f9c5fb1490b1dcf7e482754be642324320"
+    },
+    {
+      "path": "dist/prerender/calculator.html",
+      "sha256": "754501ac1a0e5e4af592e4c8ee6c9e2e9c5f882159df17a40fa4583f8075fc27"
+    },
+    {
+      "path": "dist/prerender/career.html",
+      "sha256": "a4189642d194159113f33c943e8193d72d7d172a1cc490002e1fc080a3bec80e"
+    },
+    {
+      "path": "dist/prerender/contact.html",
+      "sha256": "b49158287ab774bfd602935fac28f560d0c84ee376690bb0a54dd6b2ae94df15"
+    },
+    {
+      "path": "dist/prerender/en_.html",
+      "sha256": "cd4d6cf127fafebb8d47fa4d53b0ce49a81e49bf54b7f93c9b11b3848317d6ff"
+    },
+    {
+      "path": "dist/prerender/en_404.html",
+      "sha256": "1b668f12ad4e48650bab7f986580902144a366f8f8810d524137669c07c1de8d"
+    },
+    {
+      "path": "dist/prerender/en_about.html",
+      "sha256": "265d85efacce9cf0ea2b62a1992a40060c411547f85bdec5ef4625bed7f74594"
+    },
+    {
+      "path": "dist/prerender/en_calculator.html",
+      "sha256": "484f65ab378607636a395632e34a254ee8984a6623242a2fa786063f7f7301e6"
+    },
+    {
+      "path": "dist/prerender/en_career.html",
+      "sha256": "150588ac085450e09eaa6ae6c2afd56b71b05e38e2933681da2679db71987a91"
+    },
+    {
+      "path": "dist/prerender/en_contact.html",
+      "sha256": "5d474e41cd092a407306b36bf22c385bd6f482ecca6ec173a6c62e395969bfe1"
+    },
+    {
+      "path": "dist/prerender/en_faq.html",
+      "sha256": "b1b92fa2a57748d03fec191066c9855d3016d41a52746237f609358466de34a4"
+    },
+    {
+      "path": "dist/prerender/en_industries.html",
+      "sha256": "4530582135da79247d978065a20baa1e2d5084b620cb6b0090f47b3e47fc954f"
+    },
+    {
+      "path": "dist/prerender/en_services.html",
+      "sha256": "7eedce70968c8dac36fb08356a37000851a6d9d18e3a3b217e0a6d5d2bba0b0c"
+    },
+    {
+      "path": "dist/prerender/en_services_accounting.html",
+      "sha256": "0ecb71af07156c891490b1133d3faa2b72f6c685de1977c682778a59f6ad9384"
+    },
+    {
+      "path": "dist/prerender/en_services_audit.html",
+      "sha256": "2fa07d16a928f95ebbf35ed6e7dde42bb65fa3941b0e33e86a7af27ba63df3a6"
+    },
+    {
+      "path": "dist/prerender/en_services_business.html",
+      "sha256": "5e2a2bb6b9753d1da2a2af01e6229d1146be931645929cc79bfa21a69ec60901"
+    },
+    {
+      "path": "dist/prerender/en_services_hr.html",
+      "sha256": "cce9dff4c7d8fc7a49dbc842954a79957207a835edeb1752031c32c86f892b3d"
+    },
+    {
+      "path": "dist/prerender/en_services_legal.html",
+      "sha256": "76d48755e10dad2cae588d7160e733598b9190c015c67c0093308a0661f62d2d"
+    },
+    {
+      "path": "dist/prerender/en_services_tax.html",
+      "sha256": "3e2af2ecd106a54f5d6dc81e5fc9ed99aea92a719faaea9eebf16be2f2a85515"
+    },
+    {
+      "path": "dist/prerender/en_team.html",
+      "sha256": "ee5843a105f9ba463828dd805c53348d0455190d8544d3d17081ce0963b7de72"
+    },
+    {
+      "path": "dist/prerender/faq.html",
+      "sha256": "17bdcdfc6a3d371e0efb94de13e2ea59a50892be59ccbfb2bcf7419144153ce7"
+    },
+    {
+      "path": "dist/prerender/home.html",
+      "sha256": "925dbdde8eb8851c3c24676cf71851f62c6ce3b968228ee37dee71a65fa9b597"
+    },
+    {
+      "path": "dist/prerender/industries.html",
+      "sha256": "b903b2366916b0caed481b1e5bac406a46ce65614a2ffab2b94a0acf6df45845"
+    },
+    {
+      "path": "dist/prerender/ru_.html",
+      "sha256": "6415a017129cf0c697d50c9b6bb24f67d48bfbefb721cd655bcf4c5be68a5e22"
+    },
+    {
+      "path": "dist/prerender/ru_404.html",
+      "sha256": "71331e86a50a8783583d2f71f20968e5c3a9e05cd7e8f5f66e4171985344e26f"
+    },
+    {
+      "path": "dist/prerender/ru_about.html",
+      "sha256": "06a9ee6ae427bca424df1212aaf6de02d93c45373dbf8d8545625a22f3686978"
+    },
+    {
+      "path": "dist/prerender/ru_calculator.html",
+      "sha256": "340997a79ef04f137d52bf10d4ee8cf625b0b4b10fb27c1570fb17941385b832"
+    },
+    {
+      "path": "dist/prerender/ru_career.html",
+      "sha256": "d88556813f772f277cf33118d6b3cbac38833a56502cd1eb94ab6610941dce1c"
+    },
+    {
+      "path": "dist/prerender/ru_contact.html",
+      "sha256": "f52d1e0685335923f148715b23d69058b416af3be01d4dab32d47762348b188a"
+    },
+    {
+      "path": "dist/prerender/ru_faq.html",
+      "sha256": "ded73f3b95999d02cdd20681ea1c8e9b8d3b12bd3807646386aca74656e7eced"
+    },
+    {
+      "path": "dist/prerender/ru_industries.html",
+      "sha256": "d16aec4d6073c243ebe15081be2148e6155ab12656578d322057259a2c654930"
+    },
+    {
+      "path": "dist/prerender/ru_services.html",
+      "sha256": "9b8939fac92d969e015ccc9bc317cc4845a8e5a1a480f3944ed25695e2911b78"
+    },
+    {
+      "path": "dist/prerender/ru_services_accounting.html",
+      "sha256": "b1d24f218ed46e1c6467f2dc30a78980f4522bf1c925224da2d72b0c9ace7872"
+    },
+    {
+      "path": "dist/prerender/ru_services_audit.html",
+      "sha256": "df7beafb242dcd451bb3eb67bdda54e898d60fbbfaa3f9cb088b4a81c09c6888"
+    },
+    {
+      "path": "dist/prerender/ru_services_business.html",
+      "sha256": "fab87b5632ec4aa18daa37abf8556059db0edd67b4eaf51c73fe7453a59eea56"
+    },
+    {
+      "path": "dist/prerender/ru_services_hr.html",
+      "sha256": "c6bff8c39e56bb28027dec490af88c2fc9b1e30fa5673190f911ad2320fe5790"
+    },
+    {
+      "path": "dist/prerender/ru_services_legal.html",
+      "sha256": "15e9929555c554e6c331e699d0e2f1a0336a03b645dc69814a7f7a8b6c5ce5a0"
+    },
+    {
+      "path": "dist/prerender/ru_services_tax.html",
+      "sha256": "c64a9db23f0b4f4f8065a3b400896a2e468fecbdb5ee8d97e418ef5f05e694c4"
+    },
+    {
+      "path": "dist/prerender/ru_team.html",
+      "sha256": "e557aa0f6041856026316bc32bbaaacbe49d2eee60bdb12bf7fbd6d2be7d5c58"
+    },
+    {
+      "path": "dist/prerender/services.html",
+      "sha256": "eda2d91d6e11753d43dfe6bc193a75ecfa933775e6cfa877b3b9b6f5b6c72305"
+    },
+    {
+      "path": "dist/prerender/services_accounting.html",
+      "sha256": "1c8090b13e7853ac6a38ca922e3ce90db58a30ee50690ad28041aa367c4d20be"
+    },
+    {
+      "path": "dist/prerender/services_audit.html",
+      "sha256": "99d3f045df91934c7ba04dedccefcf46ab0242d8dc0f34a30f562d7208984a2e"
+    },
+    {
+      "path": "dist/prerender/services_business.html",
+      "sha256": "88a769718f8f1faec7c0a6911a833b3f9622ae51d329e385c86a236790798b8a"
+    },
+    {
+      "path": "dist/prerender/services_hr.html",
+      "sha256": "1c53caf48309af92b151c42962dd99e1c3331b67aba6f1829b39cc349e66f1df"
+    },
+    {
+      "path": "dist/prerender/services_legal.html",
+      "sha256": "53bb534c3e0b6a032807ae9890f1dca0d24b4da6fd7cc887a62bad332480fb2d"
+    },
+    {
+      "path": "dist/prerender/services_tax.html",
+      "sha256": "fa96b3c531b02f07c5ed807ad2a30d1c897c41bf58e9bf6ff24c01855c7f7424"
+    },
+    {
+      "path": "dist/prerender/team.html",
+      "sha256": "3516831eccd7dcb071e2dfbcd4367e937d99b6b505faa92f338b2e2f9c38dc9b"
+    },
+    {
+      "path": "dist/public/assets/AcademicCapIcon-Bdaw-bEJ.js",
+      "sha256": "e7da5d291209e5fb2f48dc904c2c209d476a181daff4187fc71360f730bc6f41"
+    },
+    {
+      "path": "dist/public/assets/ArrowTrendingUpIcon-BqozIkAi.js",
+      "sha256": "9fb8e04934d684594416a6db59150904b85ae9c23e6db6ae599bfb9841e57a2b"
+    },
+    {
+      "path": "dist/public/assets/AssistChat-4pGhcF5W.js",
+      "sha256": "21ad7d90cd0dc6c5ae28d7406063768b46013c64401e8cbc4ce0c96c8b709945"
+    },
+    {
+      "path": "dist/public/assets/AssistChat-B1q_J0mg.css",
+      "sha256": "a2517513b62bd012c8750488938ab0c38d9c9a484a21663aff891c82c42775bd"
+    },
+    {
+      "path": "dist/public/assets/CheckCircleIcon-Jtfz0HaP.js",
+      "sha256": "312716108c517a7335be9f25816a8a9bdac8525087f93adccfc625a698b3086f"
+    },
+    {
+      "path": "dist/public/assets/DocumentTextIcon-DechQ8OW.js",
+      "sha256": "81e5c1eb459a1121f5e97fe918d7b7fc52ce7a7f3b7fcf79444d918e974487d1"
+    },
+    {
+      "path": "dist/public/assets/LightBulbIcon-S2aVvX5K.js",
+      "sha256": "4547daeaff44f696ec466ad36c88ceb2b28be37352482373b012e71c18515a0b"
+    },
+    {
+      "path": "dist/public/assets/MotionPage-S2wLVu-v.js",
+      "sha256": "8e14c8a9d260af9186b41379e4ef6a61a4b01f11f9cece37fb0932e379f9dbc6"
+    },
+    {
+      "path": "dist/public/assets/PageHeader-DDEQeYKm.js",
+      "sha256": "c4bb57b457ec9afd12d5dec60ceabb8422450c0b98923c51b264203548954b8d"
+    },
+    {
+      "path": "dist/public/assets/SelectionSummary-TLXixEsD.js",
+      "sha256": "bb475c933dd26d7de13e97bef14a1d3e581cddb8d1f872dee4a8779bd23b6ea3"
+    },
+    {
+      "path": "dist/public/assets/ServiceIntro-BST6pu84.js",
+      "sha256": "0db3abc5626d7234e5458c825411304acad1caf73dab44fb453f5d17476a14c3"
+    },
+    {
+      "path": "dist/public/assets/ServiceLanding-DwPjwZnP.js",
+      "sha256": "882eb1956306125ef7833999cf1062b904a0d30e013cb4f69e4e45733dc2e66b"
+    },
+    {
+      "path": "dist/public/assets/UserGroupIcon-Di1hon-g.js",
+      "sha256": "7966756b8a92ac2072c73154ae4f466ddbc94e8507ab908a92f27c2638a28490"
+    },
+    {
+      "path": "dist/public/assets/about-3GMHeBsV.js",
+      "sha256": "34081cc9b7af834dac0844496170022f5394c6afecc528f278baadb8aa3d69b5"
+    },
+    {
+      "path": "dist/public/assets/accounting-B1G-6fRc.js",
+      "sha256": "b7f483325c7eca757aa61f3eb18f00b221903d9a722d24cb14f530f43a9b8a86"
+    },
+    {
+      "path": "dist/public/assets/audit-B3w1eX2N.js",
+      "sha256": "73cad892c3fd08b50e39f75d96ca395470d1dd1a645896d38879ac0195464434"
+    },
+    {
+      "path": "dist/public/assets/brand/ASSIST_Locked_White_Native_1405px.png",
+      "sha256": "449ff8c94c993a29bc58f9e0e43bb04d594088e367eeb015fd094fbd73191a5e"
+    },
+    {
+      "path": "dist/public/assets/business-B4BVwQeE.js",
+      "sha256": "19c70324f1b0700c45c0bbe7605cc2aaa4e05a77f471d2ef93a9e7858a368c52"
+    },
+    {
+      "path": "dist/public/assets/button-5jf_APKP.js",
+      "sha256": "8c23e7359693770e12b4032428216b635b13adbcad2a6905b31016e963ec623a"
+    },
+    {
+      "path": "dist/public/assets/calculator-CWU0AYUS.js",
+      "sha256": "1a0ca0452623ca6c4508836e529e9cfd1550e8cc1bfe3c8a413f054cf1ae324c"
+    },
+    {
+      "path": "dist/public/assets/calculator-context-BwH5ppIJ.js",
+      "sha256": "bae08c0088b96bb3d4031f5241e91c8036a2297f9c034fc3eecf551f7bd83cf1"
+    },
+    {
+      "path": "dist/public/assets/career-DUyESY19.js",
+      "sha256": "0e752f050f2c2adaec1c34c11277718100987f451cb6b994f1d56bf717650705"
+    },
+    {
+      "path": "dist/public/assets/contact-Dfv80bNo.js",
+      "sha256": "34529222b393560fa60c2f01d663bd3c04f4c6da8eeb15be2e47eba7c75cdde6"
+    },
+    {
+      "path": "dist/public/assets/createLucideIcon-CxNr_4aI.js",
+      "sha256": "f490bae87a094c0b428d03f7804245bb6da13b6162ead7e937b5465d1e6d9fd8"
+    },
+    {
+      "path": "dist/public/assets/en-DLxd4nTR.js",
+      "sha256": "47862bbd289ada9c5b6880936db18a00b1fae23c351a4dc596f23506b2cfda9e"
+    },
+    {
+      "path": "dist/public/assets/faq-_kC5S9Ak.js",
+      "sha256": "5b373898842524b10c9c28500ad0b776724e2de16322556e39561ba32656127b"
+    },
+    {
+      "path": "dist/public/assets/faq-copy-CtmfQL2o.js",
+      "sha256": "b8dae38615b4ab0ab92ce772eca2afee05ee428e0191b81259b7318186d865bd"
+    },
+    {
+      "path": "dist/public/assets/filter-props-BhgrGQsD.js",
+      "sha256": "5590e85b61e64e7d07e2caac41704a9c5a4029d20359bdfe2943b6185de32455"
+    },
+    {
+      "path": "dist/public/assets/fonts/Montserrat-OFL.txt",
+      "sha256": "e6a98ecae58789d8602a7263a9cb5a5125799d2df178daa03bea55787c4df0cb"
+    },
+    {
+      "path": "dist/public/assets/fonts/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcGyUkdjo.woff2",
+      "sha256": "3fc0dec93921c7b8032a09d7ae93856c4bf6391c135dc80b61fd24c9ea1ab449"
+    },
+    {
+      "path": "dist/public/assets/fonts/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcHOUkQ.woff2",
+      "sha256": "eb8ee9bbda6bd81fe3d4cbb772b1c159ce699e63ba59730932b6635367d089a7"
+    },
+    {
+      "path": "dist/public/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2",
+      "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+    },
+    {
+      "path": "dist/public/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "dist/public/assets/fonts/VEMaRpd8s4nv8hG_qOzL7HOAw4nt0Sl_XxyaEduNMvi7T6Y4ev50sJmasg.woff2",
+      "sha256": "515c695a2d91a4a23cdedb59a0b5f88868fb71f9ca8c7ce018c08d0059ee26df"
+    },
+    {
+      "path": "dist/public/assets/fonts/VEMaRpd8s4nv8hG_qOzL7HOAw4nt0Sl_XxyaEduNMvi7T6Y4ev5rsJk.woff2",
+      "sha256": "bc0a1a90953997309e8901b329c1dbdc2fd1191d0616259c0d54421517ab9174"
+    },
+    {
+      "path": "dist/public/assets/fonts/assist-v2/LICENSES.txt",
+      "sha256": "4edf88611023f23989b4333f14a3bc888d75dad9aa5864f6ffc6a4d5c3569062"
+    },
+    {
+      "path": "dist/public/assets/fonts/assist-v2/NotoSans-Bold.woff2",
+      "sha256": "0b5745eecf4f53b39115f458dd3537f2ebe75750d7b652c8980a8caee05da197"
+    },
+    {
+      "path": "dist/public/assets/fonts/assist-v2/NotoSans-Regular.woff2",
+      "sha256": "335be51f607686d417e3fcf5c256c8fcdc90945d6b8f4b1681a62d5f414d07db"
+    },
+    {
+      "path": "dist/public/assets/fonts/assist-v2/NotoSansGeorgian-Bold.woff2",
+      "sha256": "1b855ec3a0f8b65260319b2b5042cfb138a05e5f1ef686d517bb4fb2897a3b45"
+    },
+    {
+      "path": "dist/public/assets/fonts/assist-v2/NotoSansGeorgian-Regular.woff2",
+      "sha256": "f95323085cbeb54900d769495efee4bd32ea4b83891dbf227b3289399434d88d"
+    },
+    {
+      "path": "dist/public/assets/fonts/assist-v2/manifest.json",
+      "sha256": "592ef37674a310d18422b1adfc4f9565206bb057fc6ba54164d4aef928800d63"
+    },
+    {
+      "path": "dist/public/assets/fonts/montserrat-cyrillic.woff2",
+      "sha256": "a187b077090fe8ae3fd2d7496aabbeae604819c718a282e0afc92df72b450766"
+    },
+    {
+      "path": "dist/public/assets/fonts/montserrat-latin.woff2",
+      "sha256": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
+    },
+    {
+      "path": "dist/public/assets/footer-Bv24I_JC.js",
+      "sha256": "0f531ed032244414a1f039dc8922e954760fc690c2fc8f2c8a4d08f14c6c5618"
+    },
+    {
+      "path": "dist/public/assets/hr-CaWH4w_f.js",
+      "sha256": "6d4095b02f615f98ee1d76819fb1640ce134a23098d271bce9af3ff940d3d5dd"
+    },
+    {
+      "path": "dist/public/assets/index-B54NGvcc.js",
+      "sha256": "94cb0a300e098a863dbf960ae517d117f2a7af79a33d2939a736600b72f00583"
+    },
+    {
+      "path": "dist/public/assets/index-CoKq0smQ.css",
+      "sha256": "9e34720213ba14017f68e602b89bf86fe363beef33586fbfb750544454bcdd0d"
+    },
+    {
+      "path": "dist/public/assets/industries-BTtq6qus.js",
+      "sha256": "c1fa997afe5f52e4080151d8ff36869fdee95fcc167e895ee90c667983caa385"
+    },
+    {
+      "path": "dist/public/assets/interface-copy-ClfdoGwy.js",
+      "sha256": "84a6d3b8d100c3430d911645a9f0bdc9c0084734f465a1465f6a2bc97837b44d"
+    },
+    {
+      "path": "dist/public/assets/jsx-runtime-Dn_YclF2.js",
+      "sha256": "69d8d9b5752d3eea0762c1d71123a64791e4fb7196449a9d772feae1eb0a43b4"
+    },
+    {
+      "path": "dist/public/assets/legal-D3X206_B.js",
+      "sha256": "6858b94c2c6db6bc757d669152cdafc71d1010075dc6441e85c976602dac6fa6"
+    },
+    {
+      "path": "dist/public/assets/not-found-DX8qGYnr.js",
+      "sha256": "8c9ca519713f72cd8fddd4d0709422ea6a8ed2486f187879afa005cce2fedee8"
+    },
+    {
+      "path": "dist/public/assets/page-system-DIdKET3a.css",
+      "sha256": "8515b3a4c92c3578a6a7b1104e176c70cb71424c2a40a45652f8bb32ec07be62"
+    },
+    {
+      "path": "dist/public/assets/pricing-BpqUKQDb.js",
+      "sha256": "d986c9677eadb72ef6149b56038f791a857aa65c24020015e2c5b73c9031cdfb"
+    },
+    {
+      "path": "dist/public/assets/proxy-DeG8SPka.js",
+      "sha256": "d004b85ffbca8f638fb30eeddc16f38eac38ed7ade42c501cdbf885a8528ea30"
+    },
+    {
+      "path": "dist/public/assets/ru-DNTjryBX.js",
+      "sha256": "05d3061e8e01c8b10e409611664a650033ea2024686f345e3a262619ce30d8f6"
+    },
+    {
+      "path": "dist/public/assets/seo-BSQ1uquw.js",
+      "sha256": "f18533303659f177f0ecfaacdc3bbdeeca0c7efe7c8498f3a178be8f4b0f1983"
+    },
+    {
+      "path": "dist/public/assets/services-MnK6RdEy.js",
+      "sha256": "5aa052f94591b824bd09451a61b19b461806b84a3081a7b646444b5c7ddabb66"
+    },
+    {
+      "path": "dist/public/assets/tax-B22E3TdK.js",
+      "sha256": "1347b221e57473213af20f3cbc07de81dfb0d5d31179c306090af3f0a11538f3"
+    },
+    {
+      "path": "dist/public/assets/team-DPNEyGDO.js",
+      "sha256": "2a39f977b703407a8e7cae5d6e8f7a376642e46d072baae0265ecdc8db1123d3"
+    },
+    {
+      "path": "dist/public/assets/users-round-9pUGr_--.js",
+      "sha256": "230b38c9e118de7370712d0dade37f2cd8f95c4d620ea24fdd83852addb6c7cd"
+    },
+    {
+      "path": "dist/public/font-licenses/inter-OFL.txt",
+      "sha256": "d7cee39dfa656bffe74385c76debffe635788a83c00ce4370718c99d4c2650ff"
+    },
+    {
+      "path": "dist/public/font-licenses/notosansgeorgian-OFL.txt",
+      "sha256": "7025fe9250385dc8f3f05e51497193c97168e905d197f507b8e2ba85ae40d086"
+    },
+    {
+      "path": "dist/public/font-licenses/notoserifgeorgian-OFL.txt",
+      "sha256": "7025fe9250385dc8f3f05e51497193c97168e905d197f507b8e2ba85ae40d086"
+    },
+    {
+      "path": "dist/public/font-licenses/sources.json",
+      "sha256": "f6d65024f0f3247c14616fb77a9252217075a6b337e611eda08becbf61a5ddac"
+    },
+    {
+      "path": "dist/public/index.html",
+      "sha256": "2dac31c3d39a387e59d59d6d767b96458dda76a9964c8e3823b7eed5240c3be4"
+    },
+    {
+      "path": "dist/public/theme-init.js",
+      "sha256": "6e510fb292b20ad381aa74cfb032118c5efe1f785e4812721a8bd0f5c8400b41"
+    }
+  ]
+}

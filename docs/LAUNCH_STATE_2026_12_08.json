@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "sourceBeforeThisStage": "2cdd23cb8682c99474c0be0cad00daa07bcd81fa",
+  "authorization": {
+    "conditionalMainMergeAndRelease": true,
+    "source": "user AUTONOMOUS RELEASE & PRODUCTION LAUNCH instruction",
+    "conditions": [
+      "successful exact-head CI and private staging",
+      "protected current-image/config capture and validated rollback",
+      "no extra access acquisition",
+      "unready public features remain disabled"
+    ]
+  },
+  "productionChanged": false,
+  "postgresMetadataInventory": {
+    "state": "confirmed",
+    "evidence": "docs/qa/2026-12-08-launch/postgres-metadata.json",
+    "readOnlySession": true,
+    "intakeSchemaExists": false,
+    "publicBaseTables": 0,
+    "ownerIsSuperuser": true,
+    "newSqlAccessNeeded": false,
+    "productionIntegrationConfirmed": false
+  },
+  "tasks": [
+    {
+      "id": "HOST_ACCESS",
+      "priority": "P0",
+      "owner": "existing host administrator",
+      "state": "blocked",
+      "dependency": "existing host SSH authorization",
+      "acceptance": "authorized host shell can capture only assistpro-xd6gmn without granting new access",
+      "evidence": "Latest direct local host Terminal:172.18.0.1 Authentication failed;working Compose terminal is container-only. No changed OS channel; no repeated retry/search this stage."
+    },
+    {
+      "id": "ROLLBACK",
+      "priority": "P0",
+      "owner": "release engineer",
+      "state": "isolated-contract-passed-awaiting-actual-host-capture",
+      "dependency": "HOST_ACCESS",
+      "acceptance": "capture actual current image ID plus root-only config; save/load archive with matching image ID; current container remains running",
+      "evidence": [
+        "scripts/capture-host-rollback.mjs",
+        "scripts/lib/rollback-capture.mjs",
+        "scripts/private-staging-qa.mjs"
+      ]
+    },
+    {
+      "id": "STAGING",
+      "priority": "P0",
+      "owner": "QA/release engineer",
+      "state": "isolated-exact-source-ci-passed-hosting-stage-pending",
+      "dependency": "clean candidate",
+      "acceptance": "Node24 runtime; exact commit/tree;11 initial hashes; wrong SHA rejected; public flags disabled; rollback rehearsal successful",
+      "evidence": [
+        ".github/workflows/ci.yml",
+        "scripts/private-staging-qa.mjs",
+        "https://github.com/revaza88/assistpro/actions/runs/48120569885"
+      ]
+    },
+    {
+      "id": "RELEASE",
+      "priority": "P0",
+      "owner": "release engineer",
+      "state": "blocked",
+      "dependency": [
+        "HOST_ACCESS",
+        "ROLLBACK",
+        "STAGING"
+      ],
+      "acceptance": "only after required proofs, merge checked source and apply approved Dokploy Dockerfile diff; verify HTTPS/release/assets/pages or rollback"
+    },
+    {
+      "id": "PRODUCTION_INTAKE_IDENTITY",
+      "priority": "P1",
+      "owner": "data/identity administrator",
+      "state": "disabled",
+      "dependency": "approved private network/roles/secrets/IdP MFA/retention",
+      "acceptance": "real account lifecycle and persistent receipt verified; no FileStorage activation"
+    },
+    {
+      "id": "OFFSITE",
+      "priority": "P5",
+      "owner": "operations/data owner",
+      "state": "blocked",
+      "dependency": "authorized destination/key custodian/RPO/RTO",
+      "acceptance": "another-host populated restore;15 tables/IDs/history/outbox/budget match; measured RPO/RTO",
+      "evidence": "Existing AES256 same-host fixture remains separate; no real data transfer"
+    },
+    {
+      "id": "REAL_AI",
+      "priority": "P2",
+      "owner": "AI/content owner",
+      "state": "disabled",
+      "dependency": "approved account/model/data terms/budget",
+      "acceptance": "same72-case multilingual real evaluation with human review; no invented prices",
+      "evidence": "fixture/offline scorer only"
+    },
+    {
+      "id": "WINDOWS_DEVICE",
+      "priority": "P3",
+      "owner": "QA/human reviewer",
+      "state": "blocked",
+      "dependency": "sufficient Windows RAM/physical device",
+      "acceptance": "unchanged performance gates and actual device checks; Linux not substituted"
+    },
+    {
+      "id": "AGGREGATE_MONITORING",
+      "priority": "P4",
+      "owner": "operations",
+      "state": "deferred",
+      "dependency": "privacy policy and approved alert channel",
+      "acceptance": "no transcript/contact logging; no unauthorized notifications"
+    },
+    {
+      "id": "CONTENT_VISUAL_ACCEPTANCE",
+      "priority": "P3",
+      "owner": "service/content owner + designer + QA",
+      "state": "automated-private-acceptance-passed-human-device-and-real-tariff-review-open",
+      "dependency": "approved content/tariffs and sufficient device resources",
+      "acceptance": "preserve MasterV1.2 and 45 routes; no invented prices; 4 widths/3 languages/keyboard; unperformed physical checks explicitly recorded",
+      "evidence": [
+        "docs/ASSIST_FINAL_ROADMAP.md",
+        "docs/brand/IMPLEMENTATION_ACCEPTANCE.md"
+      ]
+    },
+    {
+      "id": "INDEXING_ANALYTICS",
+      "priority": "P4",
+      "owner": "SEO/analytics/privacy owner",
+      "state": "disabled",
+      "dependency": "verified public release and separate indexing/event/privacy readiness",
+      "acceptance": "canonical/hreflang/structured data/robots/sitemap verified; no full chat/contact analytics; AI referrals not treated as all AI mentions",
+      "evidence": [
+        "server/seo.test.ts",
+        "scripts/audit-seo.ts"
+      ]
+    },
+    {
+      "id": "INVENTORY_QUOTE_HANDOFF",
+      "priority": "P1",
+      "owner": "AI/backend/frontend engineer + QA",
+      "state": "implemented-local-regression-passed-exact-head-ci-required",
+      "dependency": "none for safe fallback;real inventory catalog/tariff remains a separate owner decision",
+      "acceptance": "KA/EN/RU inventory quotes never use accounting demo tariff;no provider call;source/email handoff;selection preserved;no stale estimate in UI",
+      "evidence": [
+        "server/chat/release-regression.test.ts",
+        "scripts/staff-pilot-scenario.mjs"
+      ]
+    },
+    {
+      "id": "MARKETING_CONTRACT",
+      "priority": "P4",
+      "owner": "integration engineer + marketing/privacy owners",
+      "state": "fixture-contract-tested-live-adapter-not-connected",
+      "dependency": "official Marketing Studio API/scopes/ownership and analytics consent/retention before any live transport",
+      "acceptance": "registry-only localized links;aggregate counts;no PII/query/transcript;draft not saved;outbox proof/replay/conflict/new intent;no external sends",
+      "evidence": [
+        "server/integrations/marketing-contract.ts",
+        "server/integrations/integrations.test.ts",
+        "docs/ASSIST_FINAL_ROADMAP.md#10-კომერციული-დასრულების-მიმდინარე-ცვლილება--9-დეკემბერი"
+      ]
+    }
+  ],
+  "resume": "Read ASSIST_FINAL_ROADMAP sections10–11 and PR10 exact current HEAD/CI. P0 remains existing host authorization; do not retry unchanged SSH or prohibited panels. New inventory/marketing code needs its OWN full Node24 CI and browser negative-handoff evidence. Then actual production rollback/hosting stage before conditional core cutover; all unready public flags remain OFF.",
+  "updatedAt": "2026-12-09",
+  "canonicalRoadmap": "docs/ASSIST_FINAL_ROADMAP.md",
+  "checkedCandidate": {
+    "commit": "1242ebc66509ed81ced1a4e8f412e13667c15bd3",
+    "tree": "39998d400faf869d47a4ecf8cf145fa92c05353f",
+    "main": "64551e2ace95e563e6a3266d422e6f22d926e5d3",
+    "pr": 10,
+    "draft": true,
+    "ci": {
+      "runId": 48120569885,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "runtimeChangedByThisAudit": false,
+    "documentationHeadNeedsOwnCi": true
+  },
+  "hostAccessObserved": {
+    "webSession": "authenticated",
+    "hostSsh": "authentication-failed-no-new-retry-with-unchanged-conditions",
+    "existingComposeContainerTerminal": "working",
+    "postgresContainerStat": "ENOENT for both requested /etc/dokploy/ssh paths; this is not a host filesystem result",
+    "dokployContainerPermissions": "unverified-no-supported-exec-client-reached",
+    "settingsChanged": false,
+    "privateKeysRead": false
+  },
+  "workingStage": {
+    "date": "2026-12-09",
+    "baseCommit": "fb818a55ed2801180bf5686978340e47bdc07aef",
+    "baseCi": 48310031930,
+    "runtimeChanged": true,
+    "newExactHeadCiRequired": true,
+    "changes": [
+      "inventory quote specialist handoff;9 multilingual regressions",
+      "hide unsupported/stale accounting estimate in existing chat",
+      "fixture-only campaign/aggregate contract;4 regression tests",
+      "390px private browser negative quote/recovery scenario",
+      "Fix observed EN contact calculator/FAQ spacing;KA/EN/RU bounding-box regression"
+    ],
+    "localChecks": {
+      "typecheck": "passed",
+      "targetedRegression": "passed",
+      "sequentialFullTests": "passed;ordinary DB group skipped, separate CI required",
+      "build": "passed;dirty=true correctly recorded;Node26"
+    },
+    "runtimeOrDocsHead": "Read current git HEAD and matching PR10 CI; never reuse base CI for changed runtime",
+    "productionChanged": false,
+    "inventoryAndMarketingCheckedCommit": "4c9950df2e72d963b45b488240c4b77bfbe587b2",
+    "inventoryAndMarketingCi": {
+      "runId": 48324366269,
+      "conclusion": "success"
+    }
+  }
+}

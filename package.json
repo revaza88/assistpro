@@ -34,10 +34,29 @@
     "pm2:restart": "pm2 restart assistpro",
     "pm2:logs": "pm2 logs assistpro",
     "health": "curl -f http://localhost:3000/health || curl -f http://localhost:5000/health",
-    "test": "node --import tsx --test server/test-staff.test.ts server/chat/chat.test.ts server/storage.test.ts server/inquiry.test.ts server/pricing.test.ts server/seo.test.ts server/http.test.ts scripts/browser-policy.test.ts scripts/client-bundle.test.ts scripts/brand-assets.test.ts scripts/release.test.mjs scripts/validation-csp.test.ts scripts/color-contrast.test.ts",
+    "test": "node --import tsx --test server/integrations/integrations.test.ts server/chat/complex-evaluation.test.ts server/chat/private-pilot.test.ts server/chat/consultant.test.ts server/chat/content-pilot.test.ts server/chat/content-documents.test.ts server/staff/staff.test.ts server/staff/lifecycle.test.ts server/staff/document-reader.test.ts server/chat/evaluation.test.ts server/test-staff.test.ts server/chat/chat.test.ts server/storage.test.ts server/postgres-storage.test.ts server/inquiry.test.ts server/pricing.test.ts server/seo.test.ts server/http.test.ts scripts/browser-policy.test.ts scripts/client-bundle.test.ts scripts/brand-assets.test.ts scripts/release.test.mjs scripts/validation-csp.test.ts scripts/color-contrast.test.ts scripts/readiness-package.test.mjs server/chat/release-regression.test.ts",
     "audit:release": "node scripts/audit-release.mjs",
+    "release:inputs": "node scripts/prepare-release.mjs",
     "audit:seo": "node --import tsx scripts/audit-seo.ts",
-    "qa:intake-pilot": "node --import tsx scripts/intake-pilot-qa.ts"
+    "qa:intake-pilot": "node --import tsx scripts/intake-pilot-qa.ts",
+    "test:postgres": "node --import tsx --test server/postgres-storage.test.ts",
+    "qa:postgres": "node --import tsx scripts/postgres-pilot-qa.mjs",
+    "migrate:postgres-test": "node --import tsx scripts/migrate-postgres-test.ts",
+    "import:postgres-test": "node --import tsx scripts/import-postgres-test.ts",
+    "demo:staff": "node --import tsx scripts/postgres-pilot-qa.mjs --staff-only --api-only --interactive-demo",
+    "content:pilot": "node --import tsx scripts/content-pilot.ts",
+    "qa:content": "node --import tsx scripts/content-workbench-qa.ts",
+    "qa:readiness": "node --import tsx scripts/readiness-qa.mjs",
+    "qa:retrieval": "node --import tsx scripts/retrieval-qa.ts",
+    "qa:platform": "node scripts/platform-browser-qa.mjs",
+    "qa:consultant-controls": "node --import tsx scripts/consultant-controls-qa.mjs",
+    "qa:consultant-readiness": "node --import tsx scripts/consultant-readiness-qa.mjs",
+    "qa:lighthouse": "node scripts/platform-lighthouse.mjs",
+    "demo:private-pilot": "node --import tsx scripts/postgres-pilot-qa.mjs --staff-only --api-only --staff --private-pilot --interactive-demo",
+    "qa:private-staging": "node scripts/private-staging-qa.mjs",
+    "release:bundle": "node scripts/release-bundle.mjs",
+    "qa:provider-comparison": "node --import tsx scripts/provider-comparison.ts",
+    "qa:performance-summary": "node scripts/lighthouse-summary.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -83,9 +102,11 @@
     "express-rate-limit": "^7.5.1",
     "framer-motion": "^11.18.2",
     "helmet": "^8.1.0",
+    "i18next": "26.3.4",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.453.0",
     "next-themes": "^0.4.6",
+    "pg": "8.23.1",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",
     "react-dom": "^18.3.1",
@@ -102,16 +123,19 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@lhci/cli": "0.16.1",
     "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.19",
     "@types/express": "4.17.21",
     "@types/express-session": "^1.18.0",
     "@types/node": "^24.19.2",
+    "@types/pg": "8.23.1",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
     "@types/ws": "^8.5.13",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.4.20",
+    "axe-core": "4.14.1",
     "cross-env": "^7.0.3",
     "esbuild": "^0.28.2",
     "postcss": "^8.4.47",
@@ -120,6 +144,12 @@
     "tsx": "^4.19.1",
     "typescript": "5.6.3",
     "vite": "^8.3.8"
+  },
+  "overrides": {
+    "@lhci/cli": {
+      "chrome-launcher": "1.2.3"
+    },
+    "minimatch@>=11.0.6 <=11.0.9": "11.0.10"
   },
   "optionalDependencies": {
     "bufferutil": "^4.0.8"

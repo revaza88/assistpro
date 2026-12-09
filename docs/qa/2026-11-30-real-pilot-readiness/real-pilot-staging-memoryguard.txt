@@ -1,0 +1,19 @@
+
+> assistpro@1.0.0 qa:private-staging
+> node scripts/private-staging-qa.mjs
+
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Local image build needs at least1GiB available RAM; do not exhaust the host or substitute an unverified old image
+    at file:///D:/Assist/assist-release-main-20261121/scripts/private-staging-qa.mjs:13:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.13.1

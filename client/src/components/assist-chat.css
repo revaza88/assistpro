@@ -17,3 +17,16 @@
 .assist-chat a {text-decoration:underline; text-underline-offset:.2em}
 .assist-chat li {margin-bottom:.6rem}
 @supports(height:100dvh){.assist-chat{max-height:calc(100dvh - 1rem)}}
+.assist-chat-steps{font-size:.8rem;color:var(--assist-muted);border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.assist-chat-answer:not(:empty){background:var(--assist-surface-alt);border-radius:var(--assist-radius-group);padding:1rem;font-size:1.05rem;line-height:1.8;white-space:pre-wrap}
+.assist-chat-sources{list-style:none;padding:0}.assist-chat-sources small{display:block;color:var(--assist-muted);font-size:.8rem;margin-top:.25rem}
+.assist-chat-service{padding:1rem;border:1px solid var(--line);border-left:3px solid var(--assist-action);border-radius:var(--assist-radius-control)}
+.assist-chat-service h3{font-size:.85rem;color:var(--assist-muted);margin-bottom:.5rem}.assist-chat-service a{font-weight:700}.assist-chat-service p{font-size:.85rem}
+.assist-chat-history{margin-block:1rem}.assist-chat-history summary{min-height:3rem;cursor:pointer;padding:.5rem}.assist-chat-history article{border-bottom:1px solid var(--line);font-size:.9rem}
+.assist-chat :focus-visible{outline:3px solid var(--assist-focus);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.assist-chat *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.assist-chat-intro,.assist-chat-availability{font-size:.875rem;color:var(--assist-muted)}
+#assist-chat-caution{font-size:.875rem;background:var(--assist-surface-alt);padding:.65rem;border-radius:var(--assist-radius-control)}
+.assist-chat-basis{font-weight:700;font-size:.875rem}.assist-chat-specialist{border-inline-start:3px solid var(--assist-action);padding-inline-start:.75rem;font-size:.875rem}
+.assist-chat-estimate{padding:1rem;border:1px solid var(--line);border-radius:var(--assist-radius-control)}.assist-chat-estimate h3,.assist-chat-estimate small{font-size:.875rem}.assist-chat-estimate p{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}

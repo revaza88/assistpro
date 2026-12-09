@@ -1,0 +1,420 @@
+{
+  "base": "http://127.0.0.1:5397",
+  "origin": "http://127.0.0.1:5397",
+  "indexing": false,
+  "checkedAt": "2026-11-30T11:05:32.907Z",
+  "pages": [
+    {
+      "path": "/",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "ბუღალტერია და ბიზნესის მხარდაჭერა | ასისტი",
+      "bytes": 29994,
+      "schema": true
+    },
+    {
+      "path": "/services",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "მომსახურებები | ასისტი",
+      "bytes": 19903,
+      "schema": true
+    },
+    {
+      "path": "/services/accounting",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "ბუღალტრული აუთსორსინგი | ასისტი",
+      "bytes": 24142,
+      "schema": true
+    },
+    {
+      "path": "/services/tax",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "საგადასახადო კონსულტაცია | ასისტი",
+      "bytes": 23214,
+      "schema": true
+    },
+    {
+      "path": "/services/legal",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "იურიდიული მომსახურება | ასისტი",
+      "bytes": 31122,
+      "schema": true
+    },
+    {
+      "path": "/services/business",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "რეგისტრაცია და ბიზნეს ასისტი | ასისტი",
+      "bytes": 30587,
+      "schema": true
+    },
+    {
+      "path": "/services/audit",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "აუდიტი და ანგარიშგება | ასისტი",
+      "bytes": 23695,
+      "schema": true
+    },
+    {
+      "path": "/services/hr",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "HR მომსახურება | ასისტი",
+      "bytes": 25557,
+      "schema": true
+    },
+    {
+      "path": "/industries",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "ინდუსტრიისა და მომსახურებების არჩევა | ასისტი",
+      "bytes": 20689,
+      "schema": true
+    },
+    {
+      "path": "/calculator",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "ფასის დემო კალკულატორი | ასისტი",
+      "bytes": 17747,
+      "schema": true
+    },
+    {
+      "path": "/contact",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "კონტაქტი და მოკლე მოთხოვნა | ასისტი",
+      "bytes": 18948,
+      "schema": true
+    },
+    {
+      "path": "/faq",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "ხშირი კითხვები | ასისტი",
+      "bytes": 30107,
+      "schema": true
+    },
+    {
+      "path": "/about",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "ჩვენ შესახებ | ასისტი",
+      "bytes": 32243,
+      "schema": true
+    },
+    {
+      "path": "/team",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "გუნდის შესახებ | ასისტი",
+      "bytes": 18066,
+      "schema": true
+    },
+    {
+      "path": "/career",
+      "lang": "ka",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "კარიერა | ასისტი",
+      "bytes": 21843,
+      "schema": true
+    },
+    {
+      "path": "/en/",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Accounting and business support | ASSIST",
+      "bytes": 23446,
+      "schema": true
+    },
+    {
+      "path": "/en/services",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Services | ASSIST",
+      "bytes": 16629,
+      "schema": true
+    },
+    {
+      "path": "/en/services/accounting",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Outsourced accounting | ASSIST",
+      "bytes": 18259,
+      "schema": true
+    },
+    {
+      "path": "/en/services/tax",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Tax consultation in Georgia | ASSIST",
+      "bytes": 17819,
+      "schema": true
+    },
+    {
+      "path": "/en/services/legal",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Legal services | ASSIST",
+      "bytes": 26424,
+      "schema": true
+    },
+    {
+      "path": "/en/services/business",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Registration and business assistance | ASSIST",
+      "bytes": 25939,
+      "schema": true
+    },
+    {
+      "path": "/en/services/audit",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Audit and reporting | ASSIST",
+      "bytes": 17846,
+      "schema": true
+    },
+    {
+      "path": "/en/services/hr",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "HR services | ASSIST",
+      "bytes": 21599,
+      "schema": true
+    },
+    {
+      "path": "/en/industries",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Choose your industry and services | ASSIST",
+      "bytes": 17708,
+      "schema": true
+    },
+    {
+      "path": "/en/calculator",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Demo cost calculator | ASSIST",
+      "bytes": 14834,
+      "schema": true
+    },
+    {
+      "path": "/en/contact",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Contact and inquiry | ASSIST",
+      "bytes": 16207,
+      "schema": true
+    },
+    {
+      "path": "/en/faq",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Frequently asked questions | ASSIST",
+      "bytes": 22112,
+      "schema": true
+    },
+    {
+      "path": "/en/about",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "About us | ASSIST",
+      "bytes": 25184,
+      "schema": true
+    },
+    {
+      "path": "/en/team",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "About the team | ASSIST",
+      "bytes": 15846,
+      "schema": true
+    },
+    {
+      "path": "/en/career",
+      "lang": "en",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Careers | ASSIST",
+      "bytes": 19209,
+      "schema": true
+    },
+    {
+      "path": "/ru/",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Бухгалтерия и поддержка бизнеса | АССИСТ",
+      "bytes": 26302,
+      "schema": true
+    },
+    {
+      "path": "/ru/services",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Услуги | АССИСТ",
+      "bytes": 18139,
+      "schema": true
+    },
+    {
+      "path": "/ru/services/accounting",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Бухгалтерский аутсорсинг | АССИСТ",
+      "bytes": 20907,
+      "schema": true
+    },
+    {
+      "path": "/ru/services/tax",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Налоговые консультации в Грузии | АССИСТ",
+      "bytes": 20300,
+      "schema": true
+    },
+    {
+      "path": "/ru/services/legal",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Юридические услуги | АССИСТ",
+      "bytes": 28590,
+      "schema": true
+    },
+    {
+      "path": "/ru/services/business",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Регистрация и бизнес-поддержка | АССИСТ",
+      "bytes": 28147,
+      "schema": true
+    },
+    {
+      "path": "/ru/services/audit",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Аудит и отчётность | АССИСТ",
+      "bytes": 20364,
+      "schema": true
+    },
+    {
+      "path": "/ru/services/hr",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "HR-услуги | АССИСТ",
+      "bytes": 23348,
+      "schema": true
+    },
+    {
+      "path": "/ru/industries",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Выбор отрасли и услуг | АССИСТ",
+      "bytes": 18891,
+      "schema": true
+    },
+    {
+      "path": "/ru/calculator",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Демо-калькулятор стоимости | АССИСТ",
+      "bytes": 16166,
+      "schema": true
+    },
+    {
+      "path": "/ru/contact",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Контакты и запрос | АССИСТ",
+      "bytes": 17350,
+      "schema": true
+    },
+    {
+      "path": "/ru/faq",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Частые вопросы | АССИСТ",
+      "bytes": 25240,
+      "schema": true
+    },
+    {
+      "path": "/ru/about",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "О нас | АССИСТ",
+      "bytes": 28552,
+      "schema": true
+    },
+    {
+      "path": "/ru/team",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "О команде | АССИСТ",
+      "bytes": 16910,
+      "schema": true
+    },
+    {
+      "path": "/ru/career",
+      "lang": "ru",
+      "status": 200,
+      "robots": "noindex,follow",
+      "title": "Карьера | АССИСТ",
+      "bytes": 20392,
+      "schema": true
+    }
+  ],
+  "internalLinks": 84,
+  "sitemapStatus": 503,
+  "sitemapUrls": 0,
+  "redirects": 4,
+  "notFound": 4,
+  "queryContextNoindex": true,
+  "gptbotPolicyUnchanged": true
+}
