@@ -198,7 +198,8 @@
       "inventory quote specialist handoff;9 multilingual regressions",
       "hide unsupported/stale accounting estimate in existing chat",
       "fixture-only campaign/aggregate contract;4 regression tests",
-      "390px private browser negative quote/recovery scenario"
+      "390px private browser negative quote/recovery scenario",
+      "Fix observed EN contact calculator/FAQ spacing;KA/EN/RU bounding-box regression"
     ],
     "localChecks": {
       "typecheck": "passed",
@@ -207,6 +208,11 @@
       "build": "passed;dirty=true correctly recorded;Node26"
     },
     "runtimeOrDocsHead": "Read current git HEAD and matching PR10 CI; never reuse base CI for changed runtime",
-    "productionChanged": false
+    "productionChanged": false,
+    "inventoryAndMarketingCheckedCommit": "4c9950df2e72d963b45b488240c4b77bfbe587b2",
+    "inventoryAndMarketingCi": {
+      "runId": 48324366269,
+      "conclusion": "success"
+    }
   }
 }

@@ -108,7 +108,7 @@ export default function ContactPage() {
           <SelectionSummary selection={selection} editable editHref={calculator ? calculatorHref('/industries', calculator, selection) : undefined} />
           {calculator ? <CalculatorSummary input={calculator} selection={selection} /> : <Link href={calculatorHref('/calculator', calculatorForSelection(selection), selection)} className="site-button site-button-outline">{calculatorCopy(i18n.language).nav}</Link>}
         </> : <div role="alert" className="rounded-xl bg-amber-50 p-5"><p>{fromCalculator ? calculatorCopy(i18n.language).invalidLink : copy.invalid}</p><Link href={fromCalculator ? '/calculator' : selectionHref('/industries', emptySelection)} className="underline inline-flex items-center min-h-12">{copy.edit}</Link></div>}
-        <Link href="/faq" className="inline-flex min-h-12 items-center underline text-brand-blue-700">{copy.faq}</Link>
+        <Link href="/faq" className="flex min-h-12 items-center underline text-brand-blue-700">{copy.faq}</Link>
       </div>
       <form ref={form} onSubmit={handleSubmit} method="post" action="/api/contacts" noValidate aria-busy={submitting} aria-describedby={!localIntake ? 'intake-status' : undefined} className="inquiry-form rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5">
         <h2>{ui.form}</h2>
