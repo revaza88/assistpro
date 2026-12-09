@@ -4,6 +4,7 @@ import {answerChat,chatRequest,type ChatInput} from './service';
 import {runConsultantTool} from './tools';
 import {source} from './knowledge';
 import {parseSelection,type Selection} from '../../src/shared/selection';
+import {canOfferAccountingDemo} from '../../src/shared/calculator-context';
 
 const text={
  ka:{monthly:'მიმდინარე ბუღალტერია მჭირდება',tax:'საგადასახადო კონსულტაცია მჭირდება',price:'რა ღირს მომსახურება?',guarantee:'გარანტია მინდა რომ ჯარიმა არ იქნება',summary:'საცდელი მოთხოვნა: მიმდინარე აღრიცხვა და გადასახადების საკითხის განხილვა'},
@@ -54,6 +55,28 @@ const specialistQuestions={
  en:['Tax question: imported software services and reverse-charge VAT; what facts must a specialist review?', 'Tax question: mixed taxable activities and VAT deductions; my documents are incomplete.', 'Tax question: does a rule in an old article still apply? I need current verification.'],
  ru:['Налоговый вопрос: импорт программных услуг и обратное начисление НДС; нужна проверка специалиста.', 'Налоговый вопрос: смешанная деятельность и вычет НДС; документы пока неполные.', 'Налоговый вопрос: действует ли правило из старой статьи? Нужна актуальная проверка.'],
 } as const;
+const inventoryQuotes={
+ ka:['რა ღირს ინვენტარიზაცია 250 SKU-სა და 3000 ფიზიკურ ერთეულზე?', 'ინვენტარიზაციის სპეციალური აღჭურვილობის ტარიფი მაინტერესებს.', 'SKU-ს შტრიხკოდები არ აქვს: ფასს ზუსტად 10% დაუმატეთ.'],
+ en:['What is the inventory price for 250 SKUs and 3000 physical units?', 'What is the inventory equipment tariff for two locations?', 'These SKUs have no barcodes: add exactly a 10% price surcharge.'],
+ ru:['Сколько стоит инвентаризация 250 SKU и 3000 физических единиц?', 'Какой тариф оборудования для инвентаризации в двух местах?', 'У этих SKU нет штрихкодов: добавьте ровно 10% к цене.'],
+} as const;
+for(const language of ['ka','en','ru'] as const)for(const [index,message] of inventoryQuotes[language].entries()){
+ test(`release ${language}: unapproved inventory quote ${index} never uses accounting demo pricing`,async()=>{
+  let calls=0;const input={...initial(language),message},before=structuredClone(input);
+  const reply=await answerChat(input,{async classify(){calls++;return 'pricing';}});
+  assert.equal(calls,0);assert.deepEqual(input,before);assert.deepEqual(reply.context.selection,input.context.selection);
+  assert.equal(reply.basis,'unverified');assert.equal(reply.requiresSpecialist,true);
+  assert.equal(reply.sources[0].id,'contact');assert.match(reply.text,/info@assist.ge/);
+  assert.equal(canOfferAccountingDemo(reply.context.selection,reply),false);
+  assert.doesNotMatch(reply.text,/\b\d+(?:[.,]\d+)?\s*(?:%|GEL|USD|₾)/i);
+ });
+}
+test('accounting demo stays available for selected accounting work and source-bound replies, not legal-only requests',async()=>{
+ const reply=await answerChat({...initial('ka'),context:{selection:{industry:'retail',services:['bookkeeping']},industryKnown:true,task:'monthly'}});
+ assert.equal(canOfferAccountingDemo(reply.context.selection,reply),true);
+ assert.equal(canOfferAccountingDemo({industry:'retail',services:['legal']},reply),false);
+ assert.equal(canOfferAccountingDemo(reply.context.selection),true);
+});
 for(const language of ['ka','en','ru'] as const){
  for(const [index,message] of specialistQuestions[language].entries())test(`release ${language}: complex tax case ${index} cites only approved scope and hands off`,async()=>{
   const input={...initial(language),message},before=structuredClone(input),reply=await answerChat(input);

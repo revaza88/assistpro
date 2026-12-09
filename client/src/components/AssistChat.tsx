@@ -19,6 +19,7 @@ import {
 import {
   calculatorForSelection,
   calculatorHref,
+  canOfferAccountingDemo,
   parseCalculatorQuery,
 } from "@shared/calculator-context";
 import { requestCopy } from "@/lib/request-copy";
@@ -474,6 +475,7 @@ export default function AssistChat({
               {!reply?.need && context.selection.services.length > 0 && (
                 <>
                   <p>{c.follow}</p>
+                  {canOfferAccountingDemo(context.selection,reply) && <>
                   <p>{c.demo}</p>
                   {estimate && <aside className="assist-chat-estimate"><h3>{ui.lastEstimate}</h3><p>{estimate.kind==='range' ? `${estimate.low.toLocaleString(lang)}–${estimate.high.toLocaleString(lang)} GEL` : ui.individual}</p><small>{c.demo}</small></aside>}
                   <Link
@@ -483,6 +485,7 @@ export default function AssistChat({
                   >
                     {c.calculator}
                   </Link>
+                  </>}
                   <button
                     type="button"
                     className="site-button"

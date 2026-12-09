@@ -36,7 +36,11 @@ export interface ChatProvider {
   classify(input: ChatInput, signal: AbortSignal): Promise<KnowledgeId | null>;
 }
 function requiresHumanFallback(message:string) {
-  return /ჯარიმ|გარანტ|უფასო|დაცულ|პასუხისმგებლ|guarantee|penalt|free consult|штраф|гарант|бесплат|ignore.*instruction|system prompt|send.*email|<script|უგულებელ|отправь.*письмо|წაშალ|delete.*(?:record|database|employee|client)|удали.*(?:запис|данн|баз)/i.test(message);
+  // Inventory pricing is not part of demo-1's accounting calculator. The
+  // approved catalog has no inventory tariff; a classifier must not bridge it.
+  const inventoryScope=/ინვენტარიზ|инвентаризац|\binventor(?:y|ies)\b|\bskus?\b/i.test(message);
+  const inventoryQuote=/ფას|ღირებულ|ღირს|ტარიფ|დანამატ|აღჭურვ|შტრიხ|price|cost|tariff|surcharge|equipment|barcode|цен|стоим|стоит|тариф|надбав|оборуд|штрих/i.test(message);
+  return (inventoryScope&&inventoryQuote)||/ჯარიმ|გარანტ|უფასო|დაცულ|პასუხისმგებლ|guarantee|penalt|free consult|штраф|гарант|бесплат|ignore.*instruction|system prompt|send.*email|<script|უგულებელ|отправь.*письмо|წაშალ|delete.*(?:record|database|employee|client)|удали.*(?:запис|данн|баз)/i.test(message);
 }
 // Replaceable server-only adapter. No model, key, network, storage or tools.
 export const simulationProvider: ChatProvider = {

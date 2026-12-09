@@ -229,6 +229,16 @@ export async function staffScenario({
           .click();
         if(privatePilot){
           await dialog.locator('[data-answer-complete="true"]').waitFor();
+          await dialog.getByLabel('თქვენი კითხვა',{exact:true}).fill('რა ღირს ინვენტარიზაცია 250 SKU-სა და 3000 ფიზიკურ ერთეულზე?');
+          await dialog.getByRole('button',{name:'კითხვის დასმა',exact:true}).click();
+          await dialog.locator('[data-answer-complete="true"]').filter({hasText:'ამ ინფორმაციას დამტკიცებული წყაროებით ვერ ვადასტურებ'}).waitFor();
+          assert.equal(await dialog.getByRole('link',{name:'დემო კალკულატორი',exact:true}).count(),0);
+          assert.equal(await dialog.locator('.assist-chat-estimate').count(),0);
+          assert.equal(await dialog.getByRole('button',{name:'მონახაზის ნახვა და შესწორება',exact:true}).isVisible(),true);
+          await page.screenshot({path:path.join(dir,'private-inventory-handoff-390.png')});
+          await dialog.getByLabel('თქვენი კითხვა',{exact:true}).fill('მიმდინარე ბუღალტრული აღრიცხვა მჭირდება');
+          await dialog.getByRole('button',{name:'კითხვის დასმა',exact:true}).click();
+          await dialog.locator('[data-answer-complete="true"]').filter({hasText:'ბუღალტრული მომსახურება'}).waitFor();
           await dialog.getByRole('link',{name:'დემო კალკულატორი',exact:true}).click();
           await page.waitForURL(/\/calculator\?/);assert.equal(new URL(page.url()).searchParams.get('services'),'bookkeeping,tax-advice');
           await page.locator('#calc-documents').fill('120');await page.locator('#calc-employees').fill('3');
